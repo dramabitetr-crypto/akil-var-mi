@@ -57,6 +57,12 @@ jobs:
           sed -i '/<application/i\    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />' $M
           grep -q 'screen.portrait" android:required="false"' $M
 
+      - name: AdMob uygulama kimliği
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#</application>#    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-5951496006096955~7306132498"/>\n    </application>#' $M
+          grep -n "APPLICATION_ID" $M
+
       - name: Android 16 (API 36) hedefi
         run: |
           V=android/variables.gradle
