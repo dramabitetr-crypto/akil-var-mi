@@ -11,7 +11,7 @@ permissions:
 env:
   YUKLEME_PAROLA: ${{ secrets.YUKLEME_PAROLA }}
   # "1" = reklamlı sürüm (Play'de "Reklam içerir" beyanı gerekir), "0" = reklamsız
-  REKLAM: "0"
+  REKLAM: "1"
 
 jobs:
   derle:
