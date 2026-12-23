@@ -101,6 +101,7 @@
     <p>Mahallede, evde, dolmuşta... Her bölüm küçük bir hikâye. Eşyaları sürükle, birleştir, ters köşeyi bul!</p>
     <button class="b-main" id="startBtn">▶ OYNA</button>
     <button class="b-sec" id="mapOpenBtn" style="max-width:330px">🗺️ Bölümler</button>
+    <button class="b-sec" id="digerBtn" style="max-width:330px;margin-top:0">📱 Diğer uygulamalarımız</button>
     <p id="startInfo" style="font-size:14px;opacity:.95"></p>
     <p style="font-size:13px;opacity:.8">100 bölüm · 1–25 kolay · 26–100 zor (3 can)</p>
   </div>
@@ -146,6 +147,15 @@
     <p id="winText"></p>
     <button class="b-main" id="nextBtn">Sonraki bölüm ▶</button>
     <button class="b-sec" id="toMapBtn">🗺️ Haritaya dön</button>
+  </div>
+</div>
+
+<!-- DİĞER UYGULAMALAR -->
+<div class="overlay" id="digerOverlay">
+  <div class="card">
+    <h3>📱 Diğer uygulamalarımız</h3>
+    <div id="digerListe"></div>
+    <button class="b-main" id="digerKapat">Kapat</button>
   </div>
 </div>
 
@@ -217,6 +227,7 @@
 
 <script src="bolumler2.js"></script>
 <script src="reklam.js"></script>
+<script src="diger.js"></script>
 <script>
 // ---------- BÖLÜMLER ----------
 const LEVELS = [
@@ -1846,6 +1857,8 @@ $("resetBtn").onclick=()=>{ SFX.tap(); loadLevel(li); };
 $("zorOk").onclick=()=>{ SFX.tap(); $("zorOverlay").classList.remove("show"); };
 $("startBtn").onclick=()=>{ SFX.tap(); startLevel(siradaki()); };
 $("mapOpenBtn").onclick=()=>{ SFX.tap(); openMap(); };
+$("digerBtn").onclick=()=>{ SFX.tap(); $("digerListe").innerHTML=digerUygulamalar("tv.dukkan.akilvarmi"); $("digerOverlay").classList.add("show"); };
+$("digerKapat").onclick=()=>{ SFX.tap(); $("digerOverlay").classList.remove("show"); };
 $("backBtn").onclick=()=>{ SFX.tap(); openMap(); };
 $("homeBtn").onclick=()=>{ SFX.tap(); anaEkran(); };
 $("soundBtn").onclick=()=>{ save.sound=!save.sound; persist(); renderMap(); SFX.tap(); };
