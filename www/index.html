@@ -188,7 +188,11 @@ svg{display:block}
 #fx{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:80;pointer-events:none}
 #bildiri{position:fixed;left:50%;bottom:calc(var(--rek) + 96px);transform:translateX(-50%);z-index:95;max-width:86vw;width:max-content;padding:11px 18px 10px;border-radius:18px;background:var(--koyu);color:#fff;font-size:16px;line-height:1.15;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
 #bildiri.acik{opacity:1}
+.bosluksuz .btn>*+*,.bosluksuz .hap>*+*,.bosluksuz .gust>*+*,.bosluksuz .bas>*+*,.bosluksuz #konus>*+*,.bosluksuz .odul>*+*,.bosluksuz .sandik>*+*,.bosluksuz .liste li>*+*,.bosluksuz .ayar>*+*,.bosluksuz .sec>*+*{margin-left:8px}
+.bosluksuz .fiyat>*+*{margin-left:3px}.bosluksuz #oyna>*+*{margin-left:0}
 </style>
+<script>/* Çok eski telefonlarda (Chrome 84 öncesi) kutular arası boşluk çalışmaz; varsa "bosluksuz" sınıfı devreye girer */
+(function(){var d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;row-gap:1px;position:absolute";d.appendChild(document.createElement("i"));d.appendChild(document.createElement("i"));document.documentElement.appendChild(d);if(d.scrollHeight!==1)document.documentElement.classList.add("bosluksuz");d.parentNode.removeChild(d);})();</script>
 </head>
 <body>
 <section id="giris" class="ekran">

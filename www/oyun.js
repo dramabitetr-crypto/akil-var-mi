@@ -352,7 +352,9 @@
   window.addEventListener("odulluDegisti", () => { if (aktif === "oyun") gucYaz(); });
   let bz = 0; window.addEventListener("resize", () => { clearTimeout(bz); bz = setTimeout(() => { if (aktif === "oyun") ciz(); }, 60); });
   if (window.ResizeObserver) new ResizeObserver(() => { if (aktif === "oyun") yerlestir(); }).observe(sahne);
-  document.addEventListener("visibilitychange", () => Ses.sustur(document.hidden)); document.addEventListener("pointerdown", () => Ses.hazirla(), { once: true });
+  // Arka plandan dönünce bazı telefonlar tuvalle çizilen eşyaları siler: yeniden çiz
+  let gizliAn = 0; function tazele() { if (tutulan) return; cikB.clear(); document.querySelectorAll("#gmas .fl").forEach((e) => e.remove()); sus(); if (aktif === "oyun") { E = {}; sahne.querySelectorAll(".esya").forEach((e) => e.remove()); ciz(true); } }
+  document.addEventListener("visibilitychange", () => { Ses.sustur(document.hidden); if (document.hidden) gizliAn = Date.now(); else if (Date.now() - gizliAn > 800) setTimeout(tazele, 80); }); document.addEventListener("pointerdown", () => Ses.hazirla(), { once: true });
   // Uzun süre hamle yoksa maskot yardım önerir
   setInterval(() => { if (aktif === "oyun" && !bitti && !pencereAcik() && !tutulan && !document.hidden && performance.now() - sonHareket > 25000) { sonHareket = performance.now(); $("#ipucuBtn").classList.add("iste"); setTimeout(() => $("#ipucuBtn").classList.remove("iste"), 4500); Maskot.hal("dusun", 3000, $("#mas")); } }, 2000);
   // Android geri tuşu: pencere → bölümler → giriş → çıkış
