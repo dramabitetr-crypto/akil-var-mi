@@ -1,0 +1,18 @@
+cihaz sdk_gphone64_x86_64 14 Physical size: 1080x2340
+webview Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)
+Starting: Intent { cmp=tv.dukkan.akilvarmi/.MainActivity } Status: ok LaunchState: COLD Activity: tv.dukkan.akilvarmi/.MainActivity TotalTime: 5593 WaitTime: 5659 Complete 
+web alanı [0,136,1080,2274]
+ekran [393,778,2.75,"en","Chrome/113.0.5672.136","Baloo 2:unloaded,Baloo 2:loaded,Baloo 2:loaded,Baloo 2:loaded,Akil Emoji:loaded"]
+reklam boyu  ödüllü hazır false
+durum ["oyun",0]
+ilk hamle ["kettle","priz"]
+ödüllü hazır true
+ödüllü kapandı 10
+ipucu 💡 Syrup = water + sugar, then boil it. The jars look the same; tap to take a closer look, one of them is salt!
+tam ekran kapandı 10
+devam sayısı 2
+geri tuşu harita
+çökme 0 0
+konsol []
+bellek TOTAL   161955   103328    13700    18592   284816    82672    48638    31016
+süre 370202
