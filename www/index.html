@@ -1,1885 +1,227 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Akıl Var Mı?</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  :root{--ink:#2b2140;--cream:#fff8ec;--orange:#ff7a2f;--purple:#6c3cff;--green:#22b573;--red:#ff4d6d}
-  html,body{height:100%}
-  body{padding-bottom:var(--reklam,0px)}
-  body{font-family:'Baloo 2',ui-rounded,system-ui,-apple-system,Roboto,sans-serif;background:linear-gradient(160deg,#6c3cff 0%,#9a5cff 45%,#ff7a2f 100%);background-attachment:fixed;color:var(--ink);display:flex;justify-content:center;min-height:100%;overflow-x:hidden}
-  .app{width:100%;max-width:460px;min-height:100%;display:flex;flex-direction:column;padding:12px 12px 18px}
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#fff;margin-bottom:8px}
-  .pill{background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px;border:none;color:#fff;box-shadow:none;font-family:inherit}
-  button.pill{cursor:pointer}
-  .story{background:#fff;border-radius:18px;padding:10px 14px;margin-bottom:10px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
-  .story h2{font-size:21px;line-height:1.15;font-weight:800}
-  .story p{font-size:15px;line-height:1.3;color:#5a4f70}
-  .scene{position:relative;width:100%;aspect-ratio:1/1.08;border-radius:22px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.15) inset,0 6px 0 rgba(0,0,0,.12);touch-action:none}
-  .scene .floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:rgba(0,0,0,.08)}
-  .item{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;user-select:none;-webkit-user-select:none;touch-action:none;z-index:2;transition:transform .25s ease}
-  .item .em{font-size:46px;line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
-  .item .lb{font-size:12px;font-weight:700;background:rgba(255,255,255,.92);border-radius:8px;padding:1px 7px;max-width:112px;text-align:center;line-height:1.15}
-  .item.drag .em{background:rgba(255,255,255,.55);border:2px dashed rgba(43,33,64,.35);border-radius:16px;padding:4px 6px}
-  .item.dragging{transition:none;z-index:10}
-  .item.dragging .em{transform:scale(1.15)}
-  .item.hot .em{animation:pulse .6s ease}
-  .item.over .em{outline:3px solid var(--green);border-radius:16px}
-  .item.shake{animation:shake .4s}
-  @keyframes pulse{50%{transform:scale(1.25)}}
-  @keyframes shake{0%,100%{margin-left:0}25%{margin-left:-8px}75%{margin-left:8px}}
-  .waves{position:absolute;font-size:24px;animation:wave 1s infinite;z-index:1;pointer-events:none}
-  @keyframes wave{0%{opacity:0;transform:translate(0,0) scale(.8)}50%{opacity:1}100%{opacity:0;transform:translate(18px,-18px) scale(1.2)}}
-  .toast{min-height:58px;background:var(--cream);border-radius:16px;margin-top:10px;padding:10px 14px;font-size:16px;font-weight:700;line-height:1.25;display:flex;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.12)}
-  .toast.good{background:#e3fbef}
-  .toast.bad{background:#ffe8ec}
-  .row{display:flex;gap:8px;margin-top:10px}
-  button{font-family:inherit;font-weight:800;font-size:16px;border:none;border-radius:14px;padding:11px 14px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .1s}
-  button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
-  .b-hint{flex:1;background:#ffd23f;color:var(--ink)}
-  .b-reset{background:#fff;color:var(--ink)}
-  .b-main{background:var(--orange);color:#fff;font-size:20px;padding:14px 20px;width:100%}
-  .b-sec{background:#fff;color:var(--ink);font-size:16px;padding:11px 16px;width:100%;margin-top:8px}
-  .howto{color:#fff;opacity:.9;font-size:13px;text-align:center;margin-top:10px;line-height:1.3}
-  .overlay{position:fixed;inset:0 0 var(--reklam,0px) 0;background:rgba(30,15,60,.72);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
-  .overlay.show{display:flex}
-  .card{background:#fff;border-radius:24px;padding:22px 20px;max-width:380px;width:100%;text-align:center;animation:pop .3s ease}
-  @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
-  .card h3{font-size:26px;font-weight:800;line-height:1.1;margin-bottom:6px}
-  .card p{font-size:15.5px;color:#5a4f70;line-height:1.35;margin-bottom:12px}
-  .stars{font-size:40px;letter-spacing:4px;margin:4px 0 8px}
-  .ad{background:#111;color:#fff}
-  .ad h3{color:#ffd23f}
-  .ad p{color:#ddd}
-  .count{font-size:54px;font-weight:800;color:#ffd23f}
-  .tag{display:inline-block;background:#ffd23f;color:#111;font-weight:800;font-size:12px;border-radius:6px;padding:2px 8px;margin-bottom:8px}
-  .start{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;gap:14px;padding:20px 6px}
-  .logo{font-size:56px;font-weight:800;line-height:.95;text-shadow:0 5px 0 rgba(0,0,0,.2)}
-  .logo span{display:block;font-size:84px}
-  .start p{font-size:17px;opacity:.95;line-height:1.35;max-width:330px}
-  .list{text-align:left;background:#f6f1ff;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14.5px;line-height:1.45;color:var(--ink)}
-  .hidden{display:none!important}
-  .topbar .pill{white-space:nowrap}
-  #gameScreen .topbar .pill{padding:4px 10px;font-size:14px}
-  #lives{letter-spacing:1px}
-  #lives.hit{animation:shake .4s}
-  .modecard{display:block;width:100%;text-align:left;background:#f6f1ff;color:var(--ink);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:15px;line-height:1.3}
-  .modecard b{font-size:19px;display:block;margin-bottom:2px}
-  .modecard.sel{outline:3px solid var(--purple)}
-  /* HARİTA */
-  .maphead{color:#fff;text-align:center;margin:4px 0 12px}
-  .maphead h2{font-size:30px;font-weight:800;line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.2)}
-  .maphead p{font-size:15px;opacity:.9}
-  .map{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px;padding:4px 2px 10px}
-  .node{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;box-shadow:none;padding:0;color:#fff;font-weight:700}
-  .node:active{transform:none}
-  .node .ball{width:66px;height:66px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 5px 0 rgba(0,0,0,.2);position:relative}
-  .node .num{position:absolute;top:-4px;left:-4px;background:var(--purple);color:#fff;border-radius:999px;font-size:12px;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid #fff}
-  .node .st{font-size:13px;letter-spacing:1px;height:16px;line-height:16px}
-  .node .nm{font-size:11.5px;line-height:1.1;text-align:center;max-width:80px;min-height:26px;text-shadow:0 1px 0 rgba(0,0,0,.25)}
-  .node.next .ball{background:#ffd23f;animation:bob 1.2s ease-in-out infinite}
-  .node.locked .ball{background:rgba(255,255,255,.35);color:rgba(43,33,64,.55)}
-  .node.locked .nm{opacity:.6}
-  @keyframes bob{50%{transform:translateY(-5px)}}
-  .mapfoot{display:flex;gap:8px;margin-top:6px}
-  .mapfoot button{flex:1;font-size:14px;padding:9px 10px;background:rgba(255,255,255,.95);color:var(--ink)}
-  .mapsec{grid-column:1/-1;color:#fff;background:rgba(0,0,0,.18);border-radius:14px;padding:8px 12px;font-weight:800;font-size:16px;line-height:1.25;margin-top:4px}
-  .mapsec small{display:block;font-weight:600;font-size:12.5px;opacity:.9}
-  .node .sira{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-size:10px;font-weight:800;border-radius:6px;padding:1px 5px;border:2px solid #fff;white-space:nowrap}
-  .progressbar{height:12px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;margin:6px 4px 12px}
-  .progressbar div{height:100%;background:#ffd23f;border-radius:999px;transition:width .4s}
+@font-face{font-family:"Baloo 2";font-weight:600;src:url(yazi/baloo-2-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:"Baloo 2";font-weight:600;src:url(yazi/baloo-2-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200C,U+200E-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Baloo 2";font-weight:800;src:url(yazi/baloo-2-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:"Baloo 2";font-weight:800;src:url(yazi/baloo-2-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200C,U+200E-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Akil Emoji";src:url(yazi/emoji.woff2) format("woff2");font-display:block}
+:root{--koyu:#2b2140;--soluk:#6a5d85;--mor:#7a4bff;--mor2:#4a22c4;--tur:#ff8f2e;--tur2:#cc5a0a;--yesil:#2fc76d;--yesil2:#158f49;--mavi:#3a8dff;--mavi2:#1f5fc4;--kirmizi:#ff4d6d;--sari:#ffd23f;--ust:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--alt:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--rek:var(--reklam,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;color:var(--koyu);font-family:"Baloo 2","Akil Emoji",system-ui,-apple-system,Roboto,"Noto Sans",sans-serif;font-weight:600}
+body{position:fixed;top:0;right:0;bottom:0;left:0;background:#7b45ff linear-gradient(165deg,#6433f5 0%,#9a52ff 44%,#ff7d3c 100%)}
+body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 42q0-14 14-14t14 14q0 9-9 13-5 3-5 9M42 76v1M122 24l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1zM126 112a16 16 0 0 1 8 30v6h-16v-6a16 16 0 0 1 8-30M121 158h10M30 124h12v-8a7 7 0 0 1 14 0v8h12v12h-8a7 7 0 0 0 0 14h8v12H30z'/%3E%3C/svg%3E")}
+button{font-family:inherit;font-weight:800;border:0;color:inherit;background:none;cursor:pointer}
+svg{display:block}
+.ekran{position:fixed;top:0;right:0;bottom:var(--rek);left:0;display:none;flex-direction:column;align-items:stretch;width:100%;max-width:620px;margin:0 auto;padding:calc(var(--ust) + 9px) 12px calc(var(--alt) + 10px)}
+.ekran.acik{display:flex}
+.bos{flex:1}
+/* düğmeler */
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;border-radius:19px;padding:7px 16px;font-size:min(20px,4.85vw);line-height:1.08;color:#fff;background:linear-gradient(#58df8e,var(--yesil) 55%,#26b45f);box-shadow:0 5px 0 var(--yesil2),0 9px 16px rgba(40,10,90,.26),inset 0 2px 0 rgba(255,255,255,.5);text-shadow:0 2px 2px rgba(0,0,0,.2);transition:transform .07s,box-shadow .07s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--yesil2),inset 0 2px 0 rgba(255,255,255,.4)}
+.btn.tur{background:linear-gradient(#ffb959,var(--tur) 55%,#f97c16);box-shadow:0 5px 0 var(--tur2),0 9px 16px rgba(40,10,90,.26),inset 0 2px 0 rgba(255,255,255,.55)}
+.btn.mor{background:linear-gradient(#a985ff,var(--mor) 55%,#6a39f2);box-shadow:0 5px 0 var(--mor2),0 9px 16px rgba(40,10,90,.26),inset 0 2px 0 rgba(255,255,255,.45)}
+.btn.kir{background:linear-gradient(#ff8398,var(--kirmizi) 55%,#ee3557);box-shadow:0 5px 0 #b81a3b,0 9px 16px rgba(40,10,90,.26),inset 0 2px 0 rgba(255,255,255,.45)}
+.btn.beyaz{background:linear-gradient(#fff,#f1ecfb);color:var(--koyu);text-shadow:none;box-shadow:0 5px 0 #c6b9e2,0 8px 14px rgba(40,10,90,.18),inset 0 2px 0 #fff;font-size:17px;min-height:47px}
+.btn+.btn{margin-top:12px}
+.btn[disabled]{filter:grayscale(.7);opacity:.6}
+.yuv{position:relative;flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(#fff,#efe9fb);box-shadow:0 4px 0 #c0b1e0,0 7px 12px rgba(40,10,90,.22)}
+.yuv:active{transform:translateY(3px);box-shadow:0 1px 0 #c0b1e0}
+.hap{display:inline-flex;align-items:center;gap:6px;height:37px;padding:1px 13px 0 8px;border-radius:19px;background:rgba(38,16,92,.55);color:#fff;font-weight:800;font-size:18px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2);white-space:nowrap}
+.hap svg{flex:none}
+.sayac{position:absolute;top:-8px;right:-7px;min-width:25px;height:25px;border-radius:13px;background:var(--kirmizi);color:#fff;border:2.5px solid #fff;font-size:14px;line-height:21px;text-align:center;padding:0 4px;animation:nabiz 1s infinite}
+@keyframes nabiz{50%{transform:scale(1.05)}}
+/* giriş */
+#giris{align-items:center}
+.gust{width:100%;display:flex;align-items:center;gap:8px}
+.gust .ara{flex:1}
+.logo{margin-top:min(3.2vh,28px);text-align:center;font-weight:800;line-height:.8;transform:rotate(-3deg);filter:drop-shadow(0 7px 0 rgba(43,20,90,.4))}
+.logo span{display:block;color:#fff;-webkit-text-stroke:11px var(--koyu);paint-order:stroke fill}
+.logo .l1{font-size:min(20vw,12.6vh,104px)}
+.logo .l2{font-size:min(20vw,12.6vh,104px);color:var(--sari);margin-top:1px}
+#gmas{position:relative;width:min(68vw,40vh,330px);height:min(68vw,40vh,330px);margin:min(3vh,26px) 0 0;flex:0 1 auto;min-height:0}
+#gmas .fl{position:absolute;animation:yuz 3.2s ease-in-out infinite}
+@keyframes yuz{50%{transform:translateY(-12px) rotate(6deg)}}
+.galt{margin:min(1.6vh,14px) 14px 0;max-width:360px;text-align:center;color:#fff;font-size:17px;line-height:1.18;text-shadow:0 2px 3px rgba(43,20,90,.35)}
+#oyna{width:min(78vw,340px);min-height:74px;font-size:31px!important;border-radius:27px;animation:nabiz 1.6s ease-in-out infinite;flex-direction:column;gap:0}
+#oyna small{font-size:15px;opacity:.95;line-height:1.1}
+.kareler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:400px;margin-top:20px}
+.kare{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:70px;padding:6px 4px 5px;border-radius:19px;font-size:13.5px;line-height:1.05;text-align:center;background:linear-gradient(#fff,#f1ecfb);box-shadow:0 5px 0 #c0b1e0,0 9px 14px rgba(40,10,90,.22)}
+.kare i{font-style:normal;font-size:30px;line-height:1.1}
+.kare:active{transform:translateY(4px);box-shadow:0 1px 0 #c0b1e0}
+/* harita */
+#harita{padding-left:0;padding-right:0}
+#harita .gust{padding:0 12px 8px}
+#harita h1{flex:1;color:#fff;font-size:25px;line-height:1;text-shadow:0 3px 0 rgba(43,20,90,.35)}
+.cubuk{height:14px;margin:0 14px 4px;background:rgba(38,16,92,.45);border-radius:9px;padding:3px}
+.cubuk div{height:100%;min-width:8px;background:linear-gradient(#ffe27a,#ffc21f);border-radius:6px}
+.ozet{margin:0 16px 8px;color:#fff;font-size:14px;text-align:center}
+#dugumler{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 8px;align-content:start;padding:8px 14px 24px}
+@media(min-width:540px){#dugumler{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.bas{grid-column:1/-1;display:flex;align-items:center;gap:10px;color:#fff;background:rgba(38,16,92,.38);border-radius:17px;padding:8px 14px;font-weight:800;font-size:18px;line-height:1.05}
+.bas i{font-style:normal;font-size:26px}
+.bas small{display:block;font-weight:600;font-size:13.5px;opacity:.92;margin-top:2px}
+.dugum{display:flex;flex-direction:column;align-items:center;color:#fff;min-width:0}
+.dugum .top{position:relative;width:min(17vw,76px);height:min(17vw,76px);border-radius:24px;display:grid;place-items:center;font-size:min(9.4vw,42px);line-height:1;background:linear-gradient(#fff,#f0eafb);box-shadow:0 5px 0 #b9a8de,0 8px 12px rgba(40,10,90,.2)}
+.dugum .no{position:absolute;top:-8px;left:-6px;min-width:26px;height:24px;border-radius:12px;background:var(--mor);color:#fff;border:2px solid #fff;font-size:13px;line-height:21px;text-align:center;padding:0 5px}
+.dugum .yl{height:17px;margin-top:8px;display:flex;gap:1px}
+.dugum .nm{font-size:12px;line-height:1.05;text-align:center;min-height:25px;text-shadow:0 1px 2px rgba(43,20,90,.5);overflow:hidden;max-width:100%;word-break:break-word}
+.dugum.sira .top{background:linear-gradient(#ffe27a,#ffc21f);box-shadow:0 5px 0 #cf8a08,0 8px 12px rgba(40,10,90,.2);animation:zip 1.1s ease-in-out infinite}
+@keyframes zip{50%{transform:translateY(-7px)}}
+.dugum.kilit .top{background:rgba(255,255,255,.28);box-shadow:none;font-size:min(7.4vw,33px)}
+.dugum.kilit .no{background:rgba(38,16,92,.6)}
+.dugum.kilit .nm{opacity:.65}
+.etk{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);background:var(--tur);color:#fff;font-size:11px;font-weight:800;line-height:15px;border-radius:8px;padding:1px 7px 0;border:2px solid #fff;white-space:nowrap}
+/* oyun */
+#oyun{padding-left:10px;padding-right:10px}
+#oyun .gust{gap:6px;justify-content:space-between}
+#oyun .hap{height:35px;font-size:16px;padding:1px 10px 0 9px}
+#oyun .yuv{width:41px;height:41px}
+#canlar{gap:2px;padding:0 9px}
+#canlar span{font-size:18px;line-height:1;transition:transform .3s}
+#canlar span.yok{filter:grayscale(1) brightness(1.5);opacity:.45;transform:scale(.8)}
+#canlar.vur{animation:titre .4s}
+#kart{background:#fff;border-radius:20px;margin-top:9px;padding:9px 14px 8px;box-shadow:0 5px 0 rgba(43,20,90,.28)}
+#kart h2{font-size:20px;line-height:1.08;font-weight:800}
+#kart h2 small{display:inline-block;background:#efe7ff;color:#5a2fe0;border-radius:9px;font-size:13px;font-weight:800;padding:2px 8px 1px;margin-right:6px;vertical-align:2px}
+#kart p{font-size:15px;line-height:1.19;color:#54486e;margin-top:3px}
+#sahne{position:relative;flex:1;min-height:200px;margin-top:9px;border-radius:26px;border:5px solid #fff;overflow:hidden;background:#fff center bottom/cover;box-shadow:0 6px 0 rgba(43,20,90,.28);touch-action:none}
+#sahne.salla{animation:titre .35s}
+@keyframes titre{0%,100%{margin-left:0;margin-right:0}20%,60%{margin-left:-7px;margin-right:7px}40%,80%{margin-left:7px;margin-right:-7px}}
+#kizar{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:20;opacity:0;box-shadow:inset 0 0 0 6px var(--kirmizi),inset 0 0 60px rgba(255,60,90,.65);transition:opacity .25s;border-radius:21px}
+#kizar.v{opacity:1;transition:none}
+.esya{position:absolute;left:0;top:0;z-index:2;touch-action:none;transition:transform .32s cubic-bezier(.3,1.4,.5,1);will-change:transform}
+.esya .ic{display:flex;flex-direction:column;align-items:center}
+.esya canvas{display:block;pointer-events:none}
+.esya .lb{position:relative;margin-top:-5px;max-width:112px;text-align:center;font-size:12.5px;font-weight:800;line-height:1.04;border-radius:10px;padding:3px 8px 2px;color:#fff;background:rgba(43,33,64,.78);pointer-events:none}
+.esya.tut{z-index:3;cursor:grab}
+.esya.tut .lb{color:var(--koyu);background:#fff;box-shadow:0 2px 0 rgba(43,33,64,.28)}
+.esya.tut canvas{animation:sal 2.6s ease-in-out infinite}
+.esya:nth-child(3n) canvas{animation-delay:-.9s}.esya:nth-child(3n+1) canvas{animation-delay:-1.7s}
+@keyframes sal{50%{transform:translateY(-3px) rotate(1.6deg)}}
+.esya.gel .ic{animation:gel .35s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes gel{from{transform:scale(0)}}
+.esya.git{transition:none;opacity:0;pointer-events:none}
+.esya.git .ic{animation:git .2s forwards}
+@keyframes git{to{transform:scale(0)}}
+.esya.surukle{transition:none;z-index:12}
+.esya.surukle .ic{transform:translateY(-9px) scale(1.13)}
+.esya.surukle canvas{animation:none;filter:drop-shadow(0 10px 5px rgba(43,33,64,.3))}
+.esya.hedef .ic{transform:scale(1.13)}
+.esya.hedef::before{content:"";position:absolute;top:-7px;right:-7px;bottom:-7px;left:-7px;border-radius:24px;background:rgba(255,255,255,.55);box-shadow:0 0 0 4px var(--yesil)}
+.esya.patla .ic{animation:pat .45s}
+@keyframes pat{40%{transform:scale(1.32)}70%{transform:scale(.94)}}
+.esya.hayir .ic{animation:hayir .4s}
+@keyframes hayir{0%,100%{transform:none}25%{transform:translateX(-9px) rotate(-5deg)}75%{transform:translateX(9px) rotate(5deg)}}
+.dalga{position:absolute;font-size:25px;animation:dalga 1s infinite;z-index:1;pointer-events:none}
+@keyframes dalga{0%{opacity:0;transform:scale(.8)}50%{opacity:1}100%{opacity:0;transform:translate(18px,-18px) scale(1.2)}}
+#elim{position:absolute;left:0;top:0;z-index:30;font-size:54px;line-height:1;pointer-events:none;display:none;filter:drop-shadow(0 5px 4px rgba(43,33,64,.4))}
+#konus{display:flex;align-items:flex-end;gap:8px;margin-top:8px}
+#mas{flex:none;width:78px;height:78px;margin:-18px -4px -2px -4px;position:relative;z-index:4;pointer-events:none}
+#balon{position:relative;flex:1;min-width:0;height:74px;display:flex;align-items:center;background:#fffaf0;border-radius:18px;padding:7px 13px 6px;font-size:15.5px;line-height:1.16;box-shadow:0 4px 0 rgba(43,20,90,.26)}
+#balon::before{content:"";position:absolute;left:-9px;bottom:17px;border:9px solid transparent;border-right-color:inherit;border-left:0;filter:none}
+#balon::after{content:"";position:absolute;left:-10px;bottom:16px;width:14px;height:20px;background:inherit;clip-path:polygon(100% 0,0 60%,100% 100%)}
+#balon.iyi{background:#d9fbe6}#balon.kotu{background:#ffe1e6}#balon.fikir{background:#fff1b8}
+#balon.yeni{animation:bal .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bal{from{transform:scale(.93)}}
+#gucler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:11px}
+.guc{position:relative;height:59px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:13px;line-height:1;background:linear-gradient(#a985ff,var(--mor) 60%,#6a39f2);box-shadow:0 5px 0 var(--mor2),0 8px 12px rgba(40,10,90,.24),inset 0 2px 0 rgba(255,255,255,.45);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.guc:active{transform:translateY(4px);box-shadow:0 1px 0 var(--mor2),inset 0 2px 0 rgba(255,255,255,.45)}
+.guc i{font-style:normal;font-size:25px;line-height:1.12;text-shadow:none}
+.guc.sari{background:linear-gradient(#ffe27a,#ffc21f 60%,#ffb300);box-shadow:0 5px 0 #c98406,0 8px 12px rgba(40,10,90,.24),inset 0 2px 0 rgba(255,255,255,.6);color:#5a3a00;text-shadow:none}
+.guc.mavi{background:linear-gradient(#6fb2ff,var(--mavi) 60%,#2c7df0);box-shadow:0 5px 0 var(--mavi2),0 8px 12px rgba(40,10,90,.24),inset 0 2px 0 rgba(255,255,255,.45)}
+.guc.gri{background:linear-gradient(#fff,#efe9fb);box-shadow:0 5px 0 #c0b1e0,0 8px 12px rgba(40,10,90,.2);color:var(--koyu);text-shadow:none}
+.guc.iste{animation:nabiz .7s infinite}
+.guc span{max-width:100%;padding:0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fiyat{position:absolute;top:-9px;right:-3px;display:flex;align-items:center;gap:3px;height:20px;padding:0 6px 0 4px;border-radius:10px;background:var(--koyu);color:#fff;font-size:12px;font-weight:800;border:2px solid #fff;text-shadow:none}
+@media(max-height:700px){#kart{padding:6px 12px 5px;margin-top:7px}#kart h2{font-size:17.5px}#kart p{font-size:13.5px;line-height:1.13}#sahne{margin-top:7px}#mas{width:66px;height:66px}#balon{height:62px;font-size:14px;padding:4px 11px 3px}.guc{height:52px;font-size:12px}.guc i{font-size:22px}.esya .lb{font-size:11.5px;max-width:100px}#gucler{margin-top:10px}}
+@media(min-width:560px){#kart h2{font-size:25px}#kart p{font-size:18px}#balon{font-size:19px;height:92px}#mas{width:104px;height:104px}.guc{height:72px;font-size:16px}.guc i{font-size:32px}.esya .lb{font-size:16px;max-width:150px}}
+/* pencere */
+#perde{position:fixed;top:0;right:0;bottom:var(--rek);left:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px 18px;background:rgba(30,12,70,.68)}
+#perde.acik{display:flex}
+#pencere{position:relative;width:100%;max-width:390px;max-height:100%;display:flex;flex-direction:column;background:#fff;border-radius:28px;padding:44px 18px 20px;text-align:center;box-shadow:0 8px 0 #c6b9e2,0 22px 40px rgba(20,5,50,.4);animation:pnc .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pnc{from{transform:scale(.75);opacity:0}}
+.serit{position:absolute;top:-23px;left:50%;transform:translateX(-50%);max-width:calc(100% - 26px);width:max-content;padding:7px 19px 6px;border-radius:18px;background:linear-gradient(#a985ff,var(--mor) 60%,#6a39f2);color:#fff;font-weight:800;font-size:min(22px,5.3vw);line-height:1.05;box-shadow:0 5px 0 var(--mor2),inset 0 2px 0 rgba(255,255,255,.4)}
+.serit.yes{background:linear-gradient(#58df8e,var(--yesil) 60%,#26b45f);box-shadow:0 5px 0 var(--yesil2),inset 0 2px 0 rgba(255,255,255,.45)}
+.serit.kir{background:linear-gradient(#ff8398,var(--kirmizi) 60%,#ee3557);box-shadow:0 5px 0 #b81a3b,inset 0 2px 0 rgba(255,255,255,.4)}
+.serit.sar{background:linear-gradient(#ffb959,var(--tur) 60%,#f97c16);box-shadow:0 5px 0 var(--tur2),inset 0 2px 0 rgba(255,255,255,.5)}
+#pencere .govde{overflow-y:auto;touch-action:pan-y;padding:2px 2px 8px;margin:-2px -2px -8px}
+#pencere p{font-size:16.5px;line-height:1.24;color:#54486e;margin-bottom:12px}
+#pencere .kap{position:absolute;top:-14px;right:-6px;width:42px;height:42px;border-radius:50%;background:var(--kirmizi);border:3px solid #fff;color:#fff;font-size:20px;line-height:36px;box-shadow:0 4px 8px rgba(20,5,50,.3);z-index:2}
+.pmas{width:min(118px,16vh);height:min(118px,16vh);margin:24px auto 8px}
+.yildizlar{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:2px 0 8px;height:84px}
+.yildizlar svg{width:66px;height:66px;overflow:visible}
+.yildizlar svg:nth-child(2){width:84px;height:84px;margin-bottom:9px}
+.yildizlar .dol{transform-origin:center;transform-box:fill-box;animation:yil .45s cubic-bezier(.3,1.9,.5,1) backwards}
+@keyframes yil{from{transform:scale(0) rotate(-70deg)}}
+.odul{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 17px 0 11px;margin-bottom:12px;border-radius:21px;background:#fff3cd;color:#7a4b00;font-weight:800;font-size:22px}
+.sandik{position:relative;display:flex;align-items:center;gap:10px;margin:0 2px 15px;padding:7px 12px;border-radius:17px;background:#f3edff;font-size:15px;font-weight:800;color:#5a3fb0;text-align:left}
+.sandik i{font-style:normal;font-size:30px;line-height:1}
+.sandik .cb{flex:1;height:15px;border-radius:8px;background:#d9cbfa;padding:3px}
+.sandik .cb div{height:100%;border-radius:5px;background:linear-gradient(#ffb959,var(--tur));transition:width .5s .5s}
+.liste{list-style:none;text-align:left;margin:2px 0 14px}
+.liste li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.2;color:#54486e;padding:6px 0}
+.liste i{flex:none;font-style:normal;font-size:24px;line-height:1.05}
+.liste b{color:var(--koyu);font-weight:800}
+.gunler{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 15px}
+.gn{border-radius:15px;background:#f3edff;padding:7px 2px 5px;font-size:12.5px;line-height:1.1;color:#6a5d85;border:3px solid transparent}
+.gn b{display:block;font-size:17px;font-weight:800;color:var(--koyu)}
+.gn i{font-style:normal;font-size:24px;line-height:1.15;display:block}
+.gn.al{opacity:.55}.gn.bu{background:#fff3cd;border-color:#ffc21f;animation:nabiz 1s infinite}
+.gn.son{grid-column:span 2}
+.ayar{display:flex;align-items:center;gap:12px;padding:7px 3px;font-size:18px;font-weight:800;text-align:left;width:100%}
+.ayar i{font-style:normal;font-size:25px;width:32px;text-align:center}
+.ayar span{flex:1}
+.anah{position:relative;width:60px;height:33px;border-radius:17px;background:#cfc4e6;transition:background .2s}
+.anah::after{content:"";position:absolute;left:4px;top:4px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .2s}
+.anah.acik{background:var(--yesil)}.anah.acik::after{left:31px}
+.sec{display:flex;gap:6px}.sec button{padding:6px 12px 5px;border-radius:12px;background:#efe9fb;font-size:15px}.sec .secili{background:var(--mor);color:#fff}
+.bag{display:block;margin:12px auto 0;padding:5px 12px;font-size:15px;font-weight:800;color:#6a39f2;text-decoration:underline}
+#ortu{position:fixed;top:0;right:0;bottom:0;left:0;z-index:90;display:none}#ortu.acik{display:block}
+#fx{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:80;pointer-events:none}
+#bildiri{position:fixed;left:50%;bottom:calc(var(--rek) + 96px);transform:translateX(-50%);z-index:95;max-width:86vw;width:max-content;padding:11px 18px 10px;border-radius:18px;background:var(--koyu);color:#fff;font-size:16px;line-height:1.15;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
+#bildiri.acik{opacity:1}
 </style>
 </head>
 <body>
-<div class="app">
-
-  <!-- BAŞLANGIÇ -->
-  <div id="startScreen" class="start">
-    <div class="logo"><img src="simge.png" alt="" style="display:block;width:120px;height:120px;margin:0 auto 14px;text-shadow:none">Akıl Var Mı?</div>
-    <p>Mahallede, evde, dolmuşta... Her bölüm küçük bir hikâye. Eşyaları sürükle, birleştir, ters köşeyi bul!</p>
-    <button class="b-main" id="startBtn">▶ OYNA</button>
-    <button class="b-sec" id="mapOpenBtn" style="max-width:330px">🗺️ Bölümler</button>
-    <button class="b-sec" id="digerBtn" style="max-width:330px;margin-top:0">📱 Diğer uygulamalarımız</button>
-    <p id="startInfo" style="font-size:14px;opacity:.95"></p>
-    <p style="font-size:13px;opacity:.8">100 bölüm · 1–25 kolay · 26–100 zor (3 can)</p>
-  </div>
-
-  <!-- HARİTA -->
-  <div id="mapScreen" class="hidden" style="display:flex;flex-direction:column">
-    <div class="topbar">
-      <button class="pill" id="homeBtn">🏠</button>
-      <div class="pill">⭐ <span id="mapStars">0</span></div>
-      <div class="pill">🪙 <span id="mapCoins">0</span></div>
-      <button class="pill" id="soundBtn">🔊</button>
-    </div>
-    <div class="maphead"><h2>Bölümler</h2><p id="mapSub">Sıradaki bölüm sarı renkte zıplıyor 👇</p></div>
-    <div class="progressbar"><div id="pbar" style="width:0%"></div></div>
-    <div class="map" id="map"></div>
-    <div class="mapfoot"><button id="wipeBtn">↺ İlerlemeyi sıfırla</button></div>
-  </div>
-
-  <!-- OYUN -->
-  <div id="gameScreen" class="hidden" style="display:flex;flex-direction:column">
-    <div class="topbar">
-      <button class="pill" id="backBtn">🗺️ Harita</button>
-      <div class="pill" id="lvlPill">Bölüm 1</div>
-      <div class="pill" id="lives">❤️❤️❤️</div>
-      <div class="pill">🪙 <span id="coins">0</span></div>
-    </div>
-    <div class="story"><h2 id="title"></h2><p id="story"></p></div>
-    <div class="scene" id="scene"></div>
-    <div class="toast" id="toast">Bir eşyayı sürükleyip başka bir şeyin üstüne bırak. Dokunursan eşyaya yakından bakarsın.</div>
-    <div class="row">
-      <button class="b-hint" id="hintBtn">💡 İpucu</button>
-      <button class="b-reset" id="resetBtn">↺</button>
-    </div>
-    <div class="howto">Kesik çizgili eşyalar sürüklenebilir 👆</div>
-  </div>
-</div>
-
-<!-- BÖLÜM SONU -->
-<div class="overlay" id="winOverlay">
-  <div class="card">
-    <h3 id="winTitle">Helal olsun! 🎉</h3>
-    <div class="stars" id="stars">⭐⭐⭐</div>
-    <p id="winText"></p>
-    <button class="b-main" id="nextBtn">Sonraki bölüm ▶</button>
-    <button class="b-sec" id="toMapBtn">🗺️ Haritaya dön</button>
-  </div>
-</div>
-
-<!-- DİĞER UYGULAMALAR -->
-<div class="overlay" id="digerOverlay">
-  <div class="card">
-    <h3>📱 Diğer uygulamalarımız</h3>
-    <div id="digerListe"></div>
-    <button class="b-main" id="digerKapat">Kapat</button>
-  </div>
-</div>
-
-<!-- KİLİTLİ -->
-<div class="overlay" id="lockOverlay">
-  <div class="card">
-    <h3>🔒 Kilitli</h3>
-    <p>Bu bölümü açmak için önce sıradaki bölümü bitir.</p>
-    <button class="b-main" id="lockOk">Tamam</button>
-  </div>
-</div>
-
-<!-- SIFIRLA ONAYI -->
-<div class="overlay" id="wipeOverlay">
-  <div class="card">
-    <h3>Emin misin?</h3>
-    <p>Bütün yıldızlar, altınlar ve açılan bölümler silinir.</p>
-    <button class="b-main" id="wipeYes" style="background:var(--red)">Evet, sıfırla</button>
-    <button class="b-sec" id="wipeNo">Vazgeç</button>
-  </div>
-</div>
-
-<!-- ZOR BÖLÜMLER BAŞLIYOR -->
-<div class="overlay" id="zorOverlay">
-  <div class="card">
-    <h3>🧠 Zor bölümler başlıyor!</h3>
-    <div class="list">
-      ❤️❤️❤️ Her bölümde <b>3 canın</b> var. Her yanlış hamle bir can götürür.<br>
-      💡 İpucu artık <b>20 altın</b>. İpucu alırsan en fazla 2 yıldız.<br>
-      🤔 Eşyaları sürüklemeden önce dokunup incele, sonra düşün!
-    </div>
-    <button class="b-main" id="zorOk">Hazırım! ▶</button>
-  </div>
-</div>
-
-<!-- CANLAR BİTTİ -->
-<div class="overlay" id="failOverlay">
-  <div class="card">
-    <h3>Canların bitti! 💔</h3>
-    <p id="failText">3 yanlış hamle yaptın. Bu sefer önce düşün, sonra sürükle!</p>
-    <button class="b-main" id="retryBtn">↺ Tekrar dene</button>
-    <button class="b-sec" id="failMapBtn">🗺️ Haritaya dön</button>
-  </div>
-</div>
-
-<!-- İPUCU ONAYI -->
-<div class="overlay" id="hintOverlay">
-  <div class="card">
-    <h3>💡 İpucu al?</h3>
-    <p id="hintAsk">İpucu 20 🪙. Bu bölümde en fazla 2 yıldız alabilirsin.</p>
-    <button class="b-main" id="hintYes">Evet, 20 🪙 ver</button>
-    <button class="b-sec" id="hintNo">Vazgeç, kendim bulurum</button>
-  </div>
-</div>
-
-<!-- OYUN SONU -->
-<div class="overlay" id="endOverlay">
-  <div class="card">
-    <h3>100 bölümün hepsi bitti! 🧠🏆</h3>
-    <p id="endText">Tebrikler, gerçekten aklın var!</p>
-    <div class="list">
-      ⭐ Tüm bölümlerde 3 yıldız alabilir misin?<br>
-      🏆 Gerçek bir akıl küpüsün!<br>
-      📚 Yeni bölümler yakında geliyor...
-    </div>
-    <button class="b-main" id="againBtn">🗺️ Haritaya dön</button>
-  </div>
-</div>
-
-<script src="bolumler2.js"></script>
+<section id="giris" class="ekran">
+  <div class="gust"><div class="hap" id="gYildiz"></div><div class="hap" id="gAltin"></div><div class="ara"></div><button class="yuv" id="ayarBtn" aria-label="Ayarlar"></button></div>
+  <div class="logo"><span class="l1" id="ad1"></span><span class="l2" id="ad2"></span></div>
+  <div id="gmas"></div>
+  <div class="galt" id="galt"></div>
+  <div class="bos"></div>
+  <button class="btn" id="oyna"></button>
+  <div class="kareler"><button class="kare" id="haritaBtn"></button><button class="kare" id="hediyeBtn"></button><button class="kare" id="digerBtn"></button></div>
+</section>
+<section id="harita" class="ekran">
+  <div class="gust"><button class="yuv" id="evBtn"></button><h1 id="hBaslik"></h1><div class="hap" id="hYildiz"></div><div class="hap" id="hAltin"></div></div>
+  <div class="cubuk"><div id="hCubuk"></div></div>
+  <div class="ozet" id="hOzet"></div>
+  <div id="dugumler"></div>
+</section>
+<section id="oyun" class="ekran">
+  <div class="gust"><button class="yuv" id="geriBtn"></button><div class="hap" id="seviye"></div><div class="hap" id="canlar"></div><div class="hap" id="oAltin"></div><button class="yuv" id="basBtn"></button></div>
+  <div id="kart"><h2 id="baslik"></h2><p id="hikaye"></p></div>
+  <div id="sahne"></div>
+  <div id="konus"><div id="mas"></div><div id="balon"><span id="soz"></span></div></div>
+  <div id="gucler"><button class="guc sari" id="ipucuBtn"></button><button class="guc" id="gosterBtn"></button><button class="guc mavi" id="sorBtn"></button><button class="guc gri" id="gecBtn"></button></div>
+</section>
+<div id="perde"><div id="pencere"></div></div>
+<canvas id="fx"></canvas>
+<div id="ortu"></div>
+<div id="bildiri"></div>
+<script src="dil.js"></script>
+<script>document.write(Dil.bolumDosyalari.map(function(d){return '<script src="'+d+'"><\/script>';}).join(""));</script>
+<script src="sahne.js"></script>
+<script src="esyalar.js"></script>
+<script src="maskot.js"></script>
+<script src="ses.js"></script>
 <script src="reklam.js"></script>
 <script src="diger.js"></script>
-<script>
-// ---------- BÖLÜMLER ----------
-const LEVELS = [
-  {
-    title: "Çay demlenmiyor! ☕",
-    story: "Misafir kapıda, çay yok! Ama ocak bir türlü yanmıyor...",
-    bg: "linear-gradient(180deg,#ffe7b8 0%,#ffd08a 100%)",
-    hint: "Ocakla uğraşma. Mutfakta elektrikle çalışan bir şey var...",
-    win: "Su ısıtıcısını akıl ettin, misafir çayını içti!",
-    items: [
-      {id:"ocak", em:"🍳", lb:"Ocak", x:28, y:30, target:true, look:"Düğmeyi çeviriyorsun... tık tık... alev yok."},
-      {id:"tup", em:"🧯", lb:"Tüp", x:12, y:66, target:true, look:"Tüpü kaldırdın. Tüy gibi hafif!"},
-      {id:"priz", em:"🔌", lb:"Priz", x:86, y:22, target:true, look:"Duvarda bir priz. Boşta duruyor."},
-      {id:"demlik", em:"🫖", lb:"Demlik", x:58, y:34, drag:true, target:true, look:"Demlikte çay hazır, sadece kaynar su lazım."},
-      {id:"kibrit", em:"🗃️", lb:"Kibrit", x:40, y:72, drag:true, look:"Kibrit kutusu. İçinde birkaç çöp var."},
-      {id:"kettle", em:"🫗", lb:s=> s.hot ? "Su ısıtıcısı ♨️ (kaynadı)" : "Su ısıtıcısı (fişi çekik)", x:76, y:70, drag:true, look:s=> s.hot ? "Su fokur fokur kaynamış!" : "İçinde su var ama fişi takılı değil."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="kettle>priz"){ if(s.hot) return {type:"info", msg:"Zaten kaynadı, şimdi demliğe dök!"}; s.hot=true; return {type:"progress", msg:"Fişi taktın... Fokur fokur! Su kaynadı ♨️", flash:"kettle"}; }
-      if(k==="kettle>demlik") return s.hot ? {type:"win", msg:"Kaynar su demliğe! Çay demlendi ☕"} : {msg:"Su buz gibi! Önce kaynatman lazım."};
-      if(k==="demlik>ocak") return {msg:"Demliği ocağa koydun... ama ocak yanmıyor ki! 🤔"};
-      if(k==="kibrit>ocak") return {msg:"Kibriti çaktın... gaz gelmiyor. Tüpe bir baksan?"};
-      if(k==="kibrit>tup") return {msg:"Tüpe kibrit mi?! 😱 Sakın! Ayrıca tüp bomboş."};
-      if(k==="demlik>priz") return {msg:"Demliği prize mi takacaksın? 😂"};
-      if(k==="kettle>ocak") return {msg:"Elektrikli ısıtıcı ocakta ısınmaz 😅"};
-      if(t==="tup") return {msg:"Tüpü salladın... bomboş. Tüp bitmiş!"};
-      return null;
-    }
-  },
-  {
-    title: "Dolmuşta bozuk yok! 🚐",
-    story: "Okula geç kalıyorsun. Cebinde sadece 200 TL var. Şoför bozuk istiyor!",
-    bg: "linear-gradient(180deg,#bfe6ff 0%,#8fd0ff 100%)",
-    hint: "Şoför bozamıyor... Peki durakta kim seve seve para bozar? Karnın da aç zaten 😉",
-    win: "Simit aldın, üstünü bozuk aldın, dolmuşa bindin. Hem tok hem zamanında!",
-    items: [
-      {id:"sofor", em:"🧔", lb:"Şoför", x:22, y:28, target:true, look:"\"Bozuk ver abi, 200'lük bozamam!\""},
-      {id:"teyze", em:"👵", lb:"Teyze", x:74, y:26, target:true, look:"Teyze çantasını karıştırıyor, gözlüğünü arıyor."},
-      {id:"simitci", em:"🧑‍🍳", lb:"Simitçi", x:78, y:66, target:true, look:"\"Taze simit! Sıcak sıcak!\""},
-      {id:"para", em:"💵", lb:"200 TL", x:30, y:72, drag:true, show:s=>!s.bozuk, look:"Koca bir 200'lük. Kimse bozamıyor."},
-      {id:"bozuk", em:"🪙", lb:"Bozuk para", x:30, y:72, drag:true, show:s=>s.bozuk, look:"Şıngır şıngır bozuk para!"},
-      {id:"simit", em:"🥯", lb:"Simit", x:52, y:80, drag:true, show:s=>s.bozuk, look:"Mis gibi susamlı simit."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="para>sofor") return {msg:"Şoför: \"Abi bozamam dedim ya! Bozuk ver!\""};
-      if(k==="para>teyze") return {msg:"Teyze: \"Evladım bende de yok, maaşı bekliyorum\" 😄"};
-      if(k==="para>simitci"){ s.bozuk=true; return {type:"progress", msg:"Bir simit aldın, simitçi üstünü bozuk verdi! 🥯🪙", flash:"bozuk"}; }
-      if(k==="bozuk>sofor") return {type:"win", msg:"Şoför: \"Sağ ol abi, buyur geç!\" 🚐"};
-      if(k==="simit>sofor") return {msg:"Şoför simidi aldı, teşekkür etti... ama hâlâ para istiyor 😂"};
-      if(k==="simit>teyze") return {msg:"Teyze çok sevindi, dua etti 🤲 Ama yol parası duruyor."};
-      if(k==="bozuk>teyze") return {msg:"Teyzeye para mı veriyorsun? O da şaşırdı 😅"};
-      if(k==="bozuk>simitci") return {msg:"Simitçi: \"Bir simit daha mı? Doydun bence!\""};
-      return null;
-    }
-  },
-  {
-    title: "Bebek uyumuyor! 👶",
-    story: "Bebek bir türlü uyumuyor, anne yorgun. Ona yardım et!",
-    bg: "linear-gradient(180deg,#e2d6ff 0%,#c8b5ff 100%)",
-    hint: "Bebeğe bir şey vermeden önce kulağını aç: bu odada çok ses var...",
-    win: "Gürültünün kaynağını buldun, ninniyle bebek uyudu. Anne sana dua ediyor!",
-    items: [
-      {id:"bebek", em:s=> s.done ? "😴" : "👶", lb:"Bebek", x:30, y:32, target:true, look:"Gözleri kocaman açık, etrafı dinliyor."},
-      {id:"amca", em:"👴", lb:s=> s.quiet ? "Amca (kulaklıkla)" : "Amca (telefonda maç izliyor)", x:76, y:30, target:true, look:s=> s.quiet ? "Amca kulaklıkla mutlu mutlu izliyor." : "Telefonda yüksek sesle maç özeti izliyor! 📢 GOOOL!"},
-      {id:"biberon", em:"🍼", lb:"Biberon", x:14, y:72, drag:true, look:"Ilık süt dolu biberon."},
-      {id:"oyuncak", em:"🪇", lb:"Çıngırak", x:36, y:78, drag:true, look:"Şıkır şıkır çıngırak."},
-      {id:"ninni", em:"🎵", lb:"Ninni", x:60, y:76, drag:true, look:"\"Dandini dandini dastana...\""},
-      {id:"kulak", em:"🎧", lb:"Kulaklık", x:86, y:72, drag:true, show:s=>!s.quiet, look:"Kablosuz kulaklık. Kimin acaba?"}
-    ],
-    waves:s=> s.quiet ? null : {x:88, y:14},
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="biberon>bebek") return {msg:"Karnı tok, biberonu itti 🙅"};
-      if(k==="oyuncak>bebek") return {msg:"Çıngırağı görünce daha da uyandı! 😆"};
-      if(k==="ninni>bebek"){ if(s.quiet){ s.done=true; return {type:"win", msg:"Dandini dandini... ve mışıl mışıl uyudu 😴"}; } return {msg:"Ninni söylüyorsun ama amcanın telefonundan \"GOOOL!\" sesi geliyor, duyulmuyor!"}; }
-      if(k==="kulak>amca"){ s.quiet=true; return {type:"progress", msg:"Amca kulaklığı taktı. Ohh, sessizlik! 🤫", flash:"amca"}; }
-      if(k==="kulak>bebek") return {msg:"Bebeğe kulaklık mı? 😂 Olmaz!"};
-      if(k==="biberon>amca") return {msg:"Amca biberona garip garip baktı 🤨"};
-      if(k==="oyuncak>amca") return {msg:"Amca çıngırağı salladı, ses daha da arttı! 🙉"};
-      if(k==="ninni>amca") return {msg:"Amca ninniyi duymadı bile, maç izliyor."};
-      return null;
-    }
-  },
-  {
-    il: "Malatya",
-    title: "Kayısı hasadı! 🍑",
-    story: "Dedenin bahçesinde kayısılar olmuş, ama hepsi ağacın tepesinde. Ezmeden toplaman lazım!",
-    bg: "linear-gradient(180deg,#ffe9c7 0%,#ffc879 55%,#9fd67a 100%)",
-    hint: "Malatyalılar kayısıyı tek tek toplamaz. Önce ağacın altına bir şey serer...",
-    win: "Tam bir Malatyalı gibi topladın: önce çarşafı serdin, sonra ağacı silktin. Tek bir kayısı bile ezilmedi!",
-    items: [
-      {id:"agac", em:"🌳", lb:s=> s.done ? "Kayısı ağacı 🍑🍑🍑" : "Kayısı ağacı", x:50, y:30, target:true, look:"Dallar kayısıdan eğilmiş, ama en tepedeler."},
-      {id:"serili", em:"🛏️", lb:"Serili çarşaf", x:50, y:58, target:true, show:s=>s.serili, look:"Ağacın altına kocaman bir çarşaf serili."},
-      {id:"merdiven", em:"🪜", lb:"Merdiven", x:13, y:40, drag:true, look:"Eski bir merdiven. Bir basamağı kırık!"},
-      {id:"sopa", em:"🪵", lb:"Uzun sopa", x:85, y:42, drag:true, look:"Uzun bir sopa. Dallara yetişir."},
-      {id:"carsaf", em:"🛏️", lb:"Çarşaf", x:20, y:78, drag:true, show:s=>!s.serili, look:"Annenin eski çarşafı. Kocaman!"},
-      {id:"sepet", em:"🧺", lb:"Sepet", x:78, y:78, drag:true, look:"Hasır sepet. Kayısılar buraya."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="merdiven>agac") return {msg:"Merdiveni dayadın... ama basamağı kırık, çıkamazsın! 😬"};
-      if(k==="sepet>agac") return {msg:"Sepeti havaya kaldırdın, tepeye yetişmiyor 😅"};
-      if(k==="carsaf>agac"){ s.serili=true; return {type:"progress", msg:"Çarşafı ağacın altına serdin. Şimdi ne yapacaksın? 🤔", flash:"serili"}; }
-      if(k==="sopa>agac" || k==="sopa>serili"){
-        if(s.serili){ s.done=true; return {type:"win", msg:"Dallara vurdun... kayısılar yumuşacık çarşafa yağdı! 🍑🍑🍑"}; }
-        return {msg:"Kayısılar yere düştü, hepsi ezildi! 😱 Önce yere bir şey sermen lazım."};
-      }
-      if(k==="sepet>serili") return {msg:"Sepet hazır, ama önce kayısıların düşmesi lazım."};
-      return null;
-    }
-  },
-  {
-    il: "Antalya",
-    title: "Turist yol soruyor! 🏖️",
-    story: "Bir turist sana \"Where is the beach?\" diye soruyor. Sen İngilizce bilmiyorsun!",
-    bg: "linear-gradient(180deg,#9ee3ff 0%,#5cc8f2 50%,#ffe3a1 100%)",
-    hint: "Cevap gözünün önünde. Ve bazen bir insanı da sürükleyebilirsin 😉",
-    win: "Hiç İngilizce bilmeden işi çözdün: turisti tabelaya götürdün!",
-    items: [
-      {id:"turist", em:"👱‍♀️", lb:"Turist", x:30, y:32, drag:true, target:true, look:"\"Excuse me! Where is the beach?\" Haritası da yok."},
-      {id:"tabela", em:"🪧", lb:"Tabela", x:84, y:26, target:true, look:"Tabelada ok ve \"PLAJ / BEACH 200 m\" yazıyor."},
-      {id:"sozluk", em:"📕", lb:"Sözlük", x:14, y:74, drag:true, look:"Cep sözlüğü... biraz ıslak."},
-      {id:"telefon", em:"📱", lb:"Telefon", x:40, y:78, drag:true, look:"Ekran kararmış. Şarj %0 🪫"},
-      {id:"krem", em:"🧴", lb:"Güneş kremi", x:66, y:76, drag:true, look:"Yüksek korumalı güneş kremi."},
-      {id:"dondurma", em:"🍦", lb:"Dondurma", x:88, y:66, drag:true, look:"Erimek üzere olan bir dondurma."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="turist>tabela") return {type:"win", msg:"Turist tabelayı gördü: \"Ooo, beach! Teşekkürler!\" 🏖️"};
-      if(k==="sozluk>turist") return {msg:"Sözlüğü açtın... sayfalar ıslaktan yapışmış! 📕💦"};
-      if(k==="telefon>turist") return {msg:"Telefonla çeviri yapacaktın ama şarj bitmiş 🪫"};
-      if(k==="krem>turist") return {msg:"Turist teşekkür edip kremi sürdü... ama hâlâ plajı soruyor 😄"};
-      if(k==="dondurma>turist") return {msg:"Turist dondurmayı sevdi! \"Thank you!\" Ama yine \"Beach?\" diyor."};
-      if(t==="tabela") return {msg:"Tabelaya bir şey göstermenin anlamı yok, okuyacak kişi lazım 😉"};
-      return null;
-    }
-  },
-  {
-    il: "Çorum",
-    title: "Leblebi kavanozu açılmıyor! 🫙",
-    story: "Misafire meşhur Çorum leblebisi ikram edeceksin, ama kavanozun kapağı inatla açılmıyor!",
-    bg: "linear-gradient(180deg,#fff1c9 0%,#f6d58a 100%)",
-    hint: "Kuvvet değil akıl! Kapağa hava girmesi ya da kapağın biraz genleşmesi lazım...",
-    win: "Kuvvet değil akıl! Kapağı açtın, misafir Çorum leblebisinin tadına baktı.",
-    items: [
-      {id:"misafir", em:"🧓", lb:"Misafir", x:76, y:28, target:true, look:"\"Hiç zahmet etme evladım\" diyor, ama gözü leblebide 😄"},
-      {id:"musluk", em:"🚰", lb:"Sıcak su", x:18, y:26, target:true, look:"Musluktan sıcak su akıyor."},
-      {id:"kavanoz", em:"🫙", lb:"Leblebi kavanozu", x:46, y:44, drag:true, target:true, show:s=>!s.acik, look:"Kapak sımsıkı. Çevirmeye çalıştın, kımıldamıyor!"},
-      {id:"leblebi", em:"🥜", lb:"Çorum leblebisi", x:46, y:44, drag:true, show:s=>s.acik, look:"Çıtır çıtır, mis gibi leblebi!"},
-      {id:"bicak", em:"🔪", lb:"Bıçak", x:14, y:76, drag:true, look:"Keskin mutfak bıçağı."},
-      {id:"eldiven", em:"🧤", lb:"Eldiven", x:40, y:80, drag:true, look:"Kalın bir iş eldiveni."},
-      {id:"kasik", em:"🥄", lb:"Kaşık", x:68, y:76, drag:true, look:"Metal bir tatlı kaşığı."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="kasik>kavanoz"){ s.acik=true; return {type:"progress", msg:"Kaşıkla kapağın kenarından kanırttın... \"Pıt!\" Hava girdi, kapak açıldı! 🎉", flash:"leblebi"}; }
-      if(k==="kavanoz>musluk"){ s.acik=true; return {type:"progress", msg:"Kapağı sıcak suya tuttun, metal genleşti... Açıldı! 🎉", flash:"leblebi"}; }
-      if(k==="bicak>kavanoz") return {msg:"Bıçakla mı? Elini keseceksin! 😱 Daha güvenli bir şey bul."};
-      if(k==="eldiven>kavanoz") return {msg:"Eldivenle sımsıkı tuttun, çevirdin... ama kapak yine dönmedi 😤"};
-      if(k==="kavanoz>misafir") return {msg:"Misafir de denedi: \"Yok evladım, bu açılmaz!\" 😅"};
-      if(k==="leblebi>misafir") return {type:"win", msg:"Misafir: \"Hah, Çorum leblebisi bu ya!\" 😋"};
-      return null;
-    }
-  },
-  // ---------- YENİ BÖLÜMLER (7–16) ----------
-  {
-    title: "Kumanda kayboldu! 📺",
-    story: "Maç 1 dakika sonra başlıyor, televizyon başka kanalda ve kumanda ortada yok!",
-    bg: "linear-gradient(180deg,#ffd9d0 0%,#ffb6a3 100%)",
-    hint: "Kumanda hep en sıcak, en yumuşak yerde kaybolur... Ama oradaki birini kaldırman lazım 🐾",
-    win: "Kediyi mamayla kaldırdın, kumanda altından çıktı. Maçın ilk dakikasını kaçırmadın!",
-    items: [
-      {id:"tv", em:"📺", lb:s=> s.done ? "Televizyon ⚽" : "Televizyon (dizi açık)", x:50, y:20, target:true, look:"Kanalda yemek programı var. Maç kanalı lazım!"},
-      {id:"koltuk", em:"🛋️", lb:"Koltuk", x:22, y:48, target:true, look:"Minderlerin arasına baktın: iki bozuk para, bir de cips kırıntısı."},
-      {id:"kedi", em:"🐈", lb:s=> s.kalkti ? "Kedi (mamada)" : "Kedi (yerinden kalkmıyor)", x:76, y:48, target:true, look:s=> s.kalkti ? "Mamasını yiyor, mutlu." : "Mışıl mışıl uyuyor. Altında bir şey var gibi... ama kalkmıyor!"},
-      {id:"kumanda", em:"🎮", lb:"Kumanda", x:68, y:70, drag:true, show:s=>s.kalkti, look:"İşte kumanda! Kedinin altında sıcacık kalmış."},
-      {id:"mama", em:"🥫", lb:"Kedi maması", x:16, y:80, drag:true, show:s=>!s.kalkti, look:"Ton balıklı kedi maması. Kokusu her yeri sardı."},
-      {id:"yastik", em:"🧸", lb:"Oyuncak", x:42, y:84, drag:true, look:"Kedinin peluş oyuncağı."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="mama>kedi"){ s.kalkti=true; return {type:"progress", msg:"Mama kutusunu açtın... Kedi bir sıçrayışta kalktı! Altında ne var? 👀", flash:"kumanda"}; }
-      if(k==="kumanda>tv"){ s.done=true; return {type:"win", msg:"Kanal değişti: GOOOL! Tam zamanında ⚽"}; }
-      if(k==="yastik>kedi") return {msg:"Kedi oyuncağa bir pati attı, sonra yine uyudu 😴"};
-      if(k==="mama>tv") return {msg:"Televizyon mama yemez 😂"};
-      if(k==="yastik>koltuk") return {msg:"Oyuncağı koltuğa koydun. Kumanda hâlâ yok."};
-      if(k==="mama>koltuk") return {msg:"Koltuğa mama döktün, anne görmesin 😬"};
-      if(t==="tv") return {msg:"Televizyonun tuşları bozuk, kumanda lazım!"};
-      return null;
-    }
-  },
-  {
-    title: "Takı töreninde iğne yok! 💍",
-    story: "Takı sırası sende! Çeyrek altını gelinin kurdelesine takacaksın ama elinde iğne yok.",
-    bg: "linear-gradient(180deg,#ffe0ef 0%,#ffc2dd 100%)",
-    hint: "Düğünlerde çengelli iğne kimde bulunur? Biraz gönlünü al, sonra iste 😉",
-    win: "Teyzeden iğneyi aldın, altını iğneledin, kurdeleye taktın. Salon alkışladı!",
-    items: [
-      {id:"gelin", em:"👰", lb:"Gelin", x:34, y:28, target:true, look:"Gelinin kurdelesinde altınlar sıralanmış."},
-      {id:"damat", em:"🤵", lb:"Damat", x:58, y:28, target:true, look:"Damat heyecandan terlemiş."},
-      {id:"teyze", em:"👵", lb:s=> s.igne ? "Teyze (mutlu)" : "Teyze (yakası iğne dolu)", x:84, y:34, target:true, look:"Yakasında beş tane çengelli iğne var! Ama biraz küskün, kimse ona ikram etmemiş."},
-      {id:"altin", em:"🪙", lb:s=> s.igneli ? "İğneli altın" : "Çeyrek altın", x:22, y:74, drag:true, target:true, look:"Pırıl pırıl bir çeyrek altın."},
-      {id:"lokum", em:"🍬", lb:"Lokum", x:50, y:80, drag:true, show:s=>!s.igne, look:"Bir tabak gül lokumu."},
-      {id:"igne", em:"🧷", lb:"Çengelli iğne", x:50, y:80, drag:true, show:s=>s.igne && !s.igneli, look:"Sağlam bir çengelli iğne."},
-      {id:"zarf", em:"✉️", lb:"Zarf", x:80, y:76, drag:true, look:"İçinde para olan bir zarf."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="lokum>teyze"){ s.igne=true; return {type:"progress", msg:"Teyze lokumu yedi, yüzü güldü: \"Al evladım, iğne bende bol!\" 🧷", flash:"igne"}; }
-      if(k==="igne>altin"){ s.igneli=true; return {type:"progress", msg:"Altını iğneye geçirdin. Şimdi takabilirsin! ✨", flash:"altin"}; }
-      if(k==="altin>gelin"){ if(s.igneli) return {type:"win", msg:"Altını kurdeleye iğneledin. \"Maşallah!\" sesleri yükseldi 💍👏"}; return {msg:"Altını kurdeleye koydun... şıngır! Yere düştü 😱 İğne lazım."}; }
-      if(k==="altin>teyze") return {msg:"Teyze: \"Bana değil evladım, geline tak!\" 😄"};
-      if(k==="zarf>gelin") return {msg:"Gelin zarfı aldı ama herkes altını bekliyor, sıradakiler sabırsız 😅"};
-      if(k==="altin>damat") return {msg:"Damadın kurdelesi dolu, gelininki boş! 😄"};
-      if(k==="lokum>gelin") return {msg:"Gelin şimdi lokum yiyemez, makyajı bozulur 💄"};
-      if(k==="igne>gelin") return {msg:"Boş iğneyi mi takacaksın? 😂 Önce altını geçir!"};
-      return null;
-    }
-  },
-  {
-    title: "Bayramda şeker bitti! 🍬",
-    story: "Kapı çaldı, mahallenin çocukları bayram şekeri istiyor. Ama şeker kutusu bomboş!",
-    bg: "linear-gradient(180deg,#d6f5d6 0%,#a7e3a7 100%)",
-    hint: "Anneanne lokumu hep çocukların yetişemeyeceği yere saklar. Sen de yetişemiyorsan... üstüne bir şey koy.",
-    win: "Sandalyeye çıkıp saklanan lokumu buldun. Çocuklar \"İyi bayramlar!\" diye sevinçle gitti!",
-    items: [
-      {id:"cocuk", em:"🧒", lb:"Çocuklar", x:82, y:30, target:true, look:"\"Şeker var mıııı?\" Gözleri parlıyor."},
-      {id:"dolap", em:"🗄️", lb:s=> s.cikti ? "Dolap (üst rafta lokum!)" : "Yüksek dolap", x:24, y:26, target:true, look:"En üst raf. Ne olduğu görünmüyor, elin yetişmiyor."},
-      {id:"kutu", em:"📦", lb:"Şeker kutusu", x:52, y:46, drag:true, look:"Bomboş! Sadece şeker kâğıtları kalmış."},
-      {id:"sandalye", em:"🪑", lb:"Sandalye", x:16, y:76, drag:true, show:s=>!s.cikti, look:"Sağlam bir mutfak sandalyesi."},
-      {id:"lokum", em:"🍬", lb:"Lokum kutusu", x:24, y:52, drag:true, show:s=>s.cikti, look:"Anneannenin sakladığı fıstıklı lokum!"},
-      {id:"kolonya", em:"🧴", lb:"Kolonya", x:48, y:80, drag:true, look:"Limon kolonyası."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="sandalye>dolap"){ s.cikti=true; return {type:"progress", msg:"Sandalyeye çıktın... Üst rafta saklanmış lokum kutusu! 🍬", flash:"lokum"}; }
-      if(k==="lokum>cocuk") return {type:"win", msg:"Çocuklar lokumu kaptı: \"İyi bayramlar abla/abi!\" 🎉"};
-      if(k==="kutu>cocuk") return {msg:"Boş kutuyu açtılar... yüzleri düştü 😢"};
-      if(k==="kolonya>cocuk") return {msg:"Kolonyayı ellerine döktün, mis koktular... ama \"Şeker?\" diyorlar 😄"};
-      if(k==="kutu>dolap") return {msg:"Kutuyu dolaba koydun, yine boş 😅"};
-      if(t==="dolap") return {msg:"Elin üst rafa yetişmiyor. Bir şeyin üstüne çıkman lazım!"};
-      return null;
-    }
-  },
-  {
-    title: "Sınavda kalem kırıldı! ✏️",
-    story: "Sınav başladı, kalemin ucu kırıldı ve kalemtıraşın yok. Konuşmak da yasak!",
-    bg: "linear-gradient(180deg,#e0ecff 0%,#b9d3ff 100%)",
-    hint: "Yan sıradaki arkadaşın kalemtıraşı var ama uyuyor. Konuşmadan uyandırmanın yolu?",
-    win: "Arkadaşını sessizce uyandırdın, kalemtıraşı ödünç aldın. Sınava yetiştin!",
-    items: [
-      {id:"ogretmen", em:"👩‍🏫", lb:"Öğretmen", x:50, y:18, target:true, look:"\"Sınavda konuşmak YOK!\" Kartal gibi bakıyor."},
-      {id:"arkadas", em:s=> s.uyandi ? "🙂" : "😪", lb:s=> s.uyandi ? "Arkadaş (uyanık)" : "Arkadaş (uyukluyor)", x:80, y:48, target:true, look:s=> s.uyandi ? "Kalemtıraşını uzattı." : "Sırada uyukluyor. Kalem kutusunda kalemtıraş var!"},
-      {id:"kalem", em:"✏️", lb:s=> s.done ? "Kalem (sivri)" : "Kalem (ucu kırık)", x:24, y:50, target:true, look:"Ucu kırık. Yazmıyor."},
-      {id:"cetvel", em:"📏", lb:"Cetvel", x:16, y:80, drag:true, look:"30 santimlik plastik cetvel."},
-      {id:"silgi", em:"🧽", lb:"Silgi", x:42, y:82, drag:true, look:"Yumuşak bir silgi."},
-      {id:"tiras", em:"🔺", lb:"Kalemtıraş", x:66, y:76, drag:true, show:s=>s.uyandi, look:"Arkadaşının kalemtıraşı."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="cetvel>arkadas"){ s.uyandi=true; return {type:"progress", msg:"Cetvelle hafifçe dürttün, arkadaşın uyandı ve kalemtıraşı sessizce uzattı 🤫", flash:"tiras"}; }
-      if(k==="tiras>kalem"){ s.done=true; return {type:"win", msg:"Kalemi açtın, sivri sivri! Sınava devam ✏️"}; }
-      if(k==="silgi>arkadas") return {msg:"Silgiyi attın, kafasına yumuşacık değdi... uyanmadı bile 😴"};
-      if(t==="ogretmen") return {msg:"Öğretmen: \"Yerine otur! Sınavda kalkmak yok!\" 😠"};
-      if(k==="silgi>kalem") return {msg:"Silgi kalemin ucunu düzeltmez 😅"};
-      if(k==="cetvel>kalem") return {msg:"Cetvelle kalemi mi açacaksın? 😂"};
-      return null;
-    }
-  },
-  {
-    il: "Trabzon",
-    title: "Karadeniz yağmuru geliyor! ☔",
-    story: "Çamaşırlar ipte, gök gürledi. Karadeniz'de yağmur bir dakikaya başlar!",
-    bg: "linear-gradient(180deg,#c9d6df 0%,#9fb4c4 60%,#7fbf7f 100%)",
-    hint: "Sepete bir bak, içi dolu mu? Önce boşaltacak bir yer bul.",
-    win: "Sepeti boşalttın, çamaşırları topladın. Yağmur başladığında hepsi içerideydi!",
-    items: [
-      {id:"ip", em:"👕", lb:"Çamaşır ipi", x:50, y:24, target:true, look:"İpte gömlekler, havlular, çoraplar..."},
-      {id:"masa", em:"🪵", lb:s=> s.bos ? "Masa (fındıklar üstünde 🌰)" : "Bahçe masası", x:20, y:52, target:true, look:s=> s.bos ? "Fındıklar masada, kuru ve güvende." : "Boş bir tahta masa."},
-      {id:"bulut", em:"⛈️", lb:"Kara bulut", x:84, y:14, target:true, look:"Gürül gürül! Birazdan bardaktan boşanırcasına yağacak."},
-      {id:"sepet", em:"🧺", lb:s=> s.bos ? "Sepet (boş)" : "Sepet (fındık dolu)", x:74, y:60, drag:true, look:s=> s.bos ? "Bomboş sepet, hazır." : "Ağzına kadar fındık dolu!"},
-      {id:"semsiye", em:"🌂", lb:"Şemsiye", x:20, y:82, drag:true, look:"Telleri kırık bir şemsiye."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="sepet>masa"){ if(s.bos) return {type:"info", msg:"Sepet zaten boş, şimdi çamaşırlara!"}; s.bos=true; return {type:"progress", msg:"Fındıkları masaya boşalttın. Sepet hazır! 🧺", flash:"sepet"}; }
-      if(k==="sepet>ip"){ if(s.bos) return {type:"win", msg:"Çamaşırları sepete doldurdun, içeri koştun. Tam o an şakır şakır yağmur! ☔"}; return {msg:"Sepet fındık dolu! Çamaşırları nereye koyacaksın? 🌰"}; }
-      if(k==="semsiye>ip") return {msg:"Şemsiyeyi açtın... rüzgâr ters çevirdi! 🌂💨"};
-      if(k==="semsiye>bulut") return {msg:"Buluta şemsiye mi açıyorsun? 😂"};
-      if(k==="sepet>bulut") return {msg:"Bulutu sepete koyamazsın 😄"};
-      return null;
-    }
-  },
-  {
-    il: "Kayseri",
-    title: "Pazarda 100 TL eksik! 🧺",
-    story: "Mantı malzemesi alacaksın. Satıcı 600 TL diyor, cebinde 500 TL var.",
-    bg: "linear-gradient(180deg,#fff0d6 0%,#ffd9a0 100%)",
-    hint: "Pazarlığı sen bilmiyorsan, Kayseri'de bilen birini bulursun 😉 Bazı insanlar da sürüklenebilir.",
-    win: "Kayserili dayı pazarlığı yaptı, 500 TL'ye anlaştınız. Akşam mantı var!",
-    items: [
-      {id:"satici", em:"🧑‍🌾", lb:s=> s.indirim ? "Satıcı (500 TL dedi)" : "Satıcı (600 TL)", x:30, y:30, target:true, look:s=> s.indirim ? "\"Tamam abi, 500 olsun, hayırlı olsun!\"" : "\"Fiyat 600, son söz! Bir kuruş inmem!\""},
-      {id:"dayi", em:"👴", lb:"Kayserili dayı", x:80, y:30, drag:true, target:true, look:"Pazarda herkes onu tanıyor. \"Ben bu işleri bilirim evlat\" diyor."},
-      {id:"para", em:"💵", lb:"500 TL", x:22, y:78, drag:true, look:"Beş tane 100'lük. 100 TL eksik!"},
-      {id:"kumbara", em:"🐷", lb:"Kumbara", x:50, y:80, drag:true, look:"Kardeşinin kumbarası... almak olmaz!"},
-      {id:"telefon", em:"📱", lb:"Telefon", x:80, y:76, drag:true, look:"Bankada para yok, kart da evde kalmış."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="dayi>satici"){ s.indirim=true; return {type:"progress", msg:"Dayı satıcıyla 3 dakika pazarlık etti: \"Hadi 500, bereketli olsun!\" 🤝", flash:"satici"}; }
-      if(k==="para>satici"){ if(s.indirim) return {type:"win", msg:"500 TL'yi verdin, malzemeleri aldın. Mantı akşama hazır! 🥟"}; return {msg:"Satıcı: \"Abi 100 eksik! 600 dedim!\" 😤"}; }
-      if(k==="kumbara>satici") return {msg:"Kardeşinin kumbarasını mı veriyorsun?! Ayıp! 😱"};
-      if(k==="telefon>satici") return {msg:"Satıcı: \"Kart geçmez abi, nakit!\""};
-      if(k==="para>dayi") return {msg:"Dayı: \"Paranı cebine koy evlat, para değil akıl lazım!\" 😄"};
-      return null;
-    }
-  },
-  {
-    title: "Kedi ağaçta kaldı! 🐱",
-    story: "Sokak kedisi ağaca çıkmış, inemiyor. Miyavlıyor ama kimse yetişemiyor!",
-    bg: "linear-gradient(180deg,#d8f3ff 0%,#a9e2ff 55%,#9bd68a 100%)",
-    hint: "Kediye sen gitme, kedi sana gelsin. Burnu çok iyi koku alır...",
-    win: "Mamanın kokusunu alan kedi kendi kendine indi. Kimse merdivenden düşmedi!",
-    items: [
-      {id:"agac", em:"🌳", lb:s=> s.done ? "Ağaç (boş)" : "Ağaç (tepede kedi)", x:50, y:28, target:true, look:"Tepede minik bir kedi: \"Miyaaav!\""},
-      {id:"merdiven", em:"🪜", lb:"Kısa merdiven", x:14, y:50, drag:true, look:"Kısa bir merdiven. Yarı yola bile çıkmaz."},
-      {id:"sandalye", em:"🪑", lb:"Sandalye", x:86, y:52, drag:true, look:"Plastik bir sandalye."},
-      {id:"mama", em:"🐟", lb:"Balıklı mama", x:22, y:82, drag:true, look:"Ton balıklı kedi maması. Kokusu çok güçlü."},
-      {id:"top", em:"🧶", lb:"Yün yumağı", x:56, y:82, drag:true, look:"Kırmızı bir yün yumağı."},
-      {id:"kopek", em:"🐕", lb:"Mahalle köpeği", x:84, y:80, drag:true, look:"Kuyruğunu sallıyor, kediye bakıyor."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="mama>agac"){ s.done=true; return {type:"win", msg:"Mamayı ağacın dibine koydun. Kedi kokuyu aldı ve tıpış tıpış indi! 🐟🐱"}; }
-      if(k==="merdiven>agac") return {msg:"Merdiveni dayadın, yarı yola bile ulaşmıyor 😅"};
-      if(k==="sandalye>agac") return {msg:"Sandalyeye çıktın... daha da uzak görünüyor 😂"};
-      if(k==="top>agac") return {msg:"Yumağı yukarı attın, dalda takıldı. Kedi bakıyor ama inmiyor 🧶"};
-      if(k==="kopek>agac") return {msg:"Köpek havladı, kedi daha da yukarı tırmandı! 🙀"};
-      return null;
-    }
-  },
-  {
-    title: "İnternet yok, ödev yarın! 📶",
-    story: "Ödevi gece 12'ye kadar göndermen lazım. Modemin ışıkları sönük!",
-    bg: "linear-gradient(180deg,#e9e4ff 0%,#cfc4ff 100%)",
-    hint: "Modem çalışmıyorsa fişi takılı mı? Takılı değilse... priz neden dolu?",
-    win: "Süpürgeyi kaldırıp modemi prize taktın. Işıklar yandı, ödev gitti!",
-    items: [
-      {id:"modem", em:"📡", lb:s=> s.done ? "Modem (ışıklar yandı)" : "Modem (ışıklar sönük)", x:24, y:28, target:true, look:"Tek bir ışığı bile yanmıyor. Fişi sarkıyor."},
-      {id:"priz", em:"🔌", lb:s=> s.bosPriz ? "Priz (boş)" : "Priz (süpürge takılı)", x:76, y:24, target:true, look:s=> s.bosPriz ? "Priz boş." : "Tek priz var ve süpürgenin fişi takılı!"},
-      {id:"supurge", em:"🧹", lb:"Elektrik süpürgesi", x:76, y:58, drag:true, show:s=>!s.bosPriz, look:"Annen temizlik yapmış, fişi prizde kalmış."},
-      {id:"dolap", em:"🚪", lb:"Dolap", x:46, y:58, target:true, look:"Temizlik dolabı. Süpürgenin yeri burası."},
-      {id:"fis", em:"🔋", lb:"Modem fişi", x:20, y:78, drag:true, look:"Modemin adaptörü."},
-      {id:"telefon", em:"📱", lb:"Telefon", x:52, y:84, drag:true, look:"Mobil veri bitmiş: \"Paketiniz sona erdi\" 😩"}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="supurge>dolap"){ s.bosPriz=true; return {type:"progress", msg:"Süpürgeyi fişinden çekip dolaba kaldırdın. Priz boşaldı! 🔌", flash:"priz"}; }
-      if(k==="fis>priz"){ if(s.bosPriz){ s.done=true; return {type:"win", msg:"Modem açıldı, ışıklar yeşil yandı! Ödev gönderildi ✅"}; } return {msg:"Priz dolu! Süpürgenin fişi takılı 🧹"}; }
-      if(k==="telefon>modem") return {msg:"Telefonu modeme yaklaştırdın... bir şey değişmedi 😅"};
-      if(k==="fis>modem") return {msg:"Fiş zaten modeme bağlı. Diğer ucu prize gitmeli!"};
-      if(k==="supurge>priz") return {msg:"Süpürge zaten takılı. Onu kaldırman lazım."};
-      if(k==="supurge>modem") return {msg:"Modemi süpürge ile çalıştıramazsın 😂"};
-      return null;
-    }
-  },
-  {
-    il: "Gaziantep",
-    title: "Baklava tepsisi sıcak! 🥮",
-    story: "Misafirler sofrada, baklava fırından yeni çıktı. Tepsiyi masaya taşıman lazım!",
-    bg: "linear-gradient(180deg,#fff3d1 0%,#ffd98a 100%)",
-    hint: "Fırından çıkan tepsiye çıplak elle dokunulmaz. Mutfakta elleri koruyan bir şey var.",
-    win: "Fırın eldiveniyle tepsiyi taşıdın. Misafirler: \"Antep'in baklavası başka!\"",
-    items: [
-      {id:"tepsi", em:"🥮", lb:s=> s.tutuldu ? "Baklava tepsisi (tutuldu)" : "Baklava tepsisi (çok sıcak!)", x:26, y:34, drag:true, target:true, look:"Fırından yeni çıktı, cızır cızır! Dokunursan yanarsın."},
-      {id:"masa", em:"🍽️", lb:"Sofra", x:76, y:34, target:true, look:"Misafirler çatal bıçak bekliyor."},
-      {id:"eldiven", em:"🧤", lb:"Fırın eldiveni", x:18, y:80, drag:true, show:s=>!s.tutuldu, look:"Kalın fırın eldiveni."},
-      {id:"pecete", em:"🧻", lb:"Peçete", x:46, y:82, drag:true, look:"İnce kâğıt peçete."},
-      {id:"buz", em:"🧊", lb:"Buz", x:74, y:80, drag:true, look:"Dondurucudan buz."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="eldiven>tepsi"){ s.tutuldu=true; return {type:"progress", msg:"Eldivenleri taktın, tepsiyi güvenle tuttun 🧤", flash:"tepsi"}; }
-      if(k==="tepsi>masa"){ if(s.tutuldu) return {type:"win", msg:"Tepsi sofrada! Şerbet parlıyor, misafirler bayıldı 😋"}; return {msg:"Ahh! Elin yandı 🔥 Çıplak elle tutulmaz!"}; }
-      if(k==="pecete>tepsi") return {msg:"Peçete ince, sıcaklık geçiyor! Yandın 🔥"};
-      if(k==="buz>tepsi") return {msg:"Buzu baklavaya koydun... şerbet suya döndü! 😱"};
-      return null;
-    }
-  },
-  {
-    il: "Erzurum",
-    title: "Arabanın camı buz tuttu! ❄️",
-    story: "Sabah -20 derece. İşe gideceksin ama ön cam buz kaplı, hiçbir şey görünmüyor!",
-    bg: "linear-gradient(180deg,#eaf6ff 0%,#c4e4ff 100%)",
-    hint: "Sıcak su döksen cam çatlayabilir! Cüzdanında kazıyıcı gibi sert ve düz bir şey var...",
-    win: "Eski bir kartla buzu kazıdın, cam tertemiz oldu. Hem camı kırmadın hem işe yetiştin!",
-    items: [
-      {id:"cam", em:"🚗", lb:s=> s.done ? "Ön cam (temiz)" : "Ön cam (buz kaplı)", x:50, y:30, target:true, look:"Kalın bir buz tabakası. Hiçbir şey görünmüyor."},
-      {id:"su", em:"♨️", lb:"Kaynar su", x:16, y:62, drag:true, look:"Çaydanlıkta kaynar su."},
-      {id:"cekic", em:"🔨", lb:"Çekiç", x:84, y:62, drag:true, look:"Ağır bir çekiç."},
-      {id:"kart", em:"💳", lb:"Eski kart", x:30, y:84, drag:true, look:"Süresi dolmuş eski bir kart. Sert ve düz kenarlı."},
-      {id:"fon", em:"💨", lb:"Saç kurutma makinesi", x:70, y:84, drag:true, look:"Kablosu 1 metre. Priz evin içinde."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="kart>cam"){ s.done=true; return {type:"win", msg:"Kartın kenarıyla buzu kazıdın... cam pırıl pırıl! ❄️➡️✨"}; }
-      if(k==="su>cam") return {msg:"Dur! Buzlu cama kaynar su dökersen cam çatlayabilir! 😱"};
-      if(k==="cekic>cam") return {msg:"Çekiçle mi?! Camı kıracaksın! 😱"};
-      if(k==="fon>cam") return {msg:"Kablo yetişmedi, priz evin içinde kaldı 🔌"};
-      return null;
-    }
-  },
-  // ---------- 2. PAKET (17–26) ----------
-  {
-    title: "Kayınvalide geliyor! 🍽️",
-    story: "Kayınvalide 5 dakikaya kapıda. Lavabo kirli bulaşık dolu, mutfak rezalet!",
-    bg: "linear-gradient(180deg,#e6f7ff 0%,#bfe6f5 100%)",
-    hint: "Kirli tabakları makineye koyacaksın ama makine zaten dolu... İçindekiler temiz mi acaba?",
-    win: "Temizleri dolaba, kirlileri makineye. Kayınvalide: \"Maşallah, ne düzenli bir ev!\"",
-    items: [
-      {id:"makine", em:"🫧", lb:s=> s.bos ? "Bulaşık makinesi (boş)" : "Bulaşık makinesi (dolu)", x:24, y:28, target:true, look:s=> s.bos ? "Bomboş, hazır." : "Açtın: içi pırıl pırıl TEMİZ tabak dolu! Kimse boşaltmamış."},
-      {id:"dolap", em:"🗄️", lb:"Tabak dolabı", x:76, y:26, target:true, look:"Tabak rafları bomboş."},
-      {id:"temiz", em:"🍽️", lb:"Temiz tabaklar", x:24, y:56, drag:true, show:s=>!s.bos, look:"Makineden yeni çıkmış, kurumuş tabaklar."},
-      {id:"kirli", em:"🥘", lb:"Kirli bulaşık", x:70, y:72, drag:true, look:"Lavabo tepeleme dolu. Yağlı tencereler, tabaklar..."},
-      {id:"sunger", em:"🧽", lb:"Sünger", x:30, y:84, drag:true, look:"Bir sünger. Elde yıkamak 1 saat sürer!"}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="temiz>dolap"){ s.bos=true; return {type:"progress", msg:"Temiz tabakları dolaba dizdin. Makine boşaldı! 👌", flash:"makine"}; }
-      if(k==="kirli>makine"){ if(s.bos) return {type:"win", msg:"Kirlileri makineye dizdin, düğmeye bastın. Zil çaldı: kayınvalide geldi! 🔔"}; return {msg:"Makine dolu! İçindekiler ne, bir bak 👀"}; }
-      if(k==="kirli>dolap") return {msg:"Kirli tabak dolaba mı?! Kayınvalide bunu görürse... 😱"};
-      if(k==="sunger>kirli") return {msg:"Elde yıkamaya başladın... 5 dakikada bitmez bu! ⏰"};
-      if(k==="temiz>makine") return {msg:"Temizler zaten makinede 😅"};
-      return null;
-    }
-  },
-  {
-    title: "Şarj %1, yol bilinmiyor! 🔋",
-    story: "Otobüsle ilk kez gittiğin bir yere gidiyorsun. Telefonun kapanmak üzere, nerede ineceğini bilmiyorsun!",
-    bg: "linear-gradient(180deg,#fff3c4 0%,#ffe08a 100%)",
-    hint: "Otobüslerde koltukların arkasına bak. Kabloyu oraya, sonra telefonu kabloya...",
-    win: "Koltuğun arkasındaki USB'yi buldun, telefon şarj oldu, durağını kaçırmadın!",
-    items: [
-      {id:"telefon", em:"📱", lb:"Telefon (%1)", x:24, y:30, drag:true, look:"Ekran kırmızı: Şarj %1! 🪫"},
-      {id:"usb", em:"🔌", lb:s=> s.takili ? "Koltuk USB'si (kablo takılı)" : "Koltuk arkası", x:72, y:30, target:true, look:s=> s.takili ? "Kablo takılı, ışığı yanıyor." : "Ön koltuğun arkasında küçük bir USB girişi var!"},
-      {id:"powerbank", em:"🔋", lb:"Powerbank", x:18, y:74, drag:true, look:"Göstergesi: 0 ışık. Dün şarj etmeyi unutmuşsun."},
-      {id:"kablo", em:"〰️", lb:"Şarj kablosu", x:48, y:80, drag:true, show:s=>!s.takili, look:"Çantandan çıkan kablo. Adaptörü yok ama."},
-      {id:"sofor", em:"🧔", lb:"Şoför", x:82, y:72, target:true, look:"\"Abi ben otobüs sürüyorum, şarjcı değilim!\""}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="kablo>usb"){ s.takili=true; return {type:"progress", msg:"Kabloyu koltuğun USB'sine taktın. Işık yandı! ⚡", flash:"usb"}; }
-      if(k==="telefon>usb"){ if(s.takili) return {type:"win", msg:"Telefonu bağladın: şarj oluyor! Haritadan durağını da buldun 🗺️"}; return {msg:"Telefonu direkt mi sokacaksın? 😂 Kablo lazım!"}; }
-      if(k==="powerbank>telefon") return {msg:"Powerbank'in de şarjı bitmiş 😩"};
-      if(k==="kablo>telefon") return {msg:"Kabloyu telefona taktın, öbür ucu boşta sallanıyor 😅"};
-      if(k==="telefon>sofor"||k==="kablo>sofor") return {msg:"Şoför: \"Abi otobüste priz yok, arkaya bak!\""};
-      return null;
-    }
-  },
-  {
-    il: "İzmir",
-    title: "Kordon'da şapka uçtu! 🎩",
-    story: "Kordon'da imbat esti, dedenin şapkası uçtu, iskelenin ucunda denize düşmek üzere!",
-    bg: "linear-gradient(180deg,#bfe9ff 0%,#7fd0f5 55%,#4aa8d8 100%)",
-    hint: "Şapkaya sen yetişemezsin ama balıkçının elindeki şey uzanabilir...",
-    win: "Balıkçının oltasıyla şapkayı kancaladın. Dede: \"Aferin evladım, 40 yıllık şapkam!\"",
-    items: [
-      {id:"sapka", em:"🎩", lb:"Şapka (iskelenin ucunda)", x:80, y:46, target:true, look:"Rüzgârla sallanıyor, her an denize düşebilir!"},
-      {id:"dede", em:"👴", lb:"Dede", x:20, y:28, target:true, look:"\"Şapkam! Rahmetli ninen almıştı onu!\""},
-      {id:"olta", em:"🎣", lb:"Balıkçının oltası", x:50, y:24, drag:true, look:"Balıkçı amca: \"Al evlat, kullan!\" Uzun bir olta."},
-      {id:"kopek", em:"🐕", lb:"Köpek", x:22, y:76, drag:true, look:"Kuyruğunu sallayan bir sokak köpeği."},
-      {id:"simit", em:"🥯", lb:"Gevrek", x:50, y:82, drag:true, look:"İzmir'de simide gevrek denir!"}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="olta>sapka") return {type:"win", msg:"Oltayı uzattın, kanca şapkaya takıldı. Kurtuldu! 🎣🎩"};
-      if(k==="kopek>sapka") return {msg:"Köpek havladı, şapka daha da uca kaydı! 😱"};
-      if(k==="simit>sapka") return {msg:"Gevreği attın, martılar geldi, şapka sallandı! 🕊️"};
-      if(k==="simit>dede") return {msg:"Dede gevreği yedi ama gözü hâlâ şapkada 😄"};
-      if(k==="olta>dede") return {msg:"Dede: \"Balık tutmanın sırası mı evladım!\""};
-      return null;
-    }
-  },
-  {
-    il: "Konya",
-    title: "Etli ekmek yanıyor! 🔥",
-    story: "Taş fırında etli ekmek pişti, kenarları kararmaya başladı. Fırın küreğinin sapı kırık!",
-    bg: "linear-gradient(180deg,#ffe2c4 0%,#ffbf87 100%)",
-    hint: "Kırık kürekle uzanamazsın. Bahçede uzun bir şey var, ikisini birleştir!",
-    win: "Küreğe uzun sapı bağladın, etli ekmeği tam zamanında çıkardın. Bir metrelik Konya etli ekmeği masada!",
-    items: [
-      {id:"firin", em:"🔥", lb:"Taş fırın (çok derin)", x:30, y:30, target:true, look:"Etli ekmek en dipte! Kenarları kararmaya başladı."},
-      {id:"kurek", em:"🪏", lb:s=> s.sapli ? "Uzun saplı kürek" : "Kürek (sapı kırık)", x:22, y:72, drag:true, target:true, look:s=> s.sapli ? "Artık fırının dibine yetişir!" : "Sapı yarıdan kırılmış. Fırının dibine yetişmez."},
-      {id:"sopa", em:"🪵", lb:"Uzun sırık", x:76, y:30, drag:true, show:s=>!s.sopaK, look:"Bahçede duran uzun bir sırık."},
-      {id:"eldiven", em:"🧤", lb:"Fırın eldiveni", x:52, y:80, drag:true, look:"Kalın eldiven. Ama fırın çok derin!"},
-      {id:"ip", em:"🧵", lb:"Sağlam ip", x:80, y:76, drag:true, show:s=>!s.ipK, look:"Kalın bir ip."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="sopa>kurek"||k==="ip>kurek"){ s[d+"K"]=true; if(s.sopaK && s.ipK){ s.sapli=true; return {type:"progress", msg:"Sırığı iple küreğe sımsıkı bağladın. Uzun saplı kürek hazır! 💪", flash:"kurek"}; } return {type:"progress", msg: d==="sopa" ? "Sırığı küreğin yanına koydun... ama tutturacak bir şey lazım!" : "İpi küreğe sardın, şimdi bağlamak için uzun bir şey lazım."}; }
-      if(k==="kurek>firin"){ if(s.sapli) return {type:"win", msg:"Uzun kürekle dibe uzandın, etli ekmek dışarıda! 😋"}; return {msg:"Kırık kürek dibe yetişmiyor, elin yanacak! 🔥"}; }
-      if(k==="eldiven>firin") return {msg:"Eldivenle elini soktun... kolun yetişmiyor, fırın çok derin! 😬"};
-      if(k==="sopa>firin") return {msg:"Sırıkla dürttün, etli ekmek daha da içeri kaydı! 😱"};
-      return null;
-    }
-  },
-  {
-    title: "Asansör arızalı, 8. kat! 🏢",
-    story: "Elinde koca pazar poşetleri var, ev 8. katta ve asansörde \"ARIZALI\" yazıyor!",
-    bg: "linear-gradient(180deg,#e8e8f0 0%,#c9c9da 100%)",
-    hint: "Eski apartmanlarda annelerin balkondan sarkıttığı bir şey vardır... Önce anneni çağır!",
-    win: "Annen balkondan sepeti sarkıttı, poşetleri koydun, yukarı çekti. Merdivene gerek kalmadı!",
-    items: [
-      {id:"anne", em:"👩", lb:s=> s.sepet ? "Annen (sepeti sarkıttı)" : "Annen (8. kat balkonu)", x:74, y:14, target:true, look:"Balkonda çiçek suluyor. Yanında ipli bir hasır sepet!"},
-      {id:"asansor", em:"🛗", lb:"Asansör (ARIZALI)", x:22, y:32, target:true, look:"Kapıda kâğıt: \"ARIZALI. Usta yarın gelecek.\""},
-      {id:"merdiven", em:"🪜", lb:"Merdiven", x:22, y:58, target:true, look:"8 kat... 160 basamak!"},
-      {id:"sepet", em:"🧺", lb:"İpli sepet", x:74, y:58, target:true, show:s=>s.sepet, look:"Annenin sarkıttığı sepet, aşağıda bekliyor."},
-      {id:"poset", em:"🛍️", lb:"Pazar poşetleri", x:46, y:80, drag:true, look:"Patates, soğan, karpuz... Taş gibi ağır!"},
-      {id:"islik", em:"📣", lb:"Seslen", x:80, y:84, drag:true, show:s=>!s.sepet, look:"\"Anneeee!\" diye bağırabilirsin."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="islik>anne"){ s.sepet=true; return {type:"progress", msg:"\"Anneee!\" Annen anladı, sepeti iple aşağı sarkıttı 🧺", flash:"sepet"}; }
-      if(k==="poset>sepet") return {type:"win", msg:"Poşetleri sepete koydun, annen yukarı çekti. Sen de elin boş çıktın 😎"};
-      if(k==="poset>asansor") return {msg:"Düğmeye bastın... hiçbir şey olmadı. ARIZALI 😩"};
-      if(k==="poset>merdiven") return {msg:"Çıkmaya başladın... 3. katta nefesin kesildi 😮‍💨"};
-      if(k==="poset>anne") return {msg:"8. kata poşet mi atacaksın?! 😂"};
-      if(k==="islik>asansor") return {msg:"Asansöre bağırmak işe yaramaz 😅"};
-      return null;
-    }
-  },
-  {
-    title: "Sahura 10 dakika! 🥁",
-    story: "Herkes uyuyakaldı! Sahura 10 dakika var, babanı kimse uyandıramıyor.",
-    bg: "linear-gradient(180deg,#1f2a5a 0%,#3b4a8a 100%)",
-    hint: "Ramazan'da sokakta herkesi uyandıran biri dolaşır. Onu doğru yere götür!",
-    win: "Davulcu tam pencerenin altında çaldı: DÜM DÜM! Bütün ev uyandı, sahura yetiştiniz.",
-    items: [
-      {id:"baba", em:"😴", lb:"Baba (derin uykuda)", x:24, y:30, target:true, look:"Horluyor... Hiçbir şey duymuyor."},
-      {id:"pencere", em:"🪟", lb:"Yatak odası penceresi", x:74, y:26, target:true, look:"Pencere sokağa bakıyor."},
-      {id:"davulcu", em:"🥁", lb:"Davulcu", x:76, y:66, drag:true, look:"Sokakta dolaşıyor, \"Hadi kalk sahura!\" diye mani söylüyor."},
-      {id:"telefon", em:"📱", lb:"Babanın telefonu", x:18, y:66, drag:true, look:"Alarm kurulu ama telefon SESSİZDE 🔕"},
-      {id:"tencere", em:"🍲", lb:"Tencere ve kaşık", x:50, y:86, drag:true, look:"Tıngır mıngır ses çıkarır."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="davulcu>pencere") return {type:"win", msg:"DÜM DÜM DÜM! \"Hadi kalk sahura!\" Baba yataktan fırladı 😄"};
-      if(k==="davulcu>baba") return {msg:"Davulcuyu yatak odasına mı sokacaksın?! 😂 Dışarıdan çalsın."};
-      if(k==="telefon>baba") return {msg:"Alarm çaldı... ama telefon sessizde 🔕"};
-      if(k==="tencere>baba") return {msg:"Tıngır mıngır! Baba döndü, yine uyudu 😴"};
-      if(k==="tencere>pencere") return {msg:"Pencereden tencere çaldın, komşu kızdı 😅"};
-      return null;
-    }
-  },
-  {
-    title: "Piknikte karınca istilası! 🐜",
-    story: "Örtüyü serdin, köfteler hazır... ama karıncalar sıraya girmiş, sofraya doğru geliyor!",
-    bg: "linear-gradient(180deg,#d9f5c6 0%,#a6dd85 100%)",
-    hint: "Karıncalarla savaşma! Onlara daha cazip bir yer göster, uzağa...",
-    win: "Şekeri uzaktaki ağacın dibine koydun, karıncalar oraya yöneldi. Piknik kurtuldu, kimse de ezilmedi!",
-    items: [
-      {id:"ortu", em:"🧺", lb:"Piknik örtüsü", x:30, y:32, target:true, look:"Köfte, ekmek, salata... Her şey hazır."},
-      {id:"karinca", em:"🐜", lb:"Karınca sırası", x:62, y:46, target:true, look:"Yüzlerce karınca tek sıra halinde örtüye yürüyor!"},
-      {id:"agac", em:"🌳", lb:"Uzaktaki ağaç", x:84, y:20, target:true, look:"Biraz uzakta, gölgeli bir ağaç."},
-      {id:"seker", em:"🍬", lb:"Şeker", x:20, y:78, drag:true, look:"Çaya atmak için getirdiğin küp şekerler."},
-      {id:"terlik", em:"🩴", lb:"Terlik", x:50, y:82, drag:true, look:"Bir tek terlik."},
-      {id:"su", em:"💧", lb:"Su şişesi", x:80, y:78, drag:true, look:"Buz gibi su."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="seker>agac") return {type:"win", msg:"Şekerleri ağacın dibine koydun. Karıncalar yön değiştirdi! 🐜➡️🌳"};
-      if(k==="seker>ortu") return {msg:"Örtüye şeker mi koydun?! Karıncalar daha da hızlandı 😱"};
-      if(k==="seker>karinca") return {msg:"Şekeri karıncaların yanına koydun, hepsi oraya üşüştü... ama örtüye çok yakın!"};
-      if(k==="terlik>karinca") return {msg:"Terlik mi?! Hem çok kalabalıklar, hem de günah 🙅"};
-      if(k==="su>karinca") return {msg:"Suyu döktün, örtü ıslandı, karıncalar devam ediyor 😩"};
-      return null;
-    }
-  },
-  {
-    il: "Bursa",
-    title: "İskender'e tereyağı! 🧈",
-    story: "Müşteri İskender bekliyor, usta \"tereyağını dök!\" diyor. Ama tereyağı buz gibi, taş kesilmiş!",
-    bg: "linear-gradient(180deg,#ffe9d6 0%,#ffc9a0 100%)",
-    hint: "Bursa'da İskender'in tereyağı cızırdayarak dökülür. Önce ısıtman lazım!",
-    win: "Tereyağını ocakta erittin, cız cız İskender'in üstüne döktün. Müşteri: \"Bursa'da yenir bu!\"",
-    items: [
-      {id:"iskender", em:"🍖", lb:"İskender tabağı", x:70, y:30, target:true, look:"Döner, pide, domates sosu hazır. Eksik: tereyağı!"},
-      {id:"ocak", em:"🔥", lb:"Ocak", x:22, y:30, target:true, look:"Ocak yanıyor."},
-      {id:"tereyag", em:"🧈", lb:s=> s.eridi ? "Erimiş tereyağı (cızırdıyor)" : "Tereyağı (buz gibi)", x:24, y:74, drag:true, look:s=> s.eridi ? "Cız cız köpürüyor!" : "Dolaptan yeni çıkmış, taş gibi."},
-      {id:"yogurt", em:"🥛", lb:"Yoğurt", x:52, y:82, drag:true, look:"Kremalı yoğurt."},
-      {id:"kasik", em:"🥄", lb:"Kaşık", x:80, y:76, drag:true, look:"Büyük bir servis kaşığı."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="tereyag>ocak"){ if(s.eridi) return {type:"info", msg:"Zaten eridi, şimdi dök!"}; s.eridi=true; return {type:"progress", msg:"Tereyağı ocakta eridi, cız cız köpürüyor! 🔥🧈", flash:"tereyag"}; }
-      if(k==="tereyag>iskender"){ if(s.eridi) return {type:"win", msg:"CIZZZ! Tereyağı İskender'in üstünde. Müşteri bayıldı 😋"}; return {msg:"Buz gibi tereyağı topak topak kaldı 😅 Önce erit!"}; }
-      if(k==="yogurt>iskender") return {msg:"Yoğurt zaten yanında var. Eksik olan tereyağı!"};
-      if(k==="kasik>tereyag") return {msg:"Kaşıkla kazıdın... taş gibi, kaşık büküldü 😬"};
-      if(k==="yogurt>ocak") return {msg:"Yoğurdu ocağa mı koyuyorsun?! Kesildi 😱"};
-      return null;
-    }
-  },
-  {
-    title: "Su birikintisi tehlikesi! 🌧️",
-    story: "Mülakata gidiyorsun, takım elbiselisin. Yol kenarında koca bir su birikintisi var ve araba hızla geliyor!",
-    bg: "linear-gradient(180deg,#cfd8e3 0%,#9fb1c6 100%)",
-    hint: "Yağmurdan korunmak için kullandığın şey, yandan gelen sudan da korur...",
-    win: "Şemsiyeyi kalkan gibi yana tuttun, sular şemsiyeye çarptı. Takım elbise tertemiz, mülakat başarılı!",
-    items: [
-      {id:"araba", em:"🚙", lb:"Hızla gelen araba", x:20, y:30, target:true, look:"Hiç yavaşlamıyor! Birikintiye 3 saniye!"},
-      {id:"birikinti", em:"💦", lb:"Su birikintisi", x:56, y:46, target:true, look:"Koca, çamurlu bir birikinti."},
-      {id:"semsiye", em:"☂️", lb:"Şemsiye", x:20, y:78, drag:true, look:"Kocaman, sağlam bir şemsiye."},
-      {id:"gazete", em:"📰", lb:"Gazete", x:50, y:82, drag:true, look:"Bugünün gazetesi."},
-      {id:"canta", em:"💼", lb:"Evrak çantası", x:80, y:78, drag:true, look:"İçinde CV'n var. Islanmasın!"}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="semsiye>birikinti") return {type:"win", msg:"Şemsiyeyi yana açtın: ŞLAP! Bütün su şemsiyeye geldi ☂️💦"};
-      if(k==="semsiye>araba") return {msg:"Arabaya şemsiye mi sallıyorsun? Şoför görmedi bile 😅"};
-      if(k==="gazete>birikinti") return {msg:"Gazete suya düştü, eriyip gitti 📰💦"};
-      if(k==="canta>birikinti") return {msg:"Çantayı kalkan yaptın... CV sırılsıklam! 😱"};
-      if(t==="araba") return {msg:"Arabayı durduramazsın, kendini koru!"};
-      return null;
-    }
-  },
-  {
-    il: "Van",
-    title: "Kedi kahvaltıya göz dikti! 🐈",
-    story: "Meşhur Van kahvaltısı hazır, ama Van kedisi gözünü otlu peynire dikmiş, atlamak üzere!",
-    bg: "linear-gradient(180deg,#e9f4ff 0%,#bcdcff 100%)",
-    hint: "Van kedileri diğer kedilere benzemez: suyu çok sever! Onu oyalayacak şey...",
-    win: "Leğene su doldurdun, Van kedisi suda oynamaya daldı. Kahvaltı kurtuldu, kedi de mutlu!",
-    items: [
-      {id:"kahvalti", em:"🧀", lb:"Otlu peynir", x:28, y:30, target:true, look:"Van'ın meşhur otlu peyniri, murtuğa, kavut..."},
-      {id:"kedi", em:"🐈", lb:"Van kedisi", x:74, y:30, target:true, look:"Bir gözü mavi, bir gözü yeşil. Peynire kilitlenmiş!"},
-      {id:"legen", em:"🫗", lb:s=> s.dolu ? "Su dolu leğen" : "Boş leğen", x:20, y:76, drag:true, look:s=> s.dolu ? "Leğen su dolu!" : "Plastik bir leğen."},
-      {id:"musluk", em:"🚰", lb:"Musluk", x:52, y:62, target:true, look:"Musluktan su akıyor."},
-      {id:"yumak", em:"🧶", lb:"Yün yumağı", x:50, y:86, drag:true, look:"Kırmızı yün yumağı."},
-      {id:"supurge", em:"🧹", lb:"Süpürge", x:84, y:78, drag:true, look:"Saplı süpürge."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="legen>musluk"){ if(s.dolu) return {type:"info", msg:"Leğen zaten dolu!"}; s.dolu=true; return {type:"progress", msg:"Leğene su doldurdun 💧 Şimdi bu kime lazım olabilir?", flash:"legen"}; }
-      if(k==="legen>kedi"){ if(s.dolu) return {type:"win", msg:"Van kedisi suyu görünce peyniri unuttu, leğende şapır şupur oynuyor! 💦🐈"}; return {msg:"Boş leğeni kediye gösterdin... içine kıvrılıp yattı, ama gözü hâlâ peynirde 😄"}; }
-      if(k==="yumak>kedi") return {msg:"Yumakla 2 saniye oynadı, gözü yine peynirde 🧀"};
-      if(k==="supurge>kedi") return {msg:"Kediye süpürge sallamak yok! 🙀"};
-      if(k==="legen>kahvalti") return {msg:"Kahvaltıyı leğenle mi kapatacaksın? 😂"};
-      return null;
-    }
-  },
-  // ---------- YENİ BÖLÜMLER (27–50) ----------
-  {
-    title: "Lamba yandı, ampul patladı! 💡",
-    story: "Akşam oldu, salonun lambası 'pıt' diye söndü. Babaannen karanlıkta örgü öremiyor!",
-    bg: "linear-gradient(180deg,#3d3566 0%,#6b5fa3 100%)",
-    hint: "Yedek ampul kilitli bir yerde. Lambaya da sağlam bir şeyin üstüne çıkarak yetişirsin; her şey sağlam değil!",
-    win: "Çekmeceyi açtın, tabureye çıktın, ampulü taktın. Salon pırıl pırıl, babaanne örgüsüne döndü!",
-    items: [
-      {id:"lamba", em:s=> s.done ? "💡" : "🔦", lb:s=> s.done ? "Lamba (yandı!)" : "Tavandaki lamba", x:50, y:14, target:true, look:"Ampul kararmış, patlamış. Tavan da çok yüksek!"},
-      {id:"cekmece", em:"🗄️", lb:s=> s.acik ? "Çekmece (açık)" : "Kilitli çekmece", x:16, y:42, target:true, look:s=> s.acik ? "İçinde yedek ampul vardı!" : "Kilitli. 'Yedek ampuller' yazıyor."},
-      {id:"kurulu", em:"🪑", lb:"Kurulu tabure", x:50, y:44, target:true, show:s=>s.tabure, look:"Tabure tam lambanın altında, sapasağlam."},
-      {id:"anahtar", em:"🔑", lb:"Küçük anahtar", x:84, y:42, drag:true, look:"Minicik bir anahtar. Bir çekmeceye benziyor."},
-      {id:"ampul", em:"💡", lb:"Yedek ampul", x:16, y:66, drag:true, show:s=>s.acik && !s.done, look:"Yepyeni bir ampul."},
-      {id:"tabure", em:"🪑", lb:"Tabure", x:40, y:84, drag:true, show:s=>!s.tabure, look:"Alçak ama sağlam bir tabure."},
-      {id:"sandalye", em:"💺", lb:"Eski sandalye", x:64, y:68, drag:true, look:"Bir ayağı sallanıyor... gıcır gıcır."},
-      {id:"mum", em:"🕯️", lb:"Mum", x:86, y:84, drag:true, look:"Kokulu bir mum."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="anahtar>cekmece"){ if(s.acik) return {type:"info", msg:"Çekmece zaten açık!"}; s.acik=true; return {type:"progress", msg:"Tık! Çekmece açıldı, içinden yedek ampul çıktı 💡", flash:"ampul"}; }
-      if(k==="tabure>lamba"){ s.tabure=true; return {type:"progress", msg:"Tabureyi tam lambanın altına koydun. Sapasağlam! 🪑", flash:"kurulu"}; }
-      if(k==="sandalye>lamba") return {msg:"Sandalyenin ayağı sallanıyor! Çıksan düşersin 😬"};
-      if(k==="ampul>lamba" || k==="ampul>kurulu"){ if(s.tabure){ s.done=true; return {type:"win", msg:"Tabureye çıktın, ampulü çevirdin... Işık geldi! 💡"}; } return {msg:"Lamba tavanda, elin yetişmiyor! Bir şeye çıkman lazım."}; }
-      if(k==="mum>lamba") return {msg:"Mum ışığı romantik ama babaanne örgüyü göremiyor 🕯️"};
-      if(t==="cekmece") return {msg:"Çekmece kilitli, böyle açılmaz 🔒"};
-      return null;
-    }
-  },
-  {
-    il: "Rize",
-    title: "Çay kamyonu kalkıyor! 🍃",
-    story: "Taze çay yaprakları fabrikaya gidecek. Kamyon 5 dakika sonra kalkıyor, sen daha toplamadın bile!",
-    bg: "linear-gradient(180deg,#c7f0c2 0%,#5fbf6a 100%)",
-    hint: "Rize'de çay elle değil çay makasıyla toplanır. Yapraklar yere düşmesin diye önce bir şey koyarsın. Kamyoncu da tartısız almaz!",
-    win: "Sepeti koydun, makasla topladın, tarttırdın, kamyona yetiştirdin. Tam bir Rizeli!",
-    items: [
-      {id:"bahce", em:"🌿", lb:s=> s.sepet ? "Çay bahçesi (sepet hazır)" : "Çay bahçesi", x:28, y:24, target:true, look:"Yemyeşil filizler! Toplanmayı bekliyor."},
-      {id:"kamyon", em:"🚚", lb:"Fabrika kamyonu", x:78, y:22, target:true, look:"Şoför saatine bakıyor: \"Çabuk ol!\""},
-      {id:"tarti", em:"⚖️", lb:"Kantar", x:78, y:50, target:true, look:"Yaprak kantarı. Kaç kilo topladığını gösterir."},
-      {id:"sepet", em:"🧺", lb:"Boş sepet", x:20, y:58, drag:true, show:s=>!s.sepet, look:"Sırtta taşınan çay sepeti."},
-      {id:"dolu", em:"🧺", lb:s=> s.tartildi ? "Dolu sepet (tartıldı ✔)" : "Dolu sepet", x:20, y:58, drag:true, show:s=>s.dolu, look:"Ağzına kadar taze çay yaprağı!"},
-      {id:"makas", em:"✂️", lb:"Çay makası", x:46, y:80, drag:true, look:"Üstünde torbası olan büyük çay makası."},
-      {id:"orak", em:"🪓", lb:"Orak", x:16, y:84, drag:true, look:"Keskin, kıvrık bir orak."},
-      {id:"semsiye", em:"☂️", lb:"Şemsiye", x:76, y:80, drag:true, look:"Rize'de şemsiyesiz gezilmez ☔"}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="sepet>bahce"){ s.sepet=true; return {type:"progress", msg:"Sepeti bahçeye koydun. Şimdi toplama zamanı! 🧺", flash:"bahce"}; }
-      if(k==="makas>bahce"){ if(!s.sepet) return {msg:"Makasladın ama yapraklar yere saçıldı! Önce bir sepet koy 😩"}; if(s.dolu) return {type:"info", msg:"Sepet zaten dolu!"}; s.dolu=true; return {type:"progress", msg:"Şırp şırp! Sepet taze yaprakla doldu 🍃", flash:"dolu"}; }
-      if(k==="orak>bahce") return {msg:"Orakla çay biçilmez! Dalları kırdın 😱"};
-      if(k==="dolu>tarti"){ s.tartildi=true; return {type:"progress", msg:"Kantar: 18 kilo! Fişini aldın ✔", flash:"dolu"}; }
-      if(k==="dolu>kamyon"){ if(s.tartildi) return {type:"win", msg:"Şoför: \"Aferin, tam vaktinde!\" 🚚🍃"}; return {msg:"Şoför: \"Tartılmamış yaprak almam! Önce kantara.\""}; }
-      if(k==="semsiye>bahce") return {msg:"Çaylar ıslanmasın diye şemsiye mi? Yağmur sever onlar 😄"};
-      return null;
-    }
-  },
-  {
-    title: "Pastaya yazı yazılacak! 🎂",
-    story: "Annenin doğum günü pastası hazır. Üstüne krema ile \"İyi ki doğdun\" yazacaksın ama sıkma torbası yok!",
-    bg: "linear-gradient(180deg,#ffe6f2 0%,#ffc2dc 100%)",
-    hint: "Sıkma torbası yoksa yapılır! Bir poşete kremayı doldur, ucundan minicik kes. Dikkat: buzdolabındaki krema henüz çırpılmadı.",
-    win: "Kremayı çırptın, poşete doldurdun, ucunu kestin, yazıyı yazdın. Annen gözyaşlarını tutamadı! 🥹",
-    items: [
-      {id:"pasta", em:"🎂", lb:s=> s.done ? "Pasta (yazılı!)" : "Pasta (yazısız)", x:50, y:22, target:true, look:"Bembeyaz, yazı için yer hazır."},
-      {id:"mikser", em:"🌀", lb:"Mikser", x:84, y:26, target:true, look:"Fişi takılı, çalışıyor."},
-      {id:"krema", em:"🥛", lb:s=> s.cirpildi ? "Çırpılmış krema" : "Sıvı krema", x:16, y:30, drag:true, show:s=>!s.dolu, look:s=> s.cirpildi ? "Kaskatı, tam kıvamında!" : "Sıvı sıvı... böyle yazı olmaz."},
-      {id:"poset", em:"🛍️", lb:s=> (s.dolu ? "Krema dolu poşet" : "Boş buzdolabı poşeti") + (s.kesik ? " (ucu kesik)" : ""), x:30, y:62, drag:true, target:true, look:"Kilitli buzdolabı poşeti."},
-      {id:"makas", em:"✂️", lb:"Makas", x:62, y:60, drag:true, look:"Mutfak makası."},
-      {id:"ketcap", em:"🥫", lb:"Ketçap şişesi", x:86, y:62, drag:true, look:"Sıkmalı ketçap şişesi."},
-      {id:"kalem", em:"🖊️", lb:"Tükenmez kalem", x:22, y:86, drag:true, look:"Mavi tükenmez."},
-      {id:"macun", em:"🪥", lb:"Diş macunu", x:56, y:86, drag:true, look:"Naneli diş macunu."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="krema>mikser"){ if(s.cirpildi) return {type:"info", msg:"Fazla çırparsan tereyağı olur! Yeter 😄"}; s.cirpildi=true; return {type:"progress", msg:"Vıııızzz! Krema kaskatı oldu 🥛", flash:"krema"}; }
-      if(k==="krema>poset"){ if(!s.cirpildi) return {msg:"Sıvı kremayı poşete döktün, her yer krema! 😩 Önce çırp."}; s.dolu=true; return {type:"progress", msg:"Kremayı poşete doldurdun 🛍️", flash:"poset"}; }
-      if(k==="makas>poset"){ if(!s.dolu) return {msg:"Boş poşetin ucunu kesmenin anlamı yok... önce doldur, yoksa krema delikten akar!"}; s.kesik=true; return {type:"progress", msg:"Ucundan minicik kestin ✂️", flash:"poset"}; }
-      if(k==="poset>pasta"){ if(!s.dolu) return {msg:"Poşet boş!"}; if(!s.kesik) return {msg:"Sıktın sıktın... krema çıkmıyor, poşet kapalı!"}; s.done=true; return {type:"win", msg:"Sıkıştırdın: \"İyi ki doğdun Anne ❤️\" 🎂"}; }
-      if(k==="krema>pasta") return {msg:"Kremayı döktün... yazı değil göl oldu! 😅"};
-      if(k==="ketcap>pasta") return {msg:"Ketçapla yazı?! Kıpkırmızı ve ekşi 🤢"};
-      if(k==="kalem>pasta") return {msg:"Pastaya tükenmezle yazılmaz! 😱"};
-      if(k==="macun>pasta") return {msg:"Diş macunu?! Naneli pasta kimse yemez 🤢"};
-      return null;
-    }
-  },
-  {
-    il: "Eskişehir",
-    title: "Tramvay kartı boş! 🚋",
-    story: "Tramvaya bineceksin ama kartında 0 TL var. Dolum makinesi bozuk para almıyor!",
-    bg: "linear-gradient(180deg,#d6ecff 0%,#9ccaf5 100%)",
-    hint: "Kumbaradaki paralar bozuk. Makine kâğıt para istiyor; bozukları kâğıda çevirecek biri lazım...",
-    win: "Kumbarayı açtın, bozukları büfede kâğıda çevirdin, kartı doldurdun. Tramvay seni bekledi!",
-    items: [
-      {id:"turnike", em:"🚋", lb:"Tramvay turnikesi", x:80, y:20, target:true, look:"Kartı okut, geç."},
-      {id:"makine", em:"🏧", lb:"Dolum makinesi", x:50, y:22, target:true, look:"\"Sadece kâğıt para\" yazıyor."},
-      {id:"bufe", em:"🏪", lb:"Büfe", x:18, y:24, target:true, look:"Büfeci: \"Bozuk paraya hep ihtiyacım var!\""},
-      {id:"kumbara", em:"🐷", lb:"Kumbara", x:22, y:58, drag:true, target:true, show:s=>!s.bozuk, look:"Çok ağır! Altında vidalı bir kapak var."},
-      {id:"bozuk", em:"🪙", lb:"Bozuk paralar", x:22, y:58, drag:true, show:s=>s.bozuk && !s.kagit, look:"Şıngır şıngır bir avuç bozuk para."},
-      {id:"kagit", em:"💵", lb:"Kâğıt para", x:22, y:58, drag:true, show:s=>s.kagit && !s.yuklu, look:"Güzel bir kâğıt para."},
-      {id:"tornavida", em:"🪛", lb:"Tornavida", x:50, y:66, drag:true, look:"Küçük bir tornavida."},
-      {id:"kart", em:"💳", lb:s=> s.yuklu ? "Kart (dolu ✔)" : "Kart (0 TL)", x:78, y:58, drag:true, look:s=> s.yuklu ? "Bakiye yüklendi!" : "Bakiye: 0,00 TL"},
-      {id:"kimlik", em:"🪪", lb:"Öğrenci kimliği", x:36, y:86, drag:true, look:"Fotoğrafın çok komik çıkmış 😅"},
-      {id:"cekic", em:"🔨", lb:"Çekiç", x:70, y:86, drag:true, look:"Ağır bir çekiç."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="tornavida>kumbara"){ s.bozuk=true; return {type:"progress", msg:"Vidaları söktün, kapak açıldı. Şıngır şıngır! 🪙", flash:"bozuk"}; }
-      if(k==="cekic>kumbara") return {msg:"Kumbarayı kırmak mı?! O senin domuzcuğun! 🐷 Başka yolu var."};
-      if(k==="kumbara>makine") return {msg:"Kumbarayı makineye mi sokacaksın? 😂"};
-      if(k==="bozuk>makine") return {msg:"Makine bozukları geri tükürdü: \"SADECE KÂĞIT PARA\" 🙄"};
-      if(k==="bozuk>bufe"){ s.kagit=true; return {type:"progress", msg:"Büfeci sevindi: \"Tam ihtiyacım vardı!\" Kâğıt para verdi 💵", flash:"kagit"}; }
-      if(k==="kagit>makine"){ s.yuklu=true; return {type:"progress", msg:"Para yüklendi! Kartında artık bakiye var ✔", flash:"kart"}; }
-      if(k==="kart>turnike"){ if(s.yuklu) return {type:"win", msg:"Bip! Turnike açıldı, tramvaya yetiştin 🚋"}; return {msg:"Biiip! \"Yetersiz bakiye\" 😩"}; }
-      if(k==="kimlik>turnike") return {msg:"Turnike kimlik okumaz, kart ister!"};
-      if(k==="kart>makine") return {msg:"Kart hazır, ama makineye para atman lazım."};
-      return null;
-    }
-  },
-  {
-    il: "Hatay",
-    title: "Künefenin şerbeti yok! 🍯",
-    story: "Künefe fırından çıktı, peyniri uzuyor... ama şerbet unutulmuş! İki kavanoz var, etiketleri yok.",
-    bg: "linear-gradient(180deg,#ffe2b0 0%,#ffb86b 100%)",
-    hint: "Şerbet = su + şeker, sonra kaynatılır. Kavanozlar aynı görünüyor; dokunup yakından bak, biri tuz!",
-    win: "Doğru kavanozu buldun, şerbeti kaynattın, künefeye döktün. Hatay usulü, tam kıvamında!",
-    items: [
-      {id:"kunefe", em:"🥮", lb:"Künefe", x:50, y:22, target:true, look:"Kıtır kıtır, peyniri uzuyor. Ama kupkuru!"},
-      {id:"cesme", em:"🚰", lb:"Musluk", x:16, y:26, target:true, look:"Tertemiz su."},
-      {id:"ocak", em:"🔥", lb:"Ocak", x:84, y:26, target:true, look:"Ocak yanıyor."},
-      {id:"tencere", em:"🍲", lb:s=> s.serbet ? "Sıcak şerbet" : s.seker ? "Şekerli su" : s.su ? "Su dolu tencere" : "Boş tencere", x:50, y:56, drag:true, target:true, look:s=> s.serbet ? "Kıvamında, mis gibi şerbet!" : "Küçük bir tencere."},
-      {id:"seker", em:"🫙", lb:"Kavanoz A", x:16, y:80, drag:true, look:"İçinde beyaz taneler... parmağını değdirdin: TATLI! 🍬"},
-      {id:"tuz", em:"🫙", lb:"Kavanoz B", x:40, y:84, drag:true, look:"İçinde beyaz taneler... parmağını değdirdin: TUZLU! 🧂"},
-      {id:"bal", em:"🍯", lb:"Bal", x:64, y:84, drag:true, look:"Kavanozun dibinde birkaç damla kalmış."},
-      {id:"ketcap", em:"🥫", lb:"Ketçap", x:86, y:64, drag:true, look:"Neden mutfakta bu? 🤔"}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="tencere>cesme"){ if(s.su) return {type:"info", msg:"Tencere zaten dolu!"}; s.su=true; return {type:"progress", msg:"Tencereye su doldurdun 💧", flash:"tencere"}; }
-      if(k==="seker>tencere"){ if(!s.su) return {msg:"Kuru tencereye şeker mi? Önce su lazım."}; s.seker=true; return {type:"progress", msg:"Şekeri ekledin, karıştırdın 🥄", flash:"tencere"}; }
-      if(k==="tuz>tencere"){ return {msg:"Tadına baktın... TUZLU! 🤢 Döktün, baştan. Kavanozlara dikkat et!"}; }
-      if(k==="tencere>ocak"){ if(!s.seker) return {msg:"Neyi kaynatıyorsun? Şerbet için su ve şeker lazım."}; s.serbet=true; return {type:"progress", msg:"Fokur fokur kaynadı, kıvam aldı! 🍯", flash:"tencere"}; }
-      if(k==="tencere>kunefe"){ if(s.serbet) return {type:"win", msg:"Cızzz! Şerbet künefeye çekildi. Afiyet olsun! 🥮"}; return {msg:"Bu daha şerbet değil!"}; }
-      if(k==="bal>kunefe") return {msg:"Birkaç damla bal... künefe yine kupkuru 😕"};
-      if(k==="ketcap>kunefe") return {msg:"Künefeye KETÇAP mı?! Hataylılar duymasın 😱"};
-      if(k==="tuz>kunefe") return {msg:"Künefeye tuz! Tadına bakan yüzünü buruşturdu 🤢"};
-      if(k==="seker>kunefe") return {msg:"Kuru şeker serptin, tozlandı... şerbet sıvı olur!"};
-      return null;
-    }
-  },
-  {
-    title: "Bisikletin lastiği indi! 🚲",
-    story: "Arkadaşlarınla tura çıkacaktın, ama ön lastik dümdüz. Pompaladıkça hava kaçıyor!",
-    bg: "linear-gradient(180deg,#d2f5ff 0%,#9ee0f5 100%)",
-    hint: "Önce deliği bulmalısın. Lastiği suya batırınca delikten ne çıkar? Sonra yamala, en son pompala.",
-    win: "Suyla deliği buldun, yamaladın, pompaladın. Tura sen önden gidiyorsun!",
-    items: [
-      {id:"bisiklet", em:"🚲", lb:s=> s.yamali ? "Bisiklet (yamalı)" : s.delik ? "Bisiklet (delik bulundu)" : "Bisiklet (lastik inik)", x:50, y:26, target:true, look:s=> s.delik ? "Delik tam burada!" : "Lastik dümdüz. Delik nerede acaba?"},
-      {id:"legen", em:"🪣", lb:"Su dolu leğen", x:18, y:56, drag:true, look:"Ağzına kadar su."},
-      {id:"pompa", em:"🎈", lb:"Pompa", x:82, y:52, drag:true, look:"El pompası. Sağlam."},
-      {id:"yama", em:"🩹", lb:"Lastik yaması", x:50, y:62, drag:true, show:s=>!s.yamali, look:"Bisikletçi yaması. Delikleri kapatır."},
-      {id:"bant", em:"📼", lb:"Selobant", x:16, y:84, drag:true, look:"Şeffaf selobant."},
-      {id:"sakiz", em:"🍬", lb:"Sakız", x:42, y:86, drag:true, look:"Naneli sakız."},
-      {id:"tebesir", em:"🖍️", lb:"Tebeşir", x:72, y:84, drag:true, look:"Renkli tebeşir."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="legen>bisiklet"){ if(s.delik) return {type:"info", msg:"Deliği zaten buldun!"}; s.delik=true; return {type:"progress", msg:"Lastiği suya batırdın... kabarcıklar çıktı! Delik burada 🫧", flash:"bisiklet"}; }
-      if(k==="yama>bisiklet"){ if(!s.delik) return {msg:"Deliğin yerini bilmeden nereye yapıştıracaksın? 🤔"}; s.yamali=true; return {type:"progress", msg:"Yamayı deliğe bastırdın. Tıpa gibi kapandı! 🩹", flash:"bisiklet"}; }
-      if(k==="pompa>bisiklet"){ if(s.yamali) return {type:"win", msg:"Pof pof pof... Lastik taş gibi! Hava kaçmıyor 🚲💨"}; return {msg:"Pompaladın... fısss! Hava bir yerden kaçıyor 😩"}; }
-      if(k==="bant>bisiklet") return {msg:"Selobant hava basıncına dayanmadı, pıt diye açıldı!"};
-      if(k==="sakiz>bisiklet") return {msg:"İğrenç... ve tutmadı da 🤢"};
-      if(k==="tebesir>bisiklet") return {msg:"Deliği tebeşirle işaretlemek güzel fikir... ama önce bulman lazım!"};
-      return null;
-    }
-  },
-  {
-    il: "Kars",
-    title: "Kazlar yolu kesti! 🪿",
-    story: "Kars'ta köy yolundasın. Koca bir kaz sürüsü yolun ortasında, kimseyi geçirmiyor. Tıslıyorlar!",
-    bg: "linear-gradient(180deg,#eaf6ff 0%,#cde9c4 100%)",
-    hint: "Kazları kovalayamazsın. Ama yemi severler! Onları çayıra çekmek için önce çayırın kapısını aç.",
-    win: "Ambardan yem aldın, çayırın kapısını açtın, kazlar yemin peşinden gitti. Yol açık!",
-    items: [
-      {id:"kazlar", em:"🪿", lb:"Kaz sürüsü", x:50, y:30, target:true, look:"Tısss! Kanatlarını açtılar. Korkutucu!"},
-      {id:"cayir", em:"🌾", lb:s=> s.acik ? "Çayır (kapı açık)" : "Çayır (kapı kapalı)", x:84, y:22, target:true, look:s=> s.acik ? "Kapı ardına kadar açık." : "Tahta kapının mandalı çok yüksekte."},
-      {id:"ambar", em:"🏚️", lb:"Ambar", x:16, y:22, target:true, look:"İçeride yem çuvalları var."},
-      {id:"kova", em:"🪣", lb:s=> s.yem ? "Yem dolu kova" : "Boş kova", x:20, y:60, drag:true, look:s=> s.yem ? "Kazların en sevdiği arpa!" : "Boş bir kova."},
-      {id:"sopa", em:"🦯", lb:"Uzun sopa", x:82, y:58, drag:true, look:"Çobanın uzun değneği."},
-      {id:"ekmek", em:"🍞", lb:"Ekmek", x:24, y:86, drag:true, look:"Bayat ekmek."},
-      {id:"duduk", em:"📯", lb:"Düdük", x:52, y:62, drag:true, look:"Kocaman bir düdük."},
-      {id:"semsiye", em:"🌂", lb:"Şemsiye", x:66, y:86, drag:true, look:"Kapalı şemsiye."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="kova>ambar"){ if(s.yem) return {type:"info", msg:"Kova zaten dolu."}; s.yem=true; return {type:"progress", msg:"Kovayı arpayla doldurdun 🌾", flash:"kova"}; }
-      if(k==="sopa>cayir"){ s.acik=true; return {type:"progress", msg:"Sopayla mandalı kaldırdın, kapı açıldı! 🚪", flash:"cayir"}; }
-      if(k==="kova>cayir"){ if(!s.yem) return {msg:"Boş kovayı çayıra götürdün... kazlar bakmadı bile."}; if(!s.acik) return {msg:"Çayırın kapısı kapalı! Yemi koyacak yer yok."}; return {type:"win", msg:"Yemi çayıra döktün, kazlar paytak paytak peşinden gitti! 🪿🪿🪿"}; }
-      if(k==="kova>kazlar") return s.yem ? {msg:"Kazlar yemi yolun ortasında yediler... hâlâ yoldalar! 😅"} : {msg:"Boş kova! Kazlar sinirlendi 😠"};
-      if(k==="sopa>kazlar") return {msg:"Kazlara sopa sallamak yok! Saldırdılar, kaçtın 🏃"};
-      if(k==="duduk>kazlar") return {msg:"Düdüğü öttürdün... kazlar daha yüksek tısladı! 🪿📢"};
-      if(k==="ekmek>kazlar") return {msg:"Ekmek kazlara iyi gelmez, hem de yolda kaldılar!"};
-      if(k==="semsiye>kazlar") return {msg:"Şemsiyeyi açtın, kazlar daha da sinirlendi 🌂😠"};
-      return null;
-    }
-  },
-  {
-    title: "Servis kapıda! 🎒",
-    story: "Okul servisi korna çalıyor! Bir tek ayakkabın kayıp, çantanın fermuarı da sıkıştı.",
-    bg: "linear-gradient(180deg,#fff0c4 0%,#ffd77a 100%)",
-    hint: "Ayakkabıyı kim kaçırmış olabilir? Onu bir şeyle kandır. Sıkışan fermuara kurşun kalem sürersen kayar.",
-    win: "Köpeği kandırdın, fermuarı kaydırdın, ayakkabıyı giydin. Servise son saniyede bindin!",
-    items: [
-      {id:"servis", em:"🚌", lb:"Okul servisi", x:82, y:20, target:true, look:"Düüüt! Şoför abi sabırsızlanıyor."},
-      {id:"kopek", em:"🐕", lb:s=> s.kemik ? "Köpek (kemikle mutlu)" : "Köpek", x:20, y:24, target:true, look:s=> s.kemik ? "Kemiğini kemiriyor." : "Ağzında bir şey var... senin ayakkabın!"},
-      {id:"sen", em:s=> s.giydi ? "🧒" : "🦶", lb:s=> s.giydi ? "Sen (hazır!)" : "Sen (tek ayak çıplak)", x:50, y:40, target:true, look:"Bir ayağın çorapla kaldı!"},
-      {id:"ayakkabi", em:"👟", lb:"Ayakkabın", x:22, y:52, drag:true, show:s=>s.kemik && !s.giydi, look:"Biraz salyalı ama sağlam 😄"},
-      {id:"kemik", em:"🦴", lb:"Kemik", x:80, y:52, drag:true, show:s=>!s.kemik, look:"Köpeğin en sevdiği oyuncak kemik."},
-      {id:"canta", em:"🎒", lb:s=> s.fermuar ? "Çanta (kapalı)" : "Çanta (fermuar sıkıştı)", x:50, y:64, drag:true, target:true, look:s=> s.fermuar ? "Fermuar kapandı!" : "Fermuar yarıda sıkışmış, kımıldamıyor!"},
-      {id:"kalem", em:"✏️", lb:"Kurşun kalem", x:18, y:86, drag:true, look:"Yumuşak uçlu kurşun kalem."},
-      {id:"yag", em:"🫒", lb:"Zeytinyağı", x:82, y:84, drag:true, look:"Mutfaktan kalma zeytinyağı şişesi."},
-      {id:"terlik", em:"🩴", lb:"Terlik", x:50, y:86, drag:true, look:"Evde giydiğin terlik."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="kemik>kopek"){ s.kemik=true; return {type:"progress", msg:"Köpek kemiği görünce ayakkabıyı bıraktı! 🦴", flash:"ayakkabi"}; }
-      if(k==="ayakkabi>sen"){ s.giydi=true; return {type:"progress", msg:"Ayakkabını giydin 👟", flash:"sen"}; }
-      if(k==="kalem>canta"){ if(s.fermuar) return {type:"info", msg:"Fermuar zaten kapalı."}; s.fermuar=true; return {type:"progress", msg:"Kalemi fermuara sürdün... vızzz diye kaydı! ✏️", flash:"canta"}; }
-      if(k==="yag>canta") return {msg:"Fermuar kaydı ama defterler yağ lekesi oldu! 😱 Daha temiz bir yol var."};
-      if(k==="terlik>sen") return {msg:"Terlikle okula mı? Öğretmen ne der! 😂"};
-      if(k==="canta>servis"){ if(!s.giydi) return {msg:"Tek ayak çıplak servise mi bineceksin? 😄"}; if(!s.fermuar) return {msg:"Çanta açık! Kitaplar yola dökülür."}; return {type:"win", msg:"Şoför abi: \"Hadi bakalım, tam zamanında!\" 🚌"}; }
-      if(t==="kopek") return {msg:"Köpek ayakkabıyı bırakmıyor, hırrr! 🐕"};
-      return null;
-    }
-  },
-  {
-    il: "Ordu",
-    title: "Fındık harmanı! 🌰",
-    story: "Toplanan fındıklar güneşte kurumalı. Ama harman yeri kirli, üstelik gökyüzü kararıyor!",
-    bg: "linear-gradient(180deg,#fff2c9 0%,#e9c27a 100%)",
-    hint: "Sıra önemli: önce temizle, sonra ser, sonra tırmıkla yay. Yağmur gelirse koca harmanı ne örter?",
-    win: "Harmanı temizledin, fındığı serdin, yaydın, yağmurda brandayı örttün. Ordu'nun en iyi fındığı seninki!",
-    items: [
-      {id:"harman", em:"🟫", lb:s=> s.yayildi ? "Harman (fındık yayıldı)" : s.serili ? "Harman (fındık yığın)" : s.temiz ? "Harman (temiz)" : "Harman (kirli)", x:50, y:34, target:true, look:s=> s.temiz ? "Beton harman yeri." : "Yaprak, toprak, çakıl dolu!"},
-      {id:"bulut", em:"🌧️", lb:"Yağmur bulutu", x:82, y:12, target:true, show:s=>s.yayildi, look:"Damlalar düşmeye başladı!"},
-      {id:"supurge", em:"🧹", lb:"Süpürge", x:16, y:62, drag:true, look:"Çalı süpürgesi."},
-      {id:"cuval", em:"🛍️", lb:"Fındık çuvalı", x:40, y:66, drag:true, show:s=>!s.serili, look:"Ağzına kadar taze fındık."},
-      {id:"tirmik", em:"🔱", lb:"Tırmık", x:64, y:66, drag:true, look:"Tahta tırmık."},
-      {id:"branda", em:"⛺", lb:"Branda", x:86, y:44, drag:true, look:"Kocaman su geçirmez branda."},
-      {id:"semsiye", em:"☂️", lb:"Şemsiye", x:24, y:86, drag:true, look:"Küçük bir şemsiye."},
-      {id:"hortum", em:"🪢", lb:"Hortum", x:66, y:86, drag:true, look:"Bahçe hortumu."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="supurge>harman"){ if(s.temiz) return {type:"info", msg:"Zaten tertemiz!"}; s.temiz=true; return {type:"progress", msg:"Harmanı süpürdün, tertemiz oldu ✨", flash:"harman"}; }
-      if(k==="cuval>harman"){ if(!s.temiz) return {msg:"Kirli yere döktün, fındıklar toprakla karıştı! 😩 Önce temizle."}; s.serili=true; return {type:"progress", msg:"Çuvalı harmana boşalttın. Koca bir yığın oldu 🌰", flash:"harman"}; }
-      if(k==="tirmik>harman"){ if(!s.serili) return {msg:"Tırmıklanacak fındık yok ki!"}; if(s.yayildi) return {type:"info", msg:"Zaten yayıldı."}; s.yayildi=true; return {type:"progress", msg:"İnce ince yaydın, güneş her yere vursun ☀️... Eyvah, bulutlar geldi! 🌧️", flash:"bulut"}; }
-      if(k==="branda>harman" || k==="branda>bulut"){ if(!s.yayildi) return {msg:"Brandayı şimdi örtersen fındık kurumaz! Güneş görsün önce."}; return {type:"win", msg:"Brandayı tam zamanında örttün! Fındıklar kupkuru kaldı 🌰✨"}; }
-      if(k==="semsiye>harman" || k==="semsiye>bulut") return {msg:"Bir şemsiye koca harmanı örtmez ki 😅"};
-      if(k==="hortum>harman") return {msg:"Fındığa su mu sıkıyorsun?! Kuruması lazım 💦"};
-      return null;
-    }
-  },
-  {
-    title: "Dede gözlüğünü arıyor! 👓",
-    story: "Dede gazete okuyacak ama gözlüğünü bulamıyor. Bütün evi aradı, yok!",
-    bg: "linear-gradient(180deg,#f3e6d6 0%,#dcc3a4 100%)",
-    hint: "Gözlük hiç kaybolmamış olabilir... Dede kendini bir görebilse! Ama o şey yüksekte ve tozlu.",
-    win: "Aynayı indirdin, sildin, dedeye tuttun. Gözlük başının üstündeymiş! Dede kahkahayı bastı 😂",
-    items: [
-      {id:"dede", em:"👴", lb:"Dede (gözlük başında 🤫)", x:28, y:30, target:true, look:"\"Gözlüğüm nerede, gözlüğüm?\" Kendi göremiyor ama gözlük alnında duruyor!"},
-      {id:"raf", em:"🗄️", lb:s=> s.indi ? "Raf" : "Raf (üstünde ayna)", x:78, y:18, target:true, look:"En üst rafta eski bir el aynası var."},
-      {id:"ayna", em:"🪞", lb:s=> s.temiz ? "Ayna (pırıl pırıl)" : "Ayna (tozlu)", x:78, y:46, drag:true, show:s=>s.indi, look:s=> s.temiz ? "Pırıl pırıl!" : "Tozdan hiçbir şey görünmüyor."},
-      {id:"tabure", em:"🪑", lb:"Tabure", x:52, y:62, drag:true, show:s=>!s.indi, look:"Sağlam bir tabure."},
-      {id:"bez", em:"🧽", lb:"Bez", x:18, y:66, drag:true, look:"Temiz, yumuşak bir bez."},
-      {id:"buyutec", em:"🔍", lb:"Büyüteç", x:20, y:86, drag:true, look:"Kocaman büyüteç."},
-      {id:"fener", em:"🔦", lb:"El feneri", x:52, y:86, drag:true, look:"Pilleri dolu."},
-      {id:"gazete", em:"📰", lb:"Gazete", x:84, y:80, drag:true, look:"Bugünün gazetesi."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="tabure>raf"){ s.indi=true; return {type:"progress", msg:"Tabureye çıkıp aynayı indirdin 🪞", flash:"ayna"}; }
-      if(k==="bez>ayna"){ if(s.temiz) return {type:"info", msg:"Zaten pırıl pırıl."}; s.temiz=true; return {type:"progress", msg:"Tozları sildin, ayna parladı ✨", flash:"ayna"}; }
-      if(k==="ayna>dede"){ if(s.temiz) return {type:"win", msg:"Dede aynaya baktı: \"Haydaa! Başımdaymış!\" 😂👓"}; return {msg:"Aynada sadece toz var, dede bir şey göremedi."}; }
-      if(k==="buyutec>dede") return {msg:"Dede: \"Büyüteçle gazete okunmaz, başım döner! Gözlüğüm lazım!\""};
-      if(k==="fener>dede") return {msg:"Dedenin gözüne ışık tuttun! 😵 \"Evladım ne yapıyorsun!\""};
-      if(k==="gazete>dede") return {msg:"Dede: \"Gözlüksüz harfler karınca gibi!\""};
-      if(t==="raf") return {msg:"Raf çok yüksek, yetişemiyorsun."};
-      return null;
-    }
-  },
-  {
-    il: "Sivas",
-    title: "Kapıyı kar kapattı! ❄️",
-    story: "Gece Sivas'a lapa lapa kar yağmış. Kapının önü bel hizası kar, merdivenler de buz tutmuş!",
-    bg: "linear-gradient(180deg,#eaf3ff 0%,#c3d9f2 100%)",
-    hint: "Kürek sapsız, işe yaramaz; sapı nereden bulursun? Önce karı kür, sonra buzun üstüne bir şey serp.",
-    win: "Küreği tamir ettin, karı küredin, buza tuz döktün. Mahallenin kahramanı sensin!",
-    items: [
-      {id:"kar", em:"🌨️", lb:s=> s.kurendi ? "Kapı önü (temiz)" : "Kapı önü (dolu kar)", x:50, y:24, target:true, look:s=> s.kurendi ? "Kar temizlendi ama basamaklar buz!" : "Bel hizası kar!"},
-      {id:"merdiven", em:"🧊", lb:s=> s.tuz ? "Basamaklar (güvenli)" : "Buzlu basamaklar", x:50, y:50, target:true, show:s=>s.kurendi, look:"Pırıl pırıl buz! Basan kayar."},
-      {id:"kurek", em:"⛏️", lb:s=> s.tamir ? "Kürek (saplı)" : "Kürek (sapı kırık)", x:18, y:30, drag:true, target:true, look:s=> s.tamir ? "Sağlam bir kar küreği!" : "Küreğin sapı kırılmış, sadece ağzı var."},
-      {id:"supurge", em:"🧹", lb:"Eski süpürge", x:82, y:30, drag:true, look:"Sapı uzun ve sağlam, fırçası dökülmüş."},
-      {id:"tuz", em:"🧂", lb:"Tuz torbası", x:20, y:74, drag:true, look:"Kocaman bir tuz torbası."},
-      {id:"cay", em:"🍵", lb:"Sıcak çay", x:46, y:84, drag:true, look:"Tavşan kanı, sıcacık."},
-      {id:"fon", em:"💨", lb:"Saç kurutma", x:80, y:76, drag:true, look:"Fön makinesi."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="supurge>kurek" || k==="kurek>supurge"){ if(s.tamir) return {type:"info", msg:"Kürek zaten tamir edildi."}; s.tamir=true; return {type:"progress", msg:"Süpürgenin sapını küreğe taktın. Kürek hazır! ⛏️", flash:"kurek"}; }
-      if(k==="kurek>kar"){ if(!s.tamir) return {msg:"Sapsız kürekle eğilip eğilip... belin tutuldu! 😩"}; if(s.kurendi) return {type:"info", msg:"Kar zaten temiz."}; s.kurendi=true; return {type:"progress", msg:"Karı kenara küredin. Ama basamaklar buz! 🧊", flash:"merdiven"}; }
-      if(k==="tuz>merdiven"){ return {type:"win", msg:"Tuzu serptin, buz eridi. Artık kimse kaymaz! ❄️✔"}; }
-      if(k==="tuz>kar") return {msg:"Bel hizası kara tuz yetmez, önce karı kürümen lazım."};
-      if(d==="cay") return {msg:"Bir bardak çay karı eritmez, en iyisi sen iç 😄"};
-      if(d==="fon") return {msg:"Kablosu kapıya bile yetişmiyor! 🔌"};
-      if(k==="supurge>kar") return {msg:"Fırçasız süpürgeyle kar süpürülmez!"};
-      return null;
-    }
-  },
-  {
-    title: "Balon tavana kaçtı! 🎈",
-    story: "Kardeşinin uçan balonu elinden kaçtı, tavana yapıştı. İpi çok yukarıda, kardeşin ağlıyor!",
-    bg: "linear-gradient(180deg,#ffe0f0 0%,#ffb7d5 100%)",
-    hint: "Çubuk ipe yetişiyor ama tutamıyor. Ucuna yapışkan bir şey lazım... Sakız yapışkan olur ama önce çiğnemek lazım 😉",
-    win: "Sakızı çiğnedin, çubuğun ucuna yapıştırdın, ipi yakaladın. Kardeşin kahkahalarla gülüyor!",
-    items: [
-      {id:"balon", em:"🎈", lb:"Tavandaki balon", x:50, y:12, target:true, look:"İpi sarkıyor ama çok yüksekte."},
-      {id:"kardes", em:"😭", lb:"Kardeşin", x:20, y:34, target:true, look:"Hüngür hüngür ağlıyor!"},
-      {id:"sen", em:"😬", lb:"Sen", x:80, y:34, target:true, look:"Ne yapsam?"},
-      {id:"cubuk", em:"🥢", lb:s=> s.yapiskan ? "Çubuk (ucu yapışkan)" : "Uzun çubuk", x:50, y:56, drag:true, look:s=> s.yapiskan ? "Ucunda sakız var!" : "Perde çubuğu. İpe yetişir!"},
-      {id:"sakiz", em:"🍬", lb:s=> s.cignendi ? "Çiğnenmiş sakız" : "Sakız", x:18, y:68, drag:true, show:s=>!s.yapiskan, look:s=> s.cignendi ? "Yapış yapış!" : "Paketinde, sert bir sakız."},
-      {id:"makas", em:"✂️", lb:"Makas", x:82, y:68, drag:true, look:"Sivri uçlu makas."},
-      {id:"igne", em:"📍", lb:"Raptiye", x:34, y:86, drag:true, look:"Sivri bir raptiye."},
-      {id:"sise", em:"🧴", lb:"Yapıştırıcı (boş)", x:66, y:86, drag:true, look:"Tüpü sıktın... bomboş."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="sakiz>sen"){ if(s.cignendi) return {type:"info", msg:"Zaten çiğnedin, yeter 😄"}; s.cignendi=true; return {type:"progress", msg:"Şap şap şap... Sakız yapış yapış oldu 🍬", flash:"sakiz"}; }
-      if(k==="sakiz>cubuk"){ if(!s.cignendi) return {msg:"Sert sakız yapışmaz, önce çiğnemek lazım!"}; s.yapiskan=true; return {type:"progress", msg:"Sakızı çubuğun ucuna yapıştırdın 🥢", flash:"cubuk"}; }
-      if(k==="cubuk>balon"){ if(s.yapiskan) return {type:"win", msg:"İpi sakıza yapıştırdın, çektin... Balon geldi! 🎈😄"}; return {msg:"Çubukla ipe dokundun ama kayıp gitti 😩"}; }
-      if(k==="makas>balon" || k==="igne>balon") return {msg:"PATT! 💥 Balon patladı, kardeşin daha çok ağlıyor! (Neyse ki hayalinde 😅)"};
-      if(k==="sise>cubuk") return {msg:"Tüp boş, yapıştırıcı yok!"};
-      if(k==="sakiz>kardes") return {msg:"Kardeşin sakızı aldı... ama hâlâ balonu istiyor 😢"};
-      if(t==="balon") return {msg:"Balon çok yüksekte, yetişmiyor."};
-      return null;
-    }
-  },
-  {
-    il: "Isparta",
-    title: "Gül suyu kazanı! 🌹",
-    story: "Isparta'da gül hasadı! Güller güneş yükselmeden kazana girmeli, yoksa kokusu uçar.",
-    bg: "linear-gradient(180deg,#ffe3ec 0%,#ffb3c8 100%)",
-    hint: "Gül suyu için kazana üç şey lazım: gül, su ve altında ateş. Gülü sepetle toplarsın.",
-    win: "Gülleri topladın, kazana su koydun, ateşi yaktın. Bütün köy mis gibi gül kokuyor!",
-    items: [
-      {id:"bahce", em:"🌹", lb:"Gül bahçesi", x:18, y:24, target:true, look:"Pembe güller, çiy damlalı!"},
-      {id:"kazan", em:"⚗️", lb:s=> "Bakır kazan"+((s.gulK||s.suK)?" ("+[s.gulK?"gül":"",s.suK?"su":""].filter(Boolean).join("+")+")":""), x:56, y:30, target:true, look:"Gül suyu imbiği. İçine gül ve su girer."},
-      {id:"ocak", em:"🪨", lb:s=> s.ates ? "Ocak (yanıyor 🔥)" : "Ocak (söndü)", x:86, y:30, target:true, look:"Kazanın altındaki taş ocak."},
-      {id:"sepet", em:"🧺", lb:s=> s.gul ? "Gül dolu sepet" : "Boş sepet", x:18, y:60, drag:true, show:s=>!s.gulK, look:s=> s.gul ? "Mis gibi!" : "Hasır sepet."},
-      {id:"bidon", em:"🫙", lb:"Su bidonu", x:44, y:66, drag:true, show:s=>!s.suK, look:"Temiz kaynak suyu."},
-      {id:"odun", em:"🪵", lb:"Odun", x:72, y:62, drag:true, show:s=>!s.ates, look:"Kuru odunlar."},
-      {id:"parfum", em:"🧴", lb:"Hazır parfüm", x:22, y:86, drag:true, look:"Marketten alınmış parfüm."},
-      {id:"seker", em:"🍬", lb:"Şeker", x:58, y:86, drag:true, look:"Bir torba şeker."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      const bitti=()=> s.gulK && s.suK && s.ates;
-      const sonuc=(msg,fl)=> bitti() ? {type:"win", msg:"Kazan buharlaştı... ilk damla gül suyu aktı! 🌹💧"} : {type:"progress", msg, flash:fl};
-      if(k==="sepet>bahce"){ if(s.gul) return {type:"info", msg:"Sepet zaten dolu."}; s.gul=true; return {type:"progress", msg:"Güneş yükselmeden gülleri topladın 🌹", flash:"sepet"}; }
-      if(k==="sepet>kazan"){ if(!s.gul) return {msg:"Boş sepet! Önce gül topla."}; s.gulK=true; return sonuc("Gülleri kazana boşalttın 🌹","kazan"); }
-      if(k==="bidon>kazan"){ s.suK=true; return sonuc("Kazana su koydun 💧","kazan"); }
-      if(k==="odun>ocak"){ s.ates=true; return sonuc("Odunları yaktın, ocak harlandı 🔥","ocak"); }
-      if(k==="odun>kazan") return {msg:"Odunlar kazanın içine değil, altına (ocağa)!"};
-      if(d==="parfum") return {msg:"Hazır parfüm hile sayılır! Isparta'da gül suyu kazanda yapılır 😄"};
-      if(k==="seker>kazan") return {msg:"Şekerli gül suyu mu? Bu reçel olur! 😅"};
-      return null;
-    }
-  },
-  {
-    title: "Hangi yumurta haşlanmış? 🥚",
-    story: "Kardeşin kahvaltı için haşlanmış yumurta istiyor. Ama yumurtalar karışmış: biri haşlanmış, ikisi çiğ!",
-    bg: "linear-gradient(180deg,#fff7d6 0%,#ffe08a 100%)",
-    hint: "Kırmadan anlamanın yolu var: tabakta topaç gibi çevir! Haşlanmış olan uzun uzun döner, çiğ olan sallanıp durur.",
-    win: "Yumurtaları tabakta çevirdin, haşlanmışı buldun. Bilim insanı gibisin! 🧪",
-    items: [
-      {id:"kardes", em:"🧒", lb:"Kardeşin", x:20, y:24, target:true, look:"\"Haşlanmış yumurta istiyoruuum!\""},
-      {id:"tabak", em:"🍽️", lb:"Düz tabak", x:58, y:28, target:true, look:"Pürüzsüz, düz bir tabak."},
-      {id:"y1", em:"🥚", lb:s=> s.t1 ? "Yumurta 1 (çiğ!)" : "Yumurta 1", x:18, y:62, drag:true, look:"Beyaz bir yumurta."},
-      {id:"y2", em:"🥚", lb:s=> s.t2 ? "Yumurta 2 (haşlanmış!)" : "Yumurta 2", x:42, y:66, drag:true, look:"Beyaz bir yumurta."},
-      {id:"y3", em:"🥚", lb:s=> s.t3 ? "Yumurta 3 (çiğ!)" : "Yumurta 3", x:66, y:62, drag:true, look:"Beyaz bir yumurta."},
-      {id:"fener", em:"🔦", lb:"El feneri", x:88, y:44, drag:true, look:"Pilleri dolu."},
-      {id:"tuz", em:"🧂", lb:"Tuzluk", x:30, y:86, drag:true, look:"Yumurtaya tuz yakışır."},
-      {id:"bardak", em:"🥛", lb:"Su bardağı", x:70, y:86, drag:true, look:"Bir bardak su."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="y1>tabak"){ s.t1=true; return {type:"progress", msg:"Çevirdin... yalpaladı, hemen durdu. İçi sıvı, bu ÇİĞ! 🥚", flash:"y1"}; }
-      if(k==="y3>tabak"){ s.t3=true; return {type:"progress", msg:"Çevirdin... sallandı, durdu. Bu da ÇİĞ!", flash:"y3"}; }
-      if(k==="y2>tabak"){ s.t2=true; return {type:"progress", msg:"Fırıl fırıl döndü, hiç durmuyor! Bu HAŞLANMIŞ ✔", flash:"y2"}; }
-      if(k==="y2>kardes"){ if(s.t2) return {type:"win", msg:"Kardeşin yumurtayı soydu: \"Tam istediğim gibi!\" 😋"}; return {msg:"Emin misin? Önce bir test etsen? 🤔 (Kardeşin \"bilmeden verme!\" dedi)"}; }
-      if(k==="y1>kardes" || k==="y3>kardes") return {msg:"Kardeşin vurdu... ÇİĞ! Masa yumurta oldu 🤢"};
-      if(d==="fener") return {msg:"Fenerle bakmak fikir ama kabuk çok kalın, bir şey görünmedi."};
-      if(d==="bardak") return {msg:"Suya koymak tazeliği gösterir, haşlanmışı değil!"};
-      if(d==="tuz") return {msg:"Tuz sonra! Önce hangisi haşlanmış onu bul."};
-      return null;
-    }
-  },
-  {
-    il: "Şanlıurfa",
-    title: "Elektrik kesildi, hava 45 derece! 🥵",
-    story: "Urfa'da yaz öğlesi. Elektrik gitti, klima durdu. Ev fırın gibi!",
-    bg: "linear-gradient(180deg,#ffd27a 0%,#ff9a3c 100%)",
-    hint: "Urfalı nineler elektriksiz serinlemeyi bilir: ıslak bir şeyi pencereye asarsın, rüzgâr serin estirir. Ama pencere sıkışmış!",
-    win: "Pencereyi açtın, ıslak çarşafı astın. Esen rüzgâr serin serin geldi. Nine 'Aferin!' dedi.",
-    items: [
-      {id:"pencere", em:"🪟", lb:s=> s.acik ? "Pencere (açık)" : "Pencere (boyadan yapışmış)", x:50, y:20, target:true, look:s=> s.acik ? "Dışarıdan rüzgâr geliyor." : "Boya kurumuş, pencereyi yapıştırmış!"},
-      {id:"legen", em:"🪣", lb:"Su dolu leğen", x:16, y:42, target:true, look:"Serin su."},
-      {id:"carsaf", em:"🛏️", lb:s=> s.islak ? "Islak çarşaf" : "Kuru çarşaf", x:84, y:42, drag:true, look:"Pamuklu, ince bir çarşaf."},
-      {id:"spatula", em:"🔪", lb:"Spatula", x:30, y:66, drag:true, look:"İnce, düz bir spatula."},
-      {id:"vantilator", em:"🌀", lb:"Vantilatör", x:62, y:64, drag:true, look:"Fişe takılı... ama elektrik yok."},
-      {id:"buzdolabi", em:"🧊", lb:"Buzdolabı", x:16, y:86, target:true, look:"Elektrik yok, içi gittikçe ısınıyor."},
-      {id:"yelpaze", em:"🪭", lb:"Yelpaze", x:50, y:86, drag:true, look:"Ninenin yelpazesi."},
-      {id:"buz", em:"🧊", lb:"Bir küp buz", x:82, y:84, drag:true, look:"Minicik, eriyor."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="spatula>pencere"){ s.acik=true; return {type:"progress", msg:"Spatulayla kenardaki boyayı kazıdın... pencere açıldı! 🪟", flash:"pencere"}; }
-      if(k==="carsaf>legen"){ s.islak=true; return {type:"progress", msg:"Çarşafı suya batırıp sıktın 💧", flash:"carsaf"}; }
-      if(k==="carsaf>pencere"){ if(!s.islak) return {msg:"Kuru çarşaf sadece güneşi keser, serinletmez."}; if(!s.acik) return {msg:"Pencere kapalıyken rüzgâr gelmez ki!"}; return {type:"win", msg:"Rüzgâr ıslak çarşaftan geçti, oda buz gibi oldu 🌬️😌"}; }
-      if(d==="vantilator") return {msg:"Elektrik yok! Vantilatör kıpırdamıyor 🔌"};
-      if(d==="yelpaze") return {msg:"Bir dakika yelpazelendin, kolun yoruldu. Bütün ev için çözüm değil 😅"};
-      if(d==="buz") return {msg:"Buz küpü 3 saniyede eridi 💧"};
-      if(t==="buzdolabi") return {msg:"Buzdolabını açık bırakırsan içindekiler bozulur!"};
-      if(k==="spatula>buzdolabi") return {msg:"Buzdolabının işi değil bu."};
-      return null;
-    }
-  },
-  {
-    title: "Uzaktan kumandalı araba gitmiyor! 🏎️",
-    story: "Doğum günü hediyesi araba yepyeni ama kumandaya basınca kıpırdamıyor. Yeni pil taktınız oysa!",
-    bg: "linear-gradient(180deg,#dff3ff 0%,#a8d8ff 100%)",
-    hint: "Yeni pil olması doğru takıldığı anlamına gelmez. Kumandanın kapağını aç ve içine bak!",
-    win: "Kapağı açtın, ters takılan pilleri düzelttin. Araba vızır vızır gidiyor!",
-    items: [
-      {id:"araba", em:"🏎️", lb:"Oyuncak araba", x:50, y:26, target:true, look:"Pırıl pırıl kırmızı araba. Işıkları bile yanmıyor."},
-      {id:"kumanda", em:"🎮", lb:s=> s.duz ? "Kumanda (hazır)" : s.acik ? "Kumanda (kapak açık)" : "Kumanda", x:24, y:54, drag:true, target:true, look:s=> s.acik ? (s.duz ? "Piller doğru takılı." : "Piller TERS takılmış! + ile - yer değiştirmiş.") : "Arkasında vidalı bir kapak var."},
-      {id:"piller", em:"🔋", lb:"Ters takılı piller", x:24, y:78, drag:true, show:s=>s.acik && !s.duz, look:"+ ucu yanlış tarafta!"},
-      {id:"tornavida", em:"🪛", lb:"Yıldız tornavida", x:70, y:56, drag:true, look:"Küçük yıldız tornavida."},
-      {id:"paket", em:"📦", lb:"Pil paketi", x:84, y:80, drag:true, look:"Kutu boş! Hepsi kullanılmış."},
-      {id:"cekic", em:"🔨", lb:"Çekiç", x:54, y:86, drag:true, look:"Ağır bir çekiç."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="tornavida>kumanda"){ if(s.acik) return {type:"info", msg:"Kapak zaten açık."}; s.acik=true; return {type:"progress", msg:"Vidayı söktün, kapağı açtın... aaa, piller ters! 🔋", flash:"piller"}; }
-      if(k==="piller>kumanda"){ s.duz=true; return {type:"progress", msg:"Pilleri çıkarıp doğru yönde taktın ✔", flash:"kumanda"}; }
-      if(k==="kumanda>araba"){ if(s.duz) return {type:"win", msg:"Vıııın! Araba odada tur atıyor 🏎️💨"}; return {msg:"Bastın bastın... araba kıpırdamıyor 😩"}; }
-      if(d==="cekic") return {msg:"Vurursan kırılır! Hediye daha bir günlük 😱"};
-      if(d==="paket") return {msg:"Paket boş, yeni pil yok. Zaten pillerde sorun olmayabilir..."};
-      if(k==="piller>araba") return {msg:"Piller arabanın değil, kumandanın!"};
-      return null;
-    }
-  },
-  {
-    il: "Mardin",
-    title: "Anahtar kuyuya düştü! 🗝️",
-    story: "Mardin'de taş evin avlusundasın. Kapının anahtarı elinden kaydı, avludaki kuyuya düştü!",
-    bg: "linear-gradient(180deg,#f5e2c0 0%,#d9b27a 100%)",
-    hint: "Kova kuyuya inebilir ama bağlamazsan bir daha göremezsin! Kovayı bir şeye bağla.",
-    win: "Kovayı ipe bağladın, kuyudan anahtarı çektin. Taş evin kapısı açıldı!",
-    items: [
-      {id:"kapi", em:"🚪", lb:"Taş evin kapısı", x:80, y:22, target:true, look:"Oyma desenli, kilitli kapı."},
-      {id:"kuyu", em:"🕳️", lb:"Avludaki kuyu", x:36, y:30, target:true, look:"Dipte bir şey parlıyor! Su az."},
-      {id:"kova", em:"🪣", lb:s=> s.bagli ? "Kova (ipe bağlı)" : "Kova", x:18, y:62, drag:true, look:"Sağlam bir bakır kova."},
-      {id:"ip", em:"🪢", lb:"Uzun ip", x:48, y:66, drag:true, show:s=>!s.bagli, look:"Sağlam, uzun bir ip."},
-      {id:"anahtar", em:"🗝️", lb:"Anahtar", x:58, y:42, drag:true, show:s=>s.cikti, look:"Islak ama sapasağlam!"},
-      {id:"magnet", em:"🧲", lb:"Buzdolabı magneti", x:80, y:56, drag:true, look:"Üstünde 'Mardin' yazıyor. Çok zayıf, ataç bile tutmuyor."},
-      {id:"sopa", em:"🦯", lb:"Kısa sopa", x:30, y:86, drag:true, look:"Kısa bir sopa."},
-      {id:"tas", em:"🪨", lb:"Taş", x:72, y:86, drag:true, look:"Mardin taşı, sarı ve yumuşak."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="ip>kova" || k==="kova>ip"){ s.bagli=true; return {type:"progress", msg:"İpi kovanın sapına sımsıkı bağladın 🪢", flash:"kova"}; }
-      if(k==="kova>kuyu"){ if(!s.bagli) return {msg:"Kovayı ipsiz attın... şıp! O da gitti. Neyse ki yedek vardı 😅"}; if(s.cikti) return {type:"info", msg:"Anahtarı zaten çıkardın!"}; s.cikti=true; return {type:"progress", msg:"Kovayı indirdin, salladın... anahtar içine girdi! Çektin 🗝️", flash:"anahtar"}; }
-      if(k==="anahtar>kapi") return {type:"win", msg:"Anahtarı çevirdin, gıcırdayarak açıldı. Hoş geldin! 🏠"};
-      if(k==="magnet>kuyu") return {msg:"Magnet zayıf, anahtarı tutamadı. Bir de ip yok ki sarkıtasın!"};
-      if(k==="sopa>kuyu") return {msg:"Sopa çok kısa, dibe yetişmiyor."};
-      if(k==="tas>kuyu") return {msg:"Kuyuya taş atılmaz! Anahtar daha da dibe gitti 😩"};
-      if(k==="ip>kuyu") return {msg:"Sadece ip sarkıttın... anahtar ipe tutunamaz ki 😄"};
-      return null;
-    }
-  },
-  {
-    title: "Top komşunun bahçesinde! ⚽",
-    story: "Topun duvarın üstünden komşunun bahçesine düştü. Bahçede kocaman bir köpek var!",
-    bg: "linear-gradient(180deg,#d8f5c8 0%,#9fdb7e 100%)",
-    hint: "Duvardan atlamak yok! Topu sana komşu teyze atabilir. Ama top düşünce köpek kapmasın; önce onu meşgul et.",
-    win: "Köpeği kemikle oyaladın, teyzeye kurabiye götürdün, teyze topu attı. Hem top geldi hem teyze mutlu!",
-    items: [
-      {id:"teyze", em:"👵", lb:"Komşu teyze", x:80, y:20, target:true, look:"Pencerede örgü örüyor. Kurabiyeyi çok sever."},
-      {id:"kopek", em:"🐕‍🦺", lb:s=> s.mesgul ? "Köpek (kemikle meşgul)" : "Köpek", x:46, y:30, target:true, look:s=> s.mesgul ? "Kemik kemiriyor, dünyadan habersiz." : "Topun yanında bekliyor. Hav!"},
-      {id:"duvar", em:"🧱", lb:"Yüksek duvar", x:16, y:30, target:true, look:"Tırmanmak tehlikeli."},
-      {id:"kemik", em:"🦴", lb:"Kemik", x:18, y:62, drag:true, show:s=>!s.mesgul, look:"Köpek kemiği."},
-      {id:"kurabiye", em:"🍪", lb:"Kurabiye tabağı", x:46, y:64, drag:true, look:"Annenin taze kurabiyeleri."},
-      {id:"sapan", em:"🪃", lb:"Sapan", x:76, y:62, drag:true, look:"Lastik sapan."},
-      {id:"olta", em:"🎣", lb:"Olta", x:28, y:86, drag:true, look:"Dedenin oltası."},
-      {id:"merdiven", em:"🪜", lb:"Merdiven", x:68, y:86, drag:true, look:"Kısa merdiven."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="kemik>kopek"){ s.mesgul=true; return {type:"progress", msg:"Kemiği duvardan attın, köpek kemiğe daldı 🦴", flash:"kopek"}; }
-      if(k==="kurabiye>teyze"){ if(s.mesgul) return {type:"win", msg:"Teyze: \"Ay ne tatlı!\" Topu attı, köpek bakmadı bile ⚽🍪"}; return {msg:"Teyze topu attı... köpek havada kaptı, oynamaya başladı! 🐕 Önce onu meşgul et."}; }
-      if(d==="sapan") return {msg:"Sapan mı? Cam kırılır! Asla 😱"};
-      if(k==="merdiven>duvar") return {msg:"Başkasının bahçesine izinsiz girilmez! Hem köpek var 😬"};
-      if(d==="olta") return {msg:"Olta topu tutamaz, kanca kaydı 😅"};
-      if(k==="kurabiye>kopek") return {msg:"Köpek kurabiyeyi yuttu, ama top hâlâ onda!"};
-      return null;
-    }
-  },
-  {
-    il: "Amasya",
-    title: "Elma dilimleri karardı! 🍎",
-    story: "Misafirlere meşhur Amasya elmasını dilimledin, ama dilimler hemen kararmaya başladı!",
-    bg: "linear-gradient(180deg,#ffe0e0 0%,#ff9e9e 100%)",
-    hint: "Limon suyu elmanın kararmasını durdurur. Ama bıçak kör, limon kesilmiyor; önce bıçağı bile.",
-    win: "Bıçağı biledin, limonu kestin, dilimlere sıktın. Elmalar bembeyaz kaldı!",
-    items: [
-      {id:"tabak", em:"🍎", lb:"Elma dilimleri", x:50, y:24, target:true, look:"Kenarları kararmaya başladı!"},
-      {id:"limon", em:"🍋", lb:s=> s.kesik ? "Yarım limon" : "Limon", x:20, y:48, drag:true, target:true, look:"Sulu bir limon."},
-      {id:"bicak", em:"🔪", lb:s=> s.keskin ? "Bıçak (keskin)" : "Bıçak (kör)", x:80, y:48, drag:true, look:s=> s.keskin ? "Jilet gibi!" : "Ağzı körelmiş, domates bile kesmiyor."},
-      {id:"bileyi", em:"🪨", lb:"Bileği taşı", x:80, y:78, target:true, look:"Bıçak bilemek için."},
-      {id:"seker", em:"🍬", lb:"Şeker", x:20, y:80, drag:true, look:"Toz şeker."},
-      {id:"su", em:"🥛", lb:"Su", x:50, y:84, drag:true, look:"Bir bardak su."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="bicak>bileyi"){ s.keskin=true; return {type:"progress", msg:"Şırrk şırrk... bıçak jilet gibi oldu 🔪", flash:"bicak"}; }
-      if(k==="bicak>limon"){ if(!s.keskin) return {msg:"Kör bıçak limonu ezdi, kesemedi 😩"}; s.kesik=true; return {type:"progress", msg:"Limonu ikiye kestin 🍋", flash:"limon"}; }
-      if(k==="limon>tabak"){ if(s.kesik) return {type:"win", msg:"Limonu dilimlere sıktın, kararma durdu! Elmalar bembeyaz 🍎✨"}; return {msg:"Bütün limonu elmaların üstüne koydun... bir şey olmadı 😅"}; }
-      if(k==="seker>tabak") return {msg:"Şeker kararmayı durdurmaz, sadece tatlandırır."};
-      if(k==="su>tabak") return {msg:"Bir an iyi göründü, sonra yine kararmaya devam etti."};
-      if(k==="bicak>tabak") return {msg:"Kararan yerleri kesersen elma kalmaz! 😄"};
-      return null;
-    }
-  },
-  {
-    title: "Para dolabın altına kaçtı! 💸",
-    story: "Harçlığın elinden düştü, yuvarlandı ve dolabın altına girdi. Dolap çok ağır, kıpırdamıyor!",
-    bg: "linear-gradient(180deg,#e9e3ff 0%,#c4b5ff 100%)",
-    hint: "Önce nerede olduğunu görmelisin, altı karanlık. Sonra ince ve uzun bir şeyin ucunu yapışkan yap.",
-    win: "Fenerle buldun, cetvele bant yapıştırdın, parayı çektin. Harçlık kurtuldu!",
-    items: [
-      {id:"dolap", em:"🗄️", lb:s=> s.gordun ? "Dolap (para görünüyor)" : "Dolabın altı (karanlık)", x:50, y:26, target:true, look:s=> s.gordun ? "Para tam ortada, duvara yakın." : "Kapkaranlık, hiçbir şey görünmüyor."},
-      {id:"cetvel", em:"📏", lb:s=> s.bantli ? "Cetvel (ucu bantlı)" : "Uzun cetvel", x:20, y:56, drag:true, target:true, look:s=> s.bantli ? "Ucunda ters bant var, yapış yapış!" : "50 santimlik cetvel."},
-      {id:"bant", em:"📼", lb:"Koli bandı", x:50, y:60, drag:true, show:s=>!s.bantli, look:"Güçlü koli bandı."},
-      {id:"fener", em:"🔦", lb:"El feneri", x:80, y:56, drag:true, look:"Pilleri dolu."},
-      {id:"supurge", em:"🌪️", lb:"Elektrik süpürgesi", x:24, y:86, drag:true, look:"Güçlü süpürge."},
-      {id:"terlik", em:"🩴", lb:"Terlik", x:72, y:86, drag:true, look:"Annenin terliği."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="fener>dolap"){ s.gordun=true; return {type:"progress", msg:"Fenerle baktın... işte orada! 💸", flash:"dolap"}; }
-      if(k==="bant>cetvel"){ s.bantli=true; return {type:"progress", msg:"Bandı ters çevirip cetvelin ucuna yapıştırdın 📏", flash:"cetvel"}; }
-      if(k==="cetvel>dolap"){ if(!s.gordun) return {msg:"Karanlıkta rastgele salladın, toz topu çıktı 🤧"}; if(!s.bantli) return {msg:"Cetvel paraya değiyor ama itiyor, daha da içeri gitti!"}; return {type:"win", msg:"Para banta yapıştı, çektin! 💸😄"}; }
-      if(d==="supurge") return {msg:"Süpürge parayı yuttu! 😱 Toz torbasını karıştırmak istemezsin."};
-      if(k==="terlik>dolap") return {msg:"Terlik sığmıyor, kalın!"};
-      return null;
-    }
-  },
-  {
-    il: "Denizli",
-    title: "Pamukkale'ye girerken! 🏞️",
-    story: "Pamukkale'nin bembeyaz travertenlerine geldin. Görevli seni kapıda durdurdu!",
-    bg: "linear-gradient(180deg,#e6f7ff 0%,#ffffff 60%,#bfe9ff 100%)",
-    hint: "Travertenlere ayakkabıyla girilmez, beyaz taşlar zarar görür. Çıkardığın ayakkabıyı nereye koyarsın? Güneş de çok yakıcı!",
-    win: "Ayakkabını poşete koydun, şapkanı taktın, çıplak ayakla bembeyaz suya girdin. Muhteşem!",
-    items: [
-      {id:"traverten", em:"🏞️", lb:"Travertenler", x:76, y:24, target:true, look:"Bembeyaz kireç taraçalar, ılık su akıyor."},
-      {id:"gorevli", em:"👮", lb:"Görevli", x:28, y:24, target:true, look:"\"Ayakkabıyla giriş yasak!\""},
-      {id:"sen", em:s=> s.cikardi ? "🦶" : "👟", lb:s=> (s.cikardi ? "Sen (yalınayak)" : "Sen (ayakkabılı)") + (s.sapka ? " 🧢" : ""), x:50, y:52, drag:true, target:true, look:"Hazır mısın?"},
-      {id:"poset", em:"🛍️", lb:s=> s.cikardi ? "Poşet (ayakkabı içinde)" : "Boş poşet", x:16, y:70, drag:true, look:"Naylon poşet."},
-      {id:"sapka", em:"🧢", lb:"Şapka", x:84, y:70, drag:true, show:s=>!s.sapka, look:"Güneşten korur."},
-      {id:"terlik", em:"🩴", lb:"Terlik", x:36, y:86, drag:true, look:"Plaj terliği."},
-      {id:"corap", em:"🧦", lb:"Çorap", x:64, y:86, drag:true, look:"Beyaz çorap."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="poset>sen"){ if(s.cikardi) return {type:"info", msg:"Ayakkabılar zaten poşette."}; s.cikardi=true; return {type:"progress", msg:"Ayakkabılarını çıkarıp poşete koydun 🛍️", flash:"sen"}; }
-      if(k==="sapka>sen"){ s.sapka=true; return {type:"progress", msg:"Şapkanı taktın, güneş artık dert değil 🧢", flash:"sen"}; }
-      if(k==="sen>traverten"){ if(!s.cikardi) return {msg:"Görevli: \"Ayakkabıyla olmaz! Taşlar zarar görür.\" 👮"}; if(!s.sapka) return {msg:"Güneş tepende, başın yandı! ☀️ Bir şey takmalısın."}; return {type:"win", msg:"Yalınayak, şapkayla ılık suya girdin. Harika! 🏞️"}; }
-      if(k==="terlik>sen") return {msg:"Görevli: \"Terlik de yasak!\""};
-      if(k==="corap>sen") return {msg:"Çorapla girersen kayarsın, hem çorap da yasak!"};
-      if(k==="sen>gorevli") return {msg:"Görevli gülümsedi: \"Kuralları biliyorsun değil mi?\""};
-      return null;
-    }
-  },
-  {
-    title: "Çiçek soldu! 🌱",
-    story: "Annenin en sevdiği çiçek boynunu bükmüş. Akşam annen gelmeden kurtarmalısın!",
-    bg: "linear-gradient(180deg,#e4f8e0 0%,#b5e3a8 100%)",
-    hint: "Çiçeğin iki şeye ihtiyacı var: su ve güneş. Ama suyu neyle taşırsın? Ve her sıvı çiçeğe iyi gelmez!",
-    win: "Bardakla su taşıdın, suladın, güneşe koydun. Çiçek dimdik oldu, annen çok sevindi!",
-    items: [
-      {id:"pencere", em:"🪟", lb:"Güneşli pencere", x:80, y:20, target:true, look:"Güneş pırıl pırıl vuruyor."},
-      {id:"musluk", em:"🚰", lb:"Musluk", x:20, y:22, target:true, look:"Temiz su."},
-      {id:"saksi", em:s=> s.done ? "🌷" : "🥀", lb:s=> s.sulandi ? "Çiçek (sulandı)" : "Solgun çiçek", x:50, y:48, drag:true, target:true, look:"Toprağı kupkuru, karanlık köşede."},
-      {id:"bardak", em:"🥛", lb:s=> s.su ? "Su dolu bardak" : "Boş bardak", x:18, y:72, drag:true, look:"Cam bardak."},
-      {id:"kola", em:"🥤", lb:"Kola", x:44, y:84, drag:true, look:"Buz gibi kola."},
-      {id:"cay", em:"🍵", lb:"Sıcak çay", x:68, y:84, drag:true, look:"Yeni demlenmiş."},
-      {id:"gubre", em:"🧂", lb:"Tuz", x:86, y:66, drag:true, look:"Tuzluk."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="bardak>musluk"){ s.su=true; return {type:"progress", msg:"Bardağı doldurdun 💧", flash:"bardak"}; }
-      if(k==="bardak>saksi"){ if(!s.su) return {msg:"Bardak boş!"}; s.sulandi=true; return {type:"progress", msg:"Toprağı suladın. Ama hâlâ karanlıkta... 🌑", flash:"saksi"}; }
-      if(k==="saksi>pencere"){ if(!s.sulandi) return {msg:"Güneşe koydun ama toprağı kupkuru, daha çok soldu! ☀️🥀"}; s.done=true; return {type:"win", msg:"Su ve güneşi alınca çiçek dimdik oldu! 🌷"}; }
-      if(k==="kola>saksi") return {msg:"Çiçeğe kola mı?! Şekerinden karıncalar geldi 🐜"};
-      if(k==="cay>saksi") return {msg:"Sıcak çay köklerini haşlar! 😱"};
-      if(k==="gubre>saksi") return {msg:"Toprağa tuz dökülmez, çiçek tamamen kurur!"};
-      return null;
-    }
-  },
-  {
-    il: "Çanakkale",
-    title: "Feribot kalkıyor! ⛴️",
-    story: "Çanakkale'de feribota yetişmen lazım. Cüzdan arabada, torpido kilitli, gişede kuyruk var!",
-    bg: "linear-gradient(180deg,#cfeeff 0%,#6cc0ef 100%)",
-    hint: "Para cüzdanda, cüzdan kilitli torpidoda. Biletsiz görevli geçirmez. Martılara da dikkat!",
-    win: "Torpidoyu açtın, bileti aldın, rampadan feribota geçtin. Boğaz'da çay keyfi seni bekliyor!",
-    items: [
-      {id:"feribot", em:"⛴️", lb:"Feribot", x:76, y:16, target:true, look:"Düüüt! Son anons."},
-      {id:"gorevli", em:"🧑‍✈️", lb:"Rampa görevlisi", x:76, y:44, target:true, look:"\"Biletler lütfen!\""},
-      {id:"gise", em:"🎫", lb:"Bilet gişesi", x:22, y:22, target:true, look:"Gişe memuru: \"Nakit ya da kart!\""},
-      {id:"torpido", em:"🚗", lb:s=> s.acik ? "Torpido (açık)" : "Torpido (kilitli)", x:22, y:50, target:true, look:"Arabanın torpidosu."},
-      {id:"anahtar", em:"🔑", lb:"Araba anahtarı", x:46, y:66, drag:true, look:"Anahtarlıkta küçük bir torpido anahtarı da var."},
-      {id:"cuzdan", em:"👛", lb:"Cüzdan", x:22, y:74, drag:true, show:s=>s.acik && !s.bilet, look:"İçinde para var."},
-      {id:"bilet", em:"🎟️", lb:"Feribot bileti", x:22, y:74, drag:true, show:s=>s.bilet, look:"Tek gidiş, araçlı."},
-      {id:"simit", em:"🥯", lb:"Simit", x:70, y:76, drag:true, look:"Martılar buna bakıyor 👀"},
-      {id:"kamera", em:"📷", lb:"Fotoğraf makinesi", x:46, y:86, drag:true, look:"Manzara için."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      if(k==="anahtar>torpido"){ s.acik=true; return {type:"progress", msg:"Küçük anahtarla torpidoyu açtın, cüzdan orada! 👛", flash:"cuzdan"}; }
-      if(k==="cuzdan>gise"){ s.bilet=true; return {type:"progress", msg:"Bileti aldın 🎟️", flash:"bilet"}; }
-      if(k==="bilet>gorevli" || k==="bilet>feribot") return {type:"win", msg:"Görevli bileti okuttu: \"İyi yolculuklar!\" ⛴️"};
-      if(k==="anahtar>gise") return {msg:"Gişe memuru: \"Anahtarla bilet satmıyoruz 😄\""};
-      if(d==="simit") return {msg:"Simidi gösterdin, martı sürüsü üstüne çullandı! 🐦🐦🐦 Vakit kaybettin."};
-      if(d==="kamera") return {msg:"Fotoğraf sonra! Feribot kaçıyor 📸"};
-      if(t==="gorevli" || t==="feribot") return {msg:"\"Biletsiz geçiş yok!\""};
-      if(t==="torpido") return {msg:"Torpido kilitli."};
-      return null;
-    }
-  },
-  {
-    title: "Bayram sabahı telaşı! 🎉",
-    story: "Bayram sabahı! Misafirler gelmek üzere: gömlek buruşuk, ayakkabılar tozlu, şeker tabağı boş!",
-    bg: "linear-gradient(180deg,#fff0d4 0%,#ffc56b 55%,#ff8a5c 100%)",
-    hint: "Üç iş var: ütü önce ısınmalı (fişe tak!), ayakkabıya boya, tabağa şeker. Hepsini bitirince misafirler gelir.",
-    win: "Gömlek ütülü, ayakkabılar parlak, şeker tabağı dolu. Kapı çaldı: \"Bayramınız mübarek olsun!\" 🎉",
-    items: [
-      {id:"gomlek", em:"👔", lb:s=> s.utulu ? "Gömlek (ütülü ✔)" : "Gömlek (buruşuk)", x:18, y:20, target:true, look:"Kırış kırış!"},
-      {id:"ayakkabi", em:"👞", lb:s=> s.boyali ? "Ayakkabı (parlak ✔)" : "Ayakkabı (tozlu)", x:50, y:20, target:true, look:"Toz içinde."},
-      {id:"tabak", em:"🍽️", lb:s=> s.ikram ? "Şeker tabağı (dolu ✔)" : "Şeker tabağı (boş)", x:82, y:20, target:true, look:"Kristal tabak."},
-      {id:"priz", em:"🔌", lb:"Priz", x:82, y:46, target:true, look:"Boş priz."},
-      {id:"utu", em:"♨️", lb:s=> s.sicak ? "Ütü (sıcak)" : "Ütü (soğuk)", x:18, y:50, drag:true, look:s=> s.sicak ? "Buhar çıkıyor!" : "Fişi takılı değil, buz gibi."},
-      {id:"boya", em:"🥫", lb:"Ayakkabı boyası", x:50, y:52, drag:true, look:"Fırçalı ayakkabı boyası."},
-      {id:"seker", em:"🍬", lb:"Bayram şekeri", x:16, y:80, drag:true, look:"Akide ve lokum!"},
-      {id:"fon", em:"💨", lb:"Fön makinesi", x:62, y:80, drag:true, look:"Sıcak hava üfler."},
-      {id:"tuz", em:"🧂", lb:"Tuz", x:40, y:86, drag:true, look:"Tuzluk."},
-      {id:"top", em:"🏀", lb:"Top", x:86, y:86, drag:true, look:"Basket topu."}
-    ],
-    combine(d,t,s){
-      const k=d+">"+t;
-      const bitti=()=> s.utulu && s.boyali && s.ikram;
-      const ok=(msg,fl)=> bitti() ? {type:"win", msg:"Ding dong! Misafirler geldi, her şey hazır! 🎉"} : {type:"progress", msg, flash:fl};
-      if(k==="utu>priz"){ s.sicak=true; return {type:"progress", msg:"Ütünün fişini taktın, ısınıyor... fısss ♨️", flash:"utu"}; }
-      if(k==="utu>gomlek"){ if(!s.sicak) return {msg:"Soğuk ütü kırışık açmaz! Önce fişe tak."}; s.utulu=true; return ok("Gömlek jilet gibi oldu 👔","gomlek"); }
-      if(k==="boya>ayakkabi"){ s.boyali=true; return ok("Ayakkabılar ayna gibi parladı 👞✨","ayakkabi"); }
-      if(k==="seker>tabak"){ s.ikram=true; return ok("Şeker tabağı doldu 🍬","tabak"); }
-      if(k==="fon>gomlek") return {msg:"Fön kırışıklığı açmaz, gömlek dalgalandı sadece 😅"};
-      if(k==="tuz>tabak") return {msg:"Misafire tuz mu ikram edeceksin?! 😂"};
-      if(d==="top") return {msg:"Bayram sabahı top oynanmaz, önce hazırlık! 🏀"};
-      if(k==="boya>gomlek") return {msg:"Gömleği boyadın!! 😱 Neyse ki yedeği varmış..."};
-      return null;
-    }
-  }
-];
-
-
-// ---------- YEM EŞYALAR (yanıltıcı, işe yaramaz) ----------
-const DECOYS = {
-  0:[{em:"🧃",lb:"Meyve suyu",look:"Vişne suyu.",no:"Misafire çay yerine meyve suyu mu? Ayıp olur 😅"},{em:"🔦",lb:"El feneri",look:"Pilleri dolu.",no:"Ocak ışıkla yanmaz 🔦"}],
-  1:[{em:"💳",lb:"Kredi kartı",look:"Babanın kartı.",no:"Şoför: \"Dolmuşta kart geçmez abi!\""},{em:"🍫",lb:"Çikolata",look:"Fındıklı çikolata.",no:"Çikolatayla bilet alınmaz 😄"}],
-  2:[{em:"📺",lb:"Tablet",look:"Çizgi film açık.",no:"Ekran ışığı bebeği daha da uyandırdı!"},{em:"🧸",lb:"Ayıcık",look:"Pofuduk ayıcık.",no:"Ayıcığa sarıldı... ama gürültüden uyuyamıyor."}],
-  3:[{em:"🪣",lb:"Kova",look:"Boş kova.",no:"Kova tepeye yetişmez, kayısılar yine uzakta."},{em:"🧤",lb:"Eldiven",look:"Bahçe eldiveni.",no:"Eldivenle ağaca tırmanılmaz 😅"}],
-  4:[{em:"🗺️",lb:"Eski harita",look:"Başka bir şehrin haritası!",no:"Turist haritaya baktı: \"This is Ankara?!\" 😂"},{em:"🎒",lb:"Sırt çantası",look:"Senin çantan.",no:"Çanta yol tarif etmez."}],
-  5:[{em:"🔨",lb:"Çekiç",look:"Ağır çekiç.",no:"Kavanoz kırılır, leblebiler cam olur! 😱"},{em:"🧊",lb:"Buz",look:"Buz küpleri.",no:"Soğuk kapağı daha da sıkıştırdı 🥶"}],
-  6:[{em:"📱",lb:"Telefon",look:"Kumanda uygulaması yok.",no:"Telefonda kumanda uygulaması yüklü değil 📱"},{em:"🧲",lb:"Mıknatıs",look:"Buzdolabı magneti.",no:"Magnet kumanda bulmaz 😄"}],
-  7:[{em:"📎",lb:"Ataç",look:"Küçük ataç.",no:"Ataç kurdeleyi tutmuyor, kaydı."},{em:"🩹",lb:"Yara bandı",look:"Çocuk yara bandı.",no:"Altını yara bandıyla mı takacaksın? 😂"}],
-  8:[{em:"🍋",lb:"Limon kolonyası",look:"Bayram kolonyası!",no:"Kolonya güzel ama çocuklar şeker bekliyor 🍬"},{em:"🍞",lb:"Ekmek",look:"Taze ekmek.",no:"Bayramda çocuklara ekmek mi? 😄"}],
-  9:[{em:"🖍️",lb:"Pastel boya",look:"Kırmızı pastel.",no:"Sınav pastel boyayla yazılmaz!"},{em:"🦷",lb:"Diş",look:"Eh... kendi dişin.",no:"Kalemi dişle yontmak mı?! 😬"}],
-  10:[{em:"🧥",lb:"Mont",look:"Kalın mont.",no:"Mont seni korur, çamaşırları değil!"},{em:"🪭",lb:"Yelpaze",look:"Süslü yelpaze.",no:"Yelpazeyle bulut kovulmaz 😄"}],
-  11:[{em:"💍",lb:"Yüzük",look:"Annenin yüzüğü!",no:"Annenin yüzüğünü pazarlıkta verme! 😱"},{em:"🎫",lb:"Piyango bileti",look:"Geçen haftanın bileti.",no:"Pazarcı: \"Bu bilet çıkmamış ki!\""}],
-  12:[{em:"🎈",lb:"Balon",look:"Kırmızı balon.",no:"Kedi balonu görünce daha yukarı kaçtı 🙀"},{em:"📯",lb:"Düdük",look:"Hakem düdüğü.",no:"Düdükten korkan kedi daha da yukarı tırmandı!"}],
-  13:[{em:"📻",lb:"Radyo",look:"Eski radyo.",no:"Radyo internet vermez 📻"},{em:"🔋",lb:"Powerbank",look:"Boş powerbank.",no:"Powerbank bomboş 🪫"}],
-  14:[{em:"🧊",lb:"Buz kalıbı",look:"Buzlukta donmuş.",no:"Buz koyarsan şerbet donar, baklava hamurlaşır!"},{em:"🍴",lb:"Çatal",look:"Metal çatal.",no:"Çatal da ısındı, elin yandı! 🔥"}],
-  15:[{em:"💧",lb:"Sıcak su",look:"Kaynar su.",no:"Kaynar su cama dökülmez, çatlar! 💥"},{em:"🔨",lb:"Çekiç",look:"Ağır çekiç.",no:"Camı kıracaksın! 😱"}],
-  16:[{em:"🧹",lb:"Süpürge",look:"Süpürge.",no:"Halının altına süpürmek çözüm değil 😄"},{em:"🛋️",lb:"Minder",look:"Kabarık minder.",no:"Minderle kirli tabak saklanmaz!"}],
-  17:[{em:"🎧",lb:"Kulaklık",look:"Kablosuz kulaklık.",no:"Kulaklık şarj etmez 🎧"},{em:"🗞️",lb:"Gazete",look:"Dünkü gazete.",no:"Gazetede yol tarifi yok ki!"}],
-  18:[{em:"🪁",lb:"Uçurtma",look:"Rengarenk uçurtma.",no:"Uçurtma da rüzgârla uçtu gitti! 🪁"},{em:"🍦",lb:"Dondurma",look:"Erimek üzere.",no:"Dondurma şapkaya yetişmez 😅"}],
-  19:[{em:"💨",lb:"Fön",look:"Saç kurutma makinesi.",no:"Fön ateşi daha da harladı! 🔥"},{em:"🥤",lb:"Kola",look:"Buz gibi kola.",no:"Etli ekmeğe kola dökülmez! 😱"}],
-  20:[{em:"🧗",lb:"Tırmanma ipi",look:"Kısa bir ip.",no:"8 kata tırmanmak?! Asla! 😱"},{em:"📞",lb:"Ev telefonu",look:"Hat kesik.",no:"Ev telefonu çalışmıyor."}],
-  21:[{em:"⏰",lb:"Çalar saat",look:"Pili bitmiş.",no:"Saatin pili bitmiş, çalmıyor!"},{em:"🔔",lb:"Zil",look:"Bisiklet zili.",no:"Zil sesi çok cılız, kimse uyanmadı."}],
-  22:[{em:"🧴",lb:"Böcek spreyi",look:"Kimyasal sprey.",no:"Piknikte yemeğe sprey sıkılmaz! 🤢"},{em:"🔥",lb:"Mangal maşası",look:"Maşa.",no:"Karıncaları tek tek toplamak? Bin tane var! 🐜"}],
-  23:[{em:"🫒",lb:"Zeytinyağı",look:"Sızma zeytinyağı.",no:"İskender'e zeytinyağı?! Bursalılar küser 😱"},{em:"🥛",lb:"Ayran",look:"Köpüklü ayran.",no:"Ayran yanına içilir, üstüne dökülmez 😄"}],
-  24:[{em:"📰",lb:"Gazete",look:"Kalın gazete.",no:"Gazete hemen ıslandı, dağıldı."},{em:"👢",lb:"Çizme",look:"Kısa yağmur çizmesi.",no:"Çizme ayağını korur ama yandan gelen su takımını ıslattı!"}],
-  25:[{em:"🐟",lb:"Balık",look:"Taze balık.",no:"Kedi balığı kaptı... ve peyniri de! 😱"},{em:"🥛",lb:"Süt",look:"Bir kase süt.",no:"Kedi sütü içti, sonra yine peynire döndü 🧀"}]
-};
-function placeDecoys(L, list){
-  // Boş yerlere yerleştir: mevcut eşyalardan en uzak noktaları seç
-  const pos = L.items.map(it=>[typeof it.x==="function"?it.x({}):it.x, typeof it.y==="function"?it.y({}):it.y]);
-  const out=[];
-  list.forEach((dc,j)=>{
-    let best=null, bs=-1;
-    for(let y=44; y<=86; y+=2) for(let x=14; x<=86; x+=2){
-      let m=99; pos.forEach(([px,py])=>{ m=Math.min(m, Math.max(Math.abs(px-x)/28, Math.abs(py-y)/19)); });
-      if(m>bs){ bs=m; best=[x,y]; }
-    }
-    pos.push(best);
-    out.push({id:"yem"+j, em:dc.em, lb:dc.lb, x:best[0], y:best[1], drag:true, decoy:dc.no, look:dc.look});
-  });
-  return out;
-}
-if(window.LEVELS_EK) LEVELS.push(...window.LEVELS_EK);
-LEVELS.forEach((L,i)=>{ const dc=DECOYS[i]||L.decoys; if(dc) L.items = L.items.concat(placeDecoys(L, dc)); });
-
-const FAILS = ["Olmadı... Başka bir şey dene! 🤔","Hmm, bu işe yaramadı.","Yok yok, öyle olmaz 😅","Bir daha düşün!"];
-
-// ---------- KAYIT (bu tarayıcıda) ----------
-const KEY="akilvarmi_v2";
-const MAXCAN=3, IPUCU=20;
-let save={stars:{}, coins:0, sound:true, mode:null};
-try{ const r=localStorage.getItem(KEY); if(r) save=Object.assign(save, JSON.parse(r)); }catch(_){}
-function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(save)); }catch(_){} }
-const done=i=> !!save.stars[i];
-const unlocked=i=> i===0 || done(i-1) || done(i);
-const totalStars=()=> Object.values(save.stars).reduce((a,b)=>a+b,0);
-
-// ---------- SES ----------
-let actx=null;
-function beep(notes){
-  if(!save.sound) return;
-  try{
-    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
-    let t=actx.currentTime;
-    notes.forEach(([f,d,type])=>{
-      const o=actx.createOscillator(), g=actx.createGain();
-      o.type=type||"sine"; o.frequency.value=f;
-      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.18,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+d);
-      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+d+.02); t+=d*.85;
-    });
-  }catch(_){}
-}
-const SFX={
-  good:()=>beep([[660,.12],[880,.16]]),
-  bad:()=>beep([[220,.18,"triangle"],[170,.22,"triangle"]]),
-  win:()=>beep([[523,.12],[659,.12],[784,.12],[1047,.3]]),
-  tap:()=>beep([[520,.05]]),
-  coin:()=>beep([[1200,.06],[1600,.1]])
-};
-
-// ---------- DURUM ----------
-let li=0, s={}, wrong=0, can=MAXCAN, hintUsed=false, bitti=false;
-const KOLAY_SON=25; // 1-25 kolay, 26'dan sonrası zor
-const zorMu=i=> i>=KOLAY_SON;
-const zor=()=> zorMu(li);
-const siradaki=()=>{ const n=LEVELS.findIndex((_,i)=>!done(i)); return n<0 ? LEVELS.length-1 : n; };
-const $=id=>document.getElementById(id);
-const scene=$("scene"), toast=$("toast");
-const val=(v)=> typeof v==="function" ? v(s) : v;
-
-function show(id){ ["startScreen","mapScreen","gameScreen"].forEach(x=>$(x).classList.toggle("hidden", x!==id)); window.scrollTo(0,0); }
-
-function say(msg, kind){
-  toast.textContent=msg;
-  toast.className="toast"+(kind?" "+kind:"");
-}
-
-// ---------- HARİTA ----------
-function renderMap(){
-  const m=$("map"); m.innerHTML="";
-  const next=LEVELS.findIndex((_,i)=>!done(i));
-  LEVELS.forEach((L,i)=>{
-    if(i===0 || i===KOLAY_SON){
-      const h=document.createElement("div"); h.className="mapsec";
-      h.innerHTML = i===0 ? `🟢 Kolay bölümler (1–${KOLAY_SON})<small>Sınırsız deneme, ipucu bedava</small>` : `🧠 Zor bölümler (${KOLAY_SON+1}–${LEVELS.length})<small>Her bölümde 3 can ❤️❤️❤️ · İpucu 20 🪙</small>`;
-      m.appendChild(h);
-    }
-    const b=document.createElement("button");
-    const isLocked=!unlocked(i);
-    b.className="node"+(isLocked?" locked":"")+(i===next?" next":"");
-    const st=save.stars[i]||0;
-    const icon=isLocked ? "🔒" : (L.title.match(/(\p{Extended_Pictographic}[️‍\p{Extended_Pictographic}]*)\s*$/u)||[,"❓"])[1];
-    const name=L.il ? "📍 "+L.il : L.title.replace(/\s*\p{Extended_Pictographic}[️‍\p{Extended_Pictographic}]*\s*$/u,"").replace(/!$/,"");
-    b.innerHTML=`<div class="ball">${icon}<span class="num">${i+1}</span>${i===next?'<span class="sira">SIRADA</span>':""}</div><div class="st">${done(i)?"⭐".repeat(st)+"☆".repeat(3-st):""}</div><div class="nm">${name}</div>`;
-    b.onclick=()=>{ if(isLocked){ SFX.bad(); $("lockOverlay").classList.add("show"); return; } SFX.tap(); startLevel(i); };
-    m.appendChild(b);
-  });
-  const n=Object.keys(save.stars).length;
-  $("mapStars").textContent=totalStars();
-  $("mapCoins").textContent=save.coins;
-  $("pbar").style.width=(n/LEVELS.length*100)+"%";
-  $("mapSub").textContent = n===LEVELS.length ? `Hepsini bitirdin! ${totalStars()}/${LEVELS.length*3} yıldız 🏆` : `${n}/${LEVELS.length} bölüm bitti · sıradaki sarı renkte zıplıyor 👇`;
-  $("soundBtn").textContent = save.sound ? "🔊" : "🔇";
-}
-function openMap(){
-  renderMap(); show("mapScreen");
-  const n=document.querySelector(".node.next");
-  if(n) setTimeout(()=>n.scrollIntoView({block:"center"}),30);
-}
-function anaEkran(){
-  const n=siradaki(), bitti=Object.keys(save.stars).length;
-  $("startBtn").textContent = bitti===0 ? "▶ OYNA" : bitti>=LEVELS.length ? "▶ Tekrar oyna" : `▶ Devam et · Bölüm ${n+1}`;
-  $("startInfo").textContent = bitti ? `⭐ ${totalStars()} yıldız · ${bitti}/${LEVELS.length} bölüm bitti · 🪙 ${save.coins}` : "";
-  show("startScreen");
-}
-
-// ---------- OYUN ----------
-function startLevel(i){ show("gameScreen"); loadLevel(i); }
-function zorBilgi(){ if(zor() && !save.zorBilgi){ save.zorBilgi=true; persist(); $("zorOverlay").classList.add("show"); } }
-
-function loadLevel(i){
-  li=i; s={}; wrong=0; can=MAXCAN; hintUsed=false; bitti=false;
-  renderLives();
-  const L=LEVELS[i];
-  $("lvlPill").textContent=`🧩 ${i+1}/${LEVELS.length}`;
-  $("hintBtn").textContent = zor() ? `💡 İpucu (${IPUCU} 🪙)` : "💡 İpucu";
-  $("coins").textContent=save.coins;
-  $("title").textContent=(L.il ? "📍 "+L.il+" · " : "")+L.title;
-  $("story").textContent=L.story;
-  scene.style.background=L.bg;
-  say(zor() ? "🧠 Zor bölüm: 3 canın var. Önce eşyalara dokunup incele, sonra sürükle!" : "Bir eşyayı sürükleyip başka bir şeyin üstüne bırak. Dokunursan eşyaya yakından bakarsın.");
-  render();
-  zorBilgi();
-}
-
-function render(){
-  const L=LEVELS[li];
-  scene.innerHTML='<div class="floor"></div>';
-  if(L.waves){ const w=L.waves(s); if(w){ const e=document.createElement("div"); e.className="waves"; e.textContent="📢"; e.style.left=w.x+"%"; e.style.top=w.y+"%"; scene.appendChild(e);} }
-  L.items.forEach(it=>{
-    if(it.show && !it.show(s)) return;
-    const el=document.createElement("div");
-    el.className="item"+(it.drag?" drag":"");
-    el.dataset.id=it.id;
-    el.style.left=val(it.x)+"%"; el.style.top=val(it.y)+"%";
-    el.innerHTML=`<div class="em">${val(it.em)}</div><div class="lb">${val(it.lb)}</div>`;
-    attach(el,it);
-    scene.appendChild(el);
-  });
-}
-
-function flash(id){
-  const el=scene.querySelector(`[data-id="${id}"]`);
-  if(el){ el.classList.add("hot"); setTimeout(()=>el.classList.remove("hot"),700); }
-}
-
-// ---------- SÜRÜKLE-BIRAK ----------
-function attach(el,it){
-  let sx=0, sy=0, moved=false, active=false, over=null;
-  el.addEventListener("pointerdown",e=>{
-    active=true; moved=false; sx=e.clientX; sy=e.clientY;
-    try{ el.setPointerCapture(e.pointerId); }catch(_){}
-  });
-  el.addEventListener("pointermove",e=>{
-    if(!active || !it.drag) return;
-    const dx=e.clientX-sx, dy=e.clientY-sy;
-    if(!moved && Math.hypot(dx,dy)>6){ moved=true; el.classList.add("dragging"); }
-    if(moved){
-      el.style.transform=`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
-      const t=targetAt(e.clientX,e.clientY,el);
-      if(over && over!==t) over.classList.remove("over");
-      over=t; if(over) over.classList.add("over");
-    }
-  });
-  const end=e=>{
-    if(!active) return; active=false;
-    if(over){ over.classList.remove("over"); }
-    if(!moved){ SFX.tap(); say("🔍 "+val(it.look)); return; }
-    const t=targetAt(e.clientX,e.clientY,el);
-    el.classList.remove("dragging");
-    el.style.transform="";
-    if(t) tryCombine(it.id, t.dataset.id, el, t);
-    over=null;
-  };
-  el.addEventListener("pointerup",end);
-  el.addEventListener("pointercancel",()=>{ active=false; el.classList.remove("dragging"); el.style.transform=""; if(over) over.classList.remove("over"); });
-}
-
-function targetAt(x,y,self){
-  self.style.visibility="hidden";
-  const hit=document.elementFromPoint(x,y);
-  self.style.visibility="";
-  const t=hit && hit.closest ? hit.closest(".item") : null;
-  return (t && t!==self) ? t : null;
-}
-
-function renderLives(){
-  const el=$("lives");
-  el.classList.toggle("hidden", !zor());
-  el.textContent = "❤️".repeat(Math.max(0,can)) + "🤍".repeat(MAXCAN-Math.max(0,can));
-}
-function itemOf(id){ return LEVELS[li].items.find(it=>it.id===id); }
-function tryCombine(d,t,dEl,tEl){
-  if(bitti) return;
-  const L=LEVELS[li], dd=itemOf(d), tt=itemOf(t);
-  let r;
-  if(dd && dd.decoy) r={msg:dd.decoy};
-  else if(tt && tt.decoy) r={msg:"Bunun burada bir işe yarayacağını sanmıyorum 🤔"};
-  else { const once=JSON.stringify(s); r=L.combine(d,t,s); if(r && r.type==="progress" && JSON.stringify(s)===once) r={type:"info", msg:r.msg}; }
-  if(r && r.type==="info"){ SFX.tap(); say("ℹ️ "+r.msg); return; }
-  if(r && r.type==="win"){ bitti=true; render(); SFX.good(); say(r.msg,"good"); setTimeout(win,900); return; }
-  if(r && r.type==="progress"){ render(); SFX.good(); if(r.flash) flash(r.flash); say(r.msg,"good"); return; }
-  // yanlış hamle
-  wrong++; SFX.bad();
-  say(r ? r.msg : FAILS[Math.floor(Math.random()*FAILS.length)],"bad");
-  tEl.classList.add("shake"); setTimeout(()=>tEl.classList.remove("shake"),400);
-  if(zor()){
-    can--; renderLives();
-    $("lives").classList.add("hit"); setTimeout(()=>$("lives").classList.remove("hit"),400);
-    if(can<=0){ bitti=true; setTimeout(()=>{ $("failOverlay").classList.add("show"); },1100); }
-  }
-}
-
-// ---------- BÖLÜM SONU ----------
-function win(){
-  let st = zor() ? (wrong===0 ? 3 : wrong===1 ? 2 : 1) : (wrong<=1 ? 3 : wrong<=3 ? 2 : 1);
-  if(zor() && hintUsed) st=Math.min(st,2);
-  const prev = save.stars[li]||0;
-  // Altın: ilk bitirişte yıldız x10, tekrar oynayınca sadece yeni kazanılan yıldızlar için
-  const earn = Math.max(0, st-prev)*10;
-  save.stars[li]=Math.max(prev, st);
-  save.coins+=earn; persist();
-  $("coins").textContent=save.coins;
-  SFX.win(); if(earn) setTimeout(SFX.coin,600);
-  $("stars").textContent="⭐".repeat(st)+"☆".repeat(3-st);
-  $("winTitle").textContent = st===3 ? "Dâhisin! 🎉" : st===2 ? "Helal olsun! 👏" : "Sonunda! 😅";
-  $("winText").textContent = LEVELS[li].win + (earn ? `  (+${earn} 🪙)` : (st<3 ? (zor() && hintUsed ? "  (İpucusuz bitirirsen 3 yıldız alabilirsin!)" : "  (Daha az hatayla 3 yıldız alabilirsin!)") : ""));
-  $("nextBtn").textContent = li<LEVELS.length-1 ? "Sonraki bölüm ▶" : "Bitir 🏁";
-  $("winOverlay").classList.add("show");
-}
-$("nextBtn").onclick=()=>{
-  $("winOverlay").classList.remove("show");
-  if(li<LEVELS.length-1){ const s=li+1; reklamGecis(()=>loadLevel(s)); } else { $("endText").textContent=`Toplam ${totalStars()}/${LEVELS.length*3} yıldız topladın!`; $("endOverlay").classList.add("show"); }
-};
-$("toMapBtn").onclick=()=>{ $("winOverlay").classList.remove("show"); openMap(); };
-$("againBtn").onclick=()=>{ $("endOverlay").classList.remove("show"); openMap(); };
-$("lockOk").onclick=()=>$("lockOverlay").classList.remove("show");
-
-// ---------- İPUCU ----------
-function showHint(){ say("💡 "+LEVELS[li].hint); }
-$("hintBtn").onclick=()=>{
-  SFX.tap();
-  if(bitti) return;
-  if(!zor() || hintUsed) return showHint();
-  if(save.coins < IPUCU){ say(`🪙 Altının yetmiyor (${save.coins}/${IPUCU}). Bölüm bitirerek altın kazanırsın: her yıldız 10 🪙!`,"bad"); return; }
-  $("hintAsk").textContent = `İpucu ${IPUCU} 🪙 (sende ${save.coins} var). İpucu alırsan bu bölümde en fazla 2 yıldız alabilirsin.`;
-  $("hintOverlay").classList.add("show");
-};
-$("hintYes").onclick=()=>{ $("hintOverlay").classList.remove("show"); save.coins-=IPUCU; persist(); $("coins").textContent=save.coins; hintUsed=true; SFX.coin(); showHint(); };
-$("hintNo").onclick=()=>$("hintOverlay").classList.remove("show");
-$("retryBtn").onclick=()=>{ $("failOverlay").classList.remove("show"); SFX.tap(); loadLevel(li); };
-$("failMapBtn").onclick=()=>{ $("failOverlay").classList.remove("show"); openMap(); };
-$("resetBtn").onclick=()=>{ SFX.tap(); loadLevel(li); };
-
-// ---------- GEZİNME ----------
-$("zorOk").onclick=()=>{ SFX.tap(); $("zorOverlay").classList.remove("show"); };
-$("startBtn").onclick=()=>{ SFX.tap(); startLevel(siradaki()); };
-$("mapOpenBtn").onclick=()=>{ SFX.tap(); openMap(); };
-$("digerBtn").onclick=()=>{ SFX.tap(); $("digerListe").innerHTML=digerUygulamalar("tv.dukkan.akilvarmi"); $("digerOverlay").classList.add("show"); };
-$("digerKapat").onclick=()=>{ SFX.tap(); $("digerOverlay").classList.remove("show"); };
-$("backBtn").onclick=()=>{ SFX.tap(); openMap(); };
-$("homeBtn").onclick=()=>{ SFX.tap(); anaEkran(); };
-$("soundBtn").onclick=()=>{ save.sound=!save.sound; persist(); renderMap(); SFX.tap(); };
-$("wipeBtn").onclick=()=>$("wipeOverlay").classList.add("show");
-$("wipeNo").onclick=()=>$("wipeOverlay").classList.remove("show");
-$("wipeYes").onclick=()=>{ save={stars:{}, coins:0, sound:save.sound}; persist(); $("wipeOverlay").classList.remove("show"); renderMap(); };
-
-// ---------- ANDROID GERİ TUŞU ----------
-try{
-  const CapApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-  if(CapApp){
-    CapApp.addListener("backButton", ()=>{
-      const acik=[...document.querySelectorAll(".overlay.show")];
-      if(acik.length){ const fail=acik.some(o=>o.id==="failOverlay"); acik.forEach(o=>o.classList.remove("show")); if(fail) openMap(); return; }
-      if(!$("gameScreen").classList.contains("hidden")) return openMap();
-      if(!$("mapScreen").classList.contains("hidden")) return anaEkran();
-      CapApp.exitApp();
-    });
-  }
-}catch(_){}
-anaEkran();
-</script>
+<script src="oyun.js"></script>
 </body>
 </html>

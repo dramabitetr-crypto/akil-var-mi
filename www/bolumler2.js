@@ -1,4 +1,4 @@
-/* Akıl Var Mı? – 51-100. bölümler (zor bölümler). index.html'deki LEVELS dizisine eklenir. */
+/* Akıl Var Mı? – 51–100. bölümler (Türkçe asıl metin). İngilizcesi araclar/cevir.js ile üretilir. */
 function parca(s){ const dk=s.dk||0, yk=s.yk||0; return (dk===0?1:2*dk)*(yk+1); }
 function ad(x){ return {kA:"A kesesi",kB:"B kesesi",kC:"C kesesi",a1:"1. altın",a2:"2. altın",a3:"3. altın"}[x]||x; }
 window.LEVELS_EK = [
@@ -44,8 +44,8 @@ window.LEVELS_EK = [
     hint: "Sıra önemli: Petekteki hava alınınca basınç düşer. Önce havayı al, sonra basıncı doldur, en son kombiyi resetle.",
     win: "Peteğin havasını aldın, basıncı 1,5'a getirdin, kombiyi resetledin. Ev mis gibi ısındı!",
     items: [
-      {id:"kombi", em:"🔥", lb:s=> s.basinc ? "Kombi (basınç 1,5)" : "Kombi (basınç 0,3!)", x:22, y:26, target:true, look:s=> s.basinc ? "Basınç ibresi yeşilde." : "İbre kırmızıda: basınç çok düşük!"},
-      {id:"petek", em:"♨️", lb:s=> s.hava ? "Petek (havası alındı)" : "Petek (üstü soğuk)", x:76, y:26, target:true, look:s=> s.hava ? "Baştan sona ısınacak durumda." : "Altı ılık, üstü buz gibi. İçinde hava var!"},
+      {id:"kombi", em:"cz-kombi", lb:s=> s.basinc ? "Kombi (basınç 1,5)" : "Kombi (basınç 0,3!)", x:22, y:26, target:true, look:s=> s.basinc ? "Basınç ibresi yeşilde." : "İbre kırmızıda: basınç çok düşük!"},
+      {id:"petek", em:"cz-radyator", lb:s=> s.hava ? "Petek (havası alındı)" : "Petek (üstü soğuk)", x:76, y:26, target:true, look:s=> s.hava ? "Baştan sona ısınacak durumda." : "Altı ılık, üstü buz gibi. İçinde hava var!"},
       {id:"anahtar", em:"🔑", lb:"Petek anahtarı", x:18, y:60, drag:true, look:"Peteğin köşesindeki küçük vidayı açar."},
       {id:"vana", em:"🚰", lb:"Doldurma vanası", x:48, y:62, drag:true, look:"Kombinin altındaki mavi musluk. Sisteme su verir."},
       {id:"reset", em:"🔘", lb:"Reset tuşu", x:80, y:62, drag:true, look:"Kombiyi yeniden başlatır."},
@@ -80,9 +80,9 @@ window.LEVELS_EK = [
       {id:"gomlek", em:"👔", lb:s=> s.temiz ? "Gömlek (ıslak, temiz)" : s.islak ? "Gömlek (ıslak, lekeli)" : "Gömlek (mor lekeli)", x:30, y:28, drag:true, target:true, look:s=> s.temiz ? "Leke çıktı! Ama sırılsıklam." : "Göğsünde kocaman mor bir leke."},
       {id:"ip", em:"🧵", lb:"Balkondaki ip", x:78, y:22, target:true, look:"Adana güneşi tam vuruyor. 40 derece!"},
       {id:"soguk", em:"🚿", lb:"Soğuk su", x:16, y:62, drag:true, look:"Musluktan buz gibi su."},
-      {id:"sicak", em:"♨️", lb:"Kaynar su", x:44, y:66, drag:true, look:"Su ısıtıcısında yeni kaynamış su."},
+      {id:"sicak", em:"cz-kaynar", lb:"Kaynar su", x:44, y:66, drag:true, look:"Su ısıtıcısında yeni kaynamış su."},
       {id:"limon", em:"🍋", lb:"Limon", x:72, y:58, drag:true, look:"Sulu bir limon."},
-      {id:"utu", em:"🧺", lb:"Ütü", x:84, y:84, drag:true, look:"Sıcak ütü."}
+      {id:"utu", em:"cz-utu", lb:"Ütü", x:84, y:84, drag:true, look:"Sıcak ütü."}
     ],
     decoys:[{em:"🖊️",lb:"Beyaz kalem",look:"Düzeltme kalemi.",no:"Gömleğe daksil mi sürüyorsun?! 😂"},{em:"🧴",lb:"Parfüm",look:"Babanın parfümü.",no:"Parfüm lekeyi çıkarmaz, sadece güzel kokan leke olur 😅"}],
     combine(d,t,s){
@@ -173,11 +173,11 @@ window.LEVELS_EK = [
       {id:"tava", em:"🍳", lb:s=> s.sondu ? "Tava (söndü)" : "Tava (alev alev!) 🔥", x:44, y:28, target:true, look:"Yağ yanıyor, alevler yükseliyor!"},
       {id:"dugme", em:"🎛️", lb:s=> s.kapali ? "Ocak düğmesi (kapalı)" : "Ocak düğmesi (açık)", x:80, y:30, target:true, look:"Ocağın gaz düğmesi."},
       {id:"su", em:"🥛", lb:"Bardak su", x:14, y:58, drag:true, look:"Bir bardak su."},
-      {id:"kapak", em:"🥘", lb:"Tencere kapağı", x:44, y:62, drag:true, look:"Tavaya tam oturan kapak."},
+      {id:"kapak", em:"cz-kapak", lb:"Tencere kapağı", x:44, y:62, drag:true, look:"Tavaya tam oturan kapak."},
       {id:"el", em:"✋", lb:"Elin", x:76, y:62, drag:true, look:"Elinle düğmeyi çevirebilirsin."},
       {id:"un", em:"🌾", lb:"Un", x:26, y:86, drag:true, look:"Bir paket un."}
     ],
-    decoys:[{em:"💨",lb:"Fön",look:"Saç kurutma makinesi.",no:"Fön ateşi körükledi! 🔥🔥 Asla!"},{em:"🧴",lb:"Deodorant",look:"Sprey deodorant.",no:"Spreyler yanıcıdır! Ateşe asla sıkılmaz 😱"}],
+    decoys:[{em:"cz-fon",lb:"Fön",look:"Saç kurutma makinesi.",no:"Fön ateşi körükledi! 🔥🔥 Asla!"},{em:"🧴",lb:"Deodorant",look:"Sprey deodorant.",no:"Spreyler yanıcıdır! Ateşe asla sıkılmaz 😱"}],
     combine(d,t,s){
       const k=d+">"+t;
       if(k==="su>tava") return {msg:"SAKIN! Yanan yağa su dökülmez, alev topu gibi patlar! 💥 Neyse ki son anda durdun."};
@@ -200,10 +200,10 @@ window.LEVELS_EK = [
     hint: "Ampul yanınca ışık verir ama bir de ISINIR! Bir düğmeyi açıp biraz bekle, sonra kapat. Başka birini aç ve yukarı çık. Ampule dokun!",
     win: "Işık + sıcaklık ile tek seferde buldun! Elektrikçi usta bile şaşırdı.",
     items: [
-      {id:"d1", em:s=> s.a1 ? "🟢" : "⚪", lb:s=> "1: "+(s.a1?"açık":"kapalı"), x:16, y:22, target:true, look:"Eski tip bir anahtar."},
-      {id:"d2", em:s=> s.a2 ? "🟢" : "⚪", lb:s=> "2: "+(s.a2?"açık":"kapalı"), x:50, y:22, target:true, look:"Eski tip bir anahtar."},
-      {id:"d3", em:s=> s.a3 ? "🟢" : "⚪", lb:s=> "3: "+(s.a3?"açık":"kapalı"), x:84, y:22, target:true, look:"Eski tip bir anahtar."},
-      {id:"merdiven", em:"🪜", lb:s=> s.girdi ? "Yukarı çıktın" : "Yukarı merdiven", x:84, y:52, target:true, look:"Yukarıdaki odaya çıkar. Sadece bir kez!"},
+      {id:"d1", em:s=> s.a1 ? "cz-dugme1" : "cz-dugme0", lb:s=> "1: "+(s.a1?"açık":"kapalı"), x:16, y:22, target:true, look:"Eski tip bir anahtar."},
+      {id:"d2", em:s=> s.a2 ? "cz-dugme1" : "cz-dugme0", lb:s=> "2: "+(s.a2?"açık":"kapalı"), x:50, y:22, target:true, look:"Eski tip bir anahtar."},
+      {id:"d3", em:s=> s.a3 ? "cz-dugme1" : "cz-dugme0", lb:s=> "3: "+(s.a3?"açık":"kapalı"), x:84, y:22, target:true, look:"Eski tip bir anahtar."},
+      {id:"merdiven", em:"cz-basamak", lb:s=> s.girdi ? "Yukarı çıktın" : "Yukarı merdiven", x:84, y:52, target:true, look:"Yukarıdaki odaya çıkar. Sadece bir kez!"},
       {id:"lamba", em:"💡", lb:s=> s.gozlem, x:50, y:52, target:true, show:s=>s.girdi, look:s=> s.gozlem},
       {id:"el", em:"👆", lb:"Parmağın", x:16, y:80, drag:true, look:"Düğmeye basmak için."},
       {id:"saat", em:"⏳", lb:"10 dakika bekle", x:44, y:82, drag:true, look:"Kum saati. Sürükleyip merdivene bırak, oturup beklersin."},
@@ -212,7 +212,6 @@ window.LEVELS_EK = [
     ],
     combine(d,t,s){
       const k=d+">"+t;
-      const DOGRU="d2";
       const n={d1:1,d2:2,d3:3}[t];
       if(d==="el" && n){
         if(s.girdi) return {type:"info", msg:"Artık yukarıdasın, düğmeleri değiştirmenin anlamı yok."};
@@ -221,19 +220,24 @@ window.LEVELS_EK = [
       if(k==="saat>merdiven" || k==="saat>sen"){
         if(s.girdi) return {type:"info", msg:"Yukarıdasın, beklemeye gerek yok."};
         [1,2,3].forEach(i=>{ if(s["a"+i]) s["s"+i]=true; });
-        s.bekle=(s.bekle||0)+1;
+        s.bekle=1;
         return {type:"progress", msg:"Merdivene oturup 10 dakika bekledin ⏳ (açık olan ampul varsa ısındı)", flash:"saat"};
       }
       if(k==="sen>merdiven"){
         if(s.girdi) return {type:"info", msg:"Zaten yukarıdasın."};
         s.girdi=true;
-        const yanik=s["a2"], sicak=s["s2"];
-        s.gozlem = yanik ? "Ampul YANIYOR" : sicak ? "Ampul sönük ama SICAK" : "Ampul sönük ve SOĞUK";
+        // Şansa yer yok: düğmeler üç ayrı duruma (yanıyor / sönük ama sıcak / soğuk) ayrılmadıysa doğru düğme bilinemez
+        const sinif=[[],[],[]]; [1,2,3].forEach(i=> sinif[s["a"+i]?2:s["s"+i]?1:0].push(i));
+        s.tek=sinif.every(c=>c.length===1);
+        const c=s.tek ? sinif[1][0]%3 : sinif.reduce((e,x,i)=> x.length>sinif[e].length ? i : e, 0);
+        s.dogru=sinif[c][0];
+        s.gozlem = c===2 ? "Ampul YANIYOR" : c===1 ? "Ampul sönük ama SICAK" : "Ampul sönük ve SOĞUK";
         return {type:"progress", msg:"Yukarı çıktın, ampule baktın ve dokundun: "+s.gozlem+"!", flash:"lamba"};
       }
       if(d==="etiket" && n){
         if(!s.girdi) return {msg:"Tahminle etiket yapıştırılmaz! Usta: \"Bir yanlış kablo, bütün ev karanlık!\" 😬"};
-        if(t===DOGRU) return {type:"win", msg:"2. düğme! Etiket doğru yere yapıştı 🏷️💡"};
+        if(!s.tek) return {msg:"Bu kadarıyla emin olamazsın! ↺ ile baştan başla: üç düğmeyi üç farklı duruma getir."};
+        if(n===s.dogru) return {type:"win", msg:n+". düğme! Etiket doğru yere yapıştı 🏷️💡"};
         return {msg:"Yanlış düğme! Ampulü yeniden düşün: yanıyor mu, sıcak mı, soğuk mu? 🤔"};
       }
       if(k==="el>lamba") return {type:"info", msg:"Ampule dokundun: "+s.gozlem+"."};
@@ -281,7 +285,7 @@ window.LEVELS_EK = [
     win: "Tam 4 litre! Annen ölçüp şaşırdı: \"Matematiğin bal gibi!\"",
     items: [
       {id:"k3", em:"🪣", lb:s=> "3 L kova: "+(s.a||0)+" L", x:24, y:30, drag:true, target:true, look:"En fazla 3 litre alır."},
-      {id:"k5", em:"🛢️", lb:s=> "5 L kova: "+(s.b||0)+" L", x:66, y:30, drag:true, target:true, look:"En fazla 5 litre alır."},
+      {id:"k5", em:"cz-bidon", lb:s=> "5 L kova: "+(s.b||0)+" L", x:66, y:30, drag:true, target:true, look:"En fazla 5 litre alır."},
       {id:"cesme", em:"🚰", lb:"Çeşme", x:16, y:70, target:true, look:"Kovayı buraya getirirsen ağzına kadar dolar."},
       {id:"lavabo", em:"🕳️", lb:"Gider (boşalt)", x:48, y:74, target:true, look:"Kovayı buraya getirirsen tamamen boşalır."},
       {id:"tencere", em:"🍲", lb:"Tencere (4 L lazım)", x:82, y:70, target:true, look:"Annen: \"Ne eksik ne fazla, tam 4 litre!\""}
@@ -333,12 +337,11 @@ window.LEVELS_EK = [
       if(!gecen) return null;
       s.kayik = s.kayik ? 0 : 1;
       if(gecen!=="bos") s[gecen]=s.kayik;
-      const ad={kurt:"Kurdu",kuzu:"Kuzuyu",lahana:"Lahanayı",bos:"Kayıkla tek başına"}[gecen];
-      const yon=s.kayik ? "karşıya" : "geri";
+      const ad={kurt:"Kurdu",kuzu:"Kuzuyu",lahana:"Lahanayı"}[gecen];
       const tt=tehlike();
       if(tt){ bas(); return {msg:tt+" Herkes başa döndü."}; }
       if(s.kurt && s.kuzu && s.lahana) return {type:"win", msg:"Son yolculuk da tamam, hepsi karşıda sapasağlam! 🎉"};
-      return {type:"progress", msg: gecen==="bos" ? "Kayıkla tek başına "+(s.kayik?"karşıya geçtin":"geri döndün")+" ⛵" : ad+" "+yon+" geçirdin ⛵", flash:"kayik"};
+      return {type:"progress", msg: gecen==="bos" ? (s.kayik ? "Kayıkla tek başına karşıya geçtin ⛵" : "Kayıkla tek başına geri döndün ⛵") : ad+(s.kayik ? " karşıya geçirdin ⛵" : " geri getirdin ⛵"), flash:"kayik"};
     }
   },
   // ===== 61 =====
@@ -361,7 +364,7 @@ window.LEVELS_EK = [
       if(k==="dik>pasta" || k==="yatay>pasta"){
         if(d==="dik") s.dk=(s.dk||0)+1; else s.yk=(s.yk||0)+1;
         const n=(s.dk||0)+(s.yk||0), p=parca(s);
-        if(n<3) return {type:"progress", msg:(d==="dik"?"Dikine":"Yatay")+" kestin. Şu an "+p+" parça.", flash:"pasta"};
+        if(n<3) return {type:"progress", msg:(d==="dik" ? "Dikine kestin. Şu an " : "Yatay kestin. Şu an ")+p+" parça.", flash:"pasta"};
         if(p===8) return {type:"win", msg:"Üçüncü kesik ve... tam 8 dilim! 🎂"};
         s.dk=0; s.yk=0; return {msg:"3 kesik bitti ama "+p+" parça oldu, 8 değil! Babaannen yeni pasta çıkardı, baştan."};
       }
@@ -380,9 +383,9 @@ window.LEVELS_EK = [
     items: [
       {id:"boru", em:"🕳️", lb:s=> s.su>=2 ? "Boru (ağzına kadar su)" : s.su===1 ? "Boru (yarıya kadar su)" : "Derin boru", x:50, y:30, target:true, look:s=> s.su===1 ? "Top yükseldi ama hâlâ derinde." : "Dar ve derin. En dipte turuncu top görünüyor."},
       {id:"top", em:"🏓", lb:"Pinpon topu", x:50, y:14, drag:true, show:s=>s.su>=2, look:"Islak ama sapasağlam."},
-      {id:"sise", em:"🍶", lb:s=> s.dolu ? "Şişe (dolu)" : "Şişe (boş)", x:20, y:62, drag:true, look:"1,5 litrelik pet şişe."},
+      {id:"sise", em:s=> s.dolu ? "cz-sise" : "cz-siseB", lb:s=> s.dolu ? "Şişe (dolu)" : "Şişe (boş)", x:20, y:62, drag:true, look:"1,5 litrelik pet şişe."},
       {id:"cesme", em:"🚰", lb:"Bahçe çeşmesi", x:16, y:86, target:true, look:"Şişeyi doldurabilirsin."},
-      {id:"sopa", em:"🦯", lb:"Kısa sopa", x:56, y:64, drag:true, look:"Borudan kısa."},
+      {id:"sopa", em:"cz-sopa", lb:"Kısa sopa", x:56, y:64, drag:true, look:"Borudan kısa."},
       {id:"kardes", em:"🧒", lb:"Kardeşin", x:84, y:62, target:true, look:"\"Topum! Topum gitti!\" 😭"}
     ],
     decoys:[{em:"🧲",lb:"Mıknatıs",look:"Güçlü mıknatıs.",no:"Pinpon topu plastik, mıknatıs çekmez!"},{em:"🍯",lb:"Bal",look:"Yapışkan bal.",no:"Sopanın ucuna bal sürdün... top yapışmadı, sopa da bal oldu 🍯"}],
@@ -410,9 +413,9 @@ window.LEVELS_EK = [
     win: "Spagettiyle bütün mumları yaktın, ışıkları kapattın. Dede mumları üfledi, herkes alkışladı!",
     items: [
       {id:"pasta", em:"🎂", lb:s=> s.yandi ? "Pasta (mumlar yanıyor)" : "Pasta (80 mum)", x:50, y:28, target:true, look:"Mumlar ortada, kenardan uzak."},
-      {id:"kibrit", em:"🗃️", lb:"Kısa kibrit", x:16, y:58, drag:true, look:"Çok kısa! Hemen yanıp bitiyor."},
-      {id:"spagetti", em:"🍝", lb:s=> s.yanan ? "Yanan spagetti" : "Çiğ spagetti", x:46, y:62, drag:true, target:true, look:"Uzun, ince, kupkuru."},
-      {id:"dugme", em:"💡", lb:s=> s.karanlik ? "Işıklar (kapalı)" : "Işık düğmesi", x:84, y:26, target:true, look:"Salonun ışıkları."},
+      {id:"kibrit", em:"cz-kibrit", lb:"Kısa kibrit", x:16, y:58, drag:true, look:"Çok kısa! Hemen yanıp bitiyor."},
+      {id:"spagetti", em:"cz-spagetti", lb:s=> s.yanan ? "Yanan spagetti" : "Çiğ spagetti", x:46, y:62, drag:true, target:true, look:"Uzun, ince, kupkuru."},
+      {id:"dugme", em:s=> s.karanlik ? "cz-dugme0" : "cz-dugme1", lb:s=> s.karanlik ? "Işıklar (kapalı)" : "Işık düğmesi", x:84, y:26, target:true, look:"Salonun ışıkları."},
       {id:"el", em:"✋", lb:"Elin", x:80, y:62, drag:true, look:"Düğmeye basmak için."},
       {id:"dede", em:"👴", lb:"Dede", x:20, y:26, target:true, look:"\"Hadi bakalım, üfleyecek mum nerede?\""}
     ],
@@ -441,13 +444,13 @@ window.LEVELS_EK = [
     win: "Karı açtın, paspası tekerin altına koydun, arkadan ittin. Araba kurtuldu, baban kornayla teşekkür etti!",
     items: [
       {id:"araba", em:"🚙", lb:"Babanın arabası", x:50, y:26, target:true, look:"Arka tekerler karda gömülü."},
-      {id:"teker", em:"🛞", lb:s=> s.paspas ? "Teker (altı paspaslı)" : s.kazildi ? "Teker (önü açık)" : "Teker (kara gömülü)", x:50, y:52, target:true, look:"Altında buz parlıyor."},
-      {id:"kurek", em:"⛏️", lb:"Kar küreği", x:16, y:70, drag:true, look:"Sağlam kar küreği."},
-      {id:"paspas", em:"🟫", lb:"Araba paspası", x:84, y:64, drag:true, show:s=>!s.paspas, look:"Kauçuk, pütürlü paspas."},
+      {id:"teker", em:"cz-lastik", lb:s=> s.paspas ? "Teker (altı paspaslı)" : s.kazildi ? "Teker (önü açık)" : "Teker (kara gömülü)", x:50, y:52, target:true, look:"Altında buz parlıyor."},
+      {id:"kurek", em:"cz-kurek", lb:"Kar küreği", x:16, y:70, drag:true, look:"Sağlam kar küreği."},
+      {id:"paspas", em:"cz-paspas", lb:"Araba paspası", x:84, y:64, drag:true, show:s=>!s.paspas, look:"Kauçuk, pütürlü paspas."},
       {id:"sen", em:"💪", lb:"Sen (it!)", x:22, y:88, drag:true, look:"Arkadan itmeye hazırsın."},
       {id:"gaz", em:"🦶", lb:"Tam gaz!", x:54, y:88, drag:true, look:"Babana \"bas gaza\" de."}
     ],
-    decoys:[{em:"♨️",lb:"Sıcak su",look:"Termostaki sıcak çay suyu.",no:"Sıcak su eridi... sonra hemen buz tuttu, daha da kaygan oldu! 🧊"},{em:"🧣",lb:"Atkı",look:"Yün atkı.",no:"Atkı tekere dolandı, hiç tutmadı."}],
+    decoys:[{em:"cz-kaynar",lb:"Sıcak su",look:"Termostaki sıcak çay suyu.",no:"Sıcak su eridi... sonra hemen buz tuttu, daha da kaygan oldu! 🧊"},{em:"🧣",lb:"Atkı",look:"Yün atkı.",no:"Atkı tekere dolandı, hiç tutmadı."}],
     combine(d,t,s){
       const k=d+">"+t;
       if(k==="kurek>teker" || k==="kurek>araba"){ if(s.kazildi) return {type:"info", msg:"Karı zaten açtın."}; s.kazildi=true; return {type:"progress", msg:"Tekerin önündeki karı kürekledin ⛏️", flash:"teker"}; }
@@ -469,13 +472,13 @@ window.LEVELS_EK = [
     win: "Önce gevşettin, sonra kaldırdın, stepneyi taktın, indirdin. Baban: \"Ustalar gibi!\"",
     items: [
       {id:"araba", em:"🚗", lb:s=> s.kalkik ? "Araba (krikoda, havada)" : "Araba (yerde)", x:50, y:24, target:true, look:"Sağ ön teker bomboş."},
-      {id:"teker", em:"🛞", lb:s=> s.degisti ? "Stepne takıldı" : s.gevsek ? "Patlak teker (bijonlar gevşek)" : "Patlak teker (bijonlar sıkı)", x:50, y:50, target:true, look:"4 bijonla bağlı."},
+      {id:"teker", em:s=> s.degisti ? "cz-lastik" : "cz-lastikP", lb:s=> s.degisti ? "Stepne takıldı" : s.gevsek ? "Patlak teker (bijonlar gevşek)" : "Patlak teker (bijonlar sıkı)", x:50, y:50, target:true, look:"4 bijonla bağlı."},
       {id:"anahtar", em:"🔧", lb:"Bijon anahtarı", x:16, y:70, drag:true, look:"Uzun kollu bijon anahtarı."},
-      {id:"kriko", em:"🗜️", lb:"Kriko", x:50, y:78, drag:true, look:"Arabayı kaldırır ya da indirir."},
-      {id:"stepne", em:"⭕", lb:"Stepne", x:84, y:70, drag:true, show:s=>!s.degisti, look:"Bagajdaki yedek lastik."},
+      {id:"kriko", em:"cz-kriko", lb:"Kriko", x:50, y:78, drag:true, look:"Arabayı kaldırır ya da indirir."},
+      {id:"stepne", em:"cz-lastik", lb:"Stepne", x:84, y:70, drag:true, show:s=>!s.degisti, look:"Bagajdaki yedek lastik."},
       {id:"baba", em:"👨", lb:"Baban", x:84, y:26, target:true, look:"Kolunu tutuyor: \"Sen yaparsın, ben söylerim.\""}
     ],
-    decoys:[{em:"🩹",lb:"Yara bandı",look:"Lastik yaması değil!",no:"Patlak lastiğe yara bandı yapışır mı? 😂"},{em:"🎈",lb:"Pompa",look:"Bisiklet pompası.",no:"Lastik yırtılmış, pompalamak işe yaramaz!"}],
+    decoys:[{em:"🩹",lb:"Yara bandı",look:"Lastik yaması değil!",no:"Patlak lastiğe yara bandı yapışır mı? 😂"},{em:"cz-pompa",lb:"Pompa",look:"Bisiklet pompası.",no:"Lastik yırtılmış, pompalamak işe yaramaz!"}],
     combine(d,t,s){
       const k=d+">"+t;
       if(k==="anahtar>teker"){
@@ -543,7 +546,7 @@ window.LEVELS_EK = [
       {id:"kova", em:"🪣", lb:s=> s.yuksek ? "Su kovası (rafta)" : "Su kovası (yerde)", x:s=> s.yuksek ? 22 : 18, y:s=> s.yuksek ? 22 : 82, drag:true, target:true, look:"Ağzına kadar su."},
       {id:"raf", em:"🗄️", lb:"Yüksek raf", x:22, y:38, target:true, look:"Saksıdan daha yüksekte."},
       {id:"ip", em:"🧶", lb:s=> s.suda ? "Pamuk ip (ucu suda)" : "Pamuk ip", x:78, y:30, drag:true, look:"Kalın pamuk ip. Suyu emiyor."},
-      {id:"hortum", em:"🚿", lb:"Hortum", x:80, y:82, drag:true, look:"Musluğa bağlı hortum."}
+      {id:"hortum", em:"cz-hortum", lb:"Hortum", x:80, y:82, drag:true, look:"Musluğa bağlı hortum."}
     ],
     decoys:[{em:"🧊",lb:"Buz",look:"Bir torba buz.",no:"Buz bir günde erir, sonra 6 gün susuz! ❄️"},{em:"🥤",lb:"Bardak su",look:"Tek bardak.",no:"Bir bardak su bir günü bile çıkarmaz."}],
     combine(d,t,s){
@@ -571,11 +574,11 @@ window.LEVELS_EK = [
       {id:"parmak", em:"🖐️", lb:s=> s.kaygan ? "Parmak (sabunlu)" : s.soguk ? "Parmak (şişlik indi)" : "Parmak (şişmiş!)", x:50, y:28, target:true, look:"Yüzük sımsıkı, parmak kızarmış."},
       {id:"yuzuk", em:"💍", lb:"Yüzük", x:50, y:48, target:true, look:"Annenin altın yüzüğü."},
       {id:"soguk", em:"🧊", lb:"Buzlu su", x:16, y:70, drag:true, look:"Kâsede buzlu su."},
-      {id:"sicak", em:"♨️", lb:"Sıcak su", x:84, y:28, drag:true, look:"Ilık-sıcak su."},
+      {id:"sicak", em:"cz-kaynar", lb:"Sıcak su", x:84, y:28, drag:true, look:"Ilık-sıcak su."},
       {id:"sabun", em:"🧼", lb:"Sabun", x:44, y:78, drag:true, look:"Sıvı sabun."},
       {id:"el", em:"🤏", lb:"Öbür elin", x:84, y:68, drag:true, look:"Yüzüğü tutup çevirmek için."}
     ],
-    decoys:[{em:"🔧",lb:"Pense",look:"Kocaman pense.",no:"Penseyle çekersen parmağın da yüzük de zarar görür! 😱"},{em:"🧈",lb:"Tereyağı",look:"Dolaptan çıkmış soğuk tereyağı.",no:"Tereyağı katı, sürünmüyor, parmağın yağ içinde kaldı!"}],
+    decoys:[{em:"cz-pense",lb:"Pense",look:"Kocaman pense.",no:"Penseyle çekersen parmağın da yüzük de zarar görür! 😱"},{em:"🧈",lb:"Tereyağı",look:"Dolaptan çıkmış soğuk tereyağı.",no:"Tereyağı katı, sürünmüyor, parmağın yağ içinde kaldı!"}],
     combine(d,t,s){
       const k=d+">"+t;
       if((k==="soguk>parmak"||k==="soguk>yuzuk")){ if(s.soguk) return {type:"info", msg:"Şişlik zaten indi."}; s.soguk=true; return {type:"progress", msg:"Elini buzlu suya soktun, sonra havaya kaldırdın. Şişlik indi 🧊", flash:"parmak"}; }
@@ -596,11 +599,11 @@ window.LEVELS_EK = [
     hint: "Soğuk cam küçülür, sıcak cam genişler. İçteki bardağa buz koy, dıştakini sıcak suya oturt!",
     win: "İçteki küçüldü, dıştaki genişledi... tık! Ayrıldılar. Babaannen: \"Fizik öğretmeni olacaksın!\"",
     items: [
-      {id:"bardak", em:"🥛", lb:s=> (s.ic&&s.dis) ? "Bardaklar (gevşedi!)" : s.ic ? "Bardaklar (içi soğuk)" : s.dis ? "Bardaklar (dışı sıcak)" : "İç içe bardaklar", x:50, y:30, drag:true, target:true, look:"Biri ötekine tam oturmuş."},
+      {id:"bardak", em:"cz-bardaklar", lb:s=> (s.ic&&s.dis) ? "Bardaklar (gevşedi!)" : s.ic ? "Bardaklar (içi soğuk)" : s.dis ? "Bardaklar (dışı sıcak)" : "İç içe bardaklar", x:50, y:30, drag:true, target:true, look:"Biri ötekine tam oturmuş."},
       {id:"buz", em:"🧊", lb:"Buz küpleri", x:16, y:60, drag:true, look:"Buzluktan yeni çıktı."},
-      {id:"legen", em:"🫕", lb:"Sıcak su leğeni", x:50, y:66, target:true, look:"Ilık-sıcak su. Kaynar değil."},
+      {id:"legen", em:"cz-legenS", lb:"Sıcak su leğeni", x:50, y:66, target:true, look:"Ilık-sıcak su. Kaynar değil."},
       {id:"surahi", em:"🫖", lb:"Kaynar su", x:84, y:60, drag:true, look:"Çaydanlıkta yeni kaynamış su."},
-      {id:"buzdolabi", em:"🧊", lb:"Buzluk", x:84, y:28, target:true, look:"Dondurucu."},
+      {id:"buzdolabi", em:"cz-dolapB", lb:"Buzluk", x:84, y:28, target:true, look:"Dondurucu."},
       {id:"el", em:"✋", lb:"Elin", x:18, y:86, drag:true, look:"Bardakları ayırmak için."}
     ],
     decoys:[{em:"🔨",lb:"Çekiç",look:"Küçük çekiç.",no:"Çeyiz bardağına çekiç?! Babaannen bayılır! 😱"},{em:"🧴",lb:"Yağ",look:"Ayçiçek yağı.",no:"Yağ aralığa giremedi, sadece kayganlaştı, ellerin yağ oldu."}],
@@ -628,9 +631,9 @@ window.LEVELS_EK = [
     items: [
       {id:"kavanoz", em:"🍯", lb:s=> s.acik ? "Bal kavanozu (kapak açık)" : "Bal kavanozu (metal kapak)", x:18, y:28, drag:true, target:true, look:"Cam kavanoz, metal kapak. İçi taş gibi."},
       {id:"tencere", em:"🍲", lb:s=> s.ilik ? "Tencere (ılık su)" : s.su ? "Tencere (soğuk su)" : "Boş tencere", x:52, y:28, drag:true, target:true, look:"Orta boy tencere."},
-      {id:"ocak", em:"🔥", lb:"Ocak (kısık)", x:84, y:28, target:true, look:"En kısık ateş."},
+      {id:"ocak", em:"cz-ocakY", lb:"Ocak (kısık)", x:84, y:28, target:true, look:"En kısık ateş."},
       {id:"surahi", em:"💧", lb:"Sürahi su", x:16, y:66, drag:true, look:"Musluk suyu."},
-      {id:"mikro", em:"📟", lb:"Mikrodalga", x:52, y:68, target:true, look:"Hızlı ısıtır."},
+      {id:"mikro", em:"cz-mikro", lb:"Mikrodalga", x:52, y:68, target:true, look:"Hızlı ısıtır."},
       {id:"el", em:"✋", lb:"Elin", x:84, y:66, drag:true, look:"Kapağı açmak için."}
     ],
     decoys:[{em:"🔨",lb:"Tokmak",look:"Et tokmağı.",no:"Kavanoza vurursan cam kırılır, bal cam dolu olur! 😱"},{em:"🥄",lb:"Kaşık",look:"Çay kaşığı.",no:"Taş gibi bala kaşık girmiyor, kaşık büküldü 😅"}],
@@ -658,10 +661,10 @@ window.LEVELS_EK = [
     win: "Su serpip sıcak fırına koydun. 5 dakikada fırından yeni çıkmış gibi oldu! Misafirler \"Bu ekmek nereden?\" dedi.",
     items: [
       {id:"ekmek", em:"🥖", lb:s=> s.islak ? "Ekmek (hafif nemli)" : "Bayat ekmek", x:22, y:28, drag:true, target:true, look:"Vursan çivi çakar!"},
-      {id:"firin", em:"♨️", lb:s=> s.sicak ? "Fırın (200° ısındı)" : "Fırın (soğuk)", x:76, y:28, target:true, look:s=> s.sicak ? "İçi kızgın." : "Kapalı, buz gibi."},
+      {id:"firin", em:"cz-firin", lb:s=> s.sicak ? "Fırın (200° ısındı)" : "Fırın (soğuk)", x:76, y:28, target:true, look:s=> s.sicak ? "İçi kızgın." : "Kapalı, buz gibi."},
       {id:"fis", em:"💦", lb:"Fıs fıs su", x:20, y:62, drag:true, show:s=>!s.islak, look:"Sprey şişede su."},
       {id:"el", em:"✋", lb:"Elin", x:52, y:64, drag:true, look:"Fırının düğmesini çevirmek için."},
-      {id:"mikro", em:"📟", lb:"Mikrodalga", x:82, y:64, target:true, look:"30 saniyede ısıtır."},
+      {id:"mikro", em:"cz-mikro", lb:"Mikrodalga", x:82, y:64, target:true, look:"30 saniyede ısıtır."},
       {id:"tas", em:"🥣", lb:"Su dolu kâse", x:50, y:88, target:true, look:"Ağzına kadar su."}
     ],
     decoys:[{em:"🧈",lb:"Tereyağı",look:"Buz gibi tereyağı.",no:"Taş gibi ekmeğe soğuk tereyağı sürülmüyor ki! 😅"},{em:"🔨",lb:"Tokmak",look:"Et tokmağı.",no:"Ekmeği tokmakla dövdün, kırıntı oldu 😂"}],
@@ -688,12 +691,12 @@ window.LEVELS_EK = [
     win: "Astarı kurtardın, kalemin grafitiyle dişleri kayganlaştırdın. Fermuar kaydı, servise yetiştin!",
     items: [
       {id:"fermuar", em:"🧥", lb:s=> s.kayganlandi ? "Fermuar (kaygan)" : s.kurtuldu ? "Fermuar (astar kurtuldu)" : "Fermuar (astar sıkışmış)", x:50, y:30, target:true, look:s=> s.kurtuldu ? "Dişler kuru ve sıkı." : "Fermuarın içine astar kumaşı girmiş!"},
-      {id:"cimbiz", em:"🥢", lb:"Cımbız", x:16, y:62, drag:true, look:"İnce uçlu cımbız."},
+      {id:"cimbiz", em:"cz-cimbiz", lb:"Cımbız", x:16, y:62, drag:true, look:"İnce uçlu cımbız."},
       {id:"kalem", em:"✏️", lb:"Kurşun kalem", x:44, y:66, drag:true, look:"Yumuşak uçlu 2B kalem."},
       {id:"el", em:"✋", lb:"Elin (kaydır)", x:74, y:62, drag:true, look:"Fermuarı tutup kaydırmak için."},
       {id:"servis", em:"🚌", lb:"Servis (bekliyor)", x:84, y:28, target:true, look:"Şoför korna çalıyor! 📢"}
     ],
-    decoys:[{em:"✂️",lb:"Makas",look:"Keskin makas.",no:"Astarı kesersen mont mahvolur! 😱"},{em:"🔧",lb:"Pense",look:"Pense.",no:"Penseyle sıktın, fermuarın kafası ezildi!"}],
+    decoys:[{em:"✂️",lb:"Makas",look:"Keskin makas.",no:"Astarı kesersen mont mahvolur! 😱"},{em:"cz-pense",lb:"Pense",look:"Pense.",no:"Penseyle sıktın, fermuarın kafası ezildi!"}],
     combine(d,t,s){
       const k=d+">"+t;
       if(k==="cimbiz>fermuar"){ if(s.kurtuldu) return {type:"info", msg:"Astar zaten kurtuldu."}; s.kurtuldu=true; return {type:"progress", msg:"Cımbızla sıkışan astarı dişlerin arasından çektin 🥢", flash:"fermuar"}; }
@@ -717,8 +720,8 @@ window.LEVELS_EK = [
     items: [
       {id:"kus", em:"🐦", lb:"Serçe (dolapta)", x:50, y:20, target:true, look:"Korkmuş, kalbi küt küt atıyor."},
       {id:"pencere", em:"🪟", lb:s=> s.acik ? "Pencere (açık)" : "Pencere (kapalı)", x:84, y:28, target:true, look:"Dışarısı güneşli."},
-      {id:"perde", em:"🎭", lb:s=> s.perde ? "Öbür perdeler (kapalı)" : "Öbür perdeler (açık)", x:16, y:28, target:true, look:"Diğer pencerelerin perdeleri."},
-      {id:"lamba", em:"💡", lb:s=> s.sondu ? "Lamba (sönük)" : "Lamba (yanıyor)", x:50, y:48, target:true, look:"Tavandaki avize."},
+      {id:"perde", em:"cz-perde", lb:s=> s.perde ? "Öbür perdeler (kapalı)" : "Öbür perdeler (açık)", x:16, y:28, target:true, look:"Diğer pencerelerin perdeleri."},
+      {id:"lamba", em:s=> s.sondu ? "cz-avize0" : "cz-avize1", lb:s=> s.sondu ? "Lamba (sönük)" : "Lamba (yanıyor)", x:50, y:48, target:true, look:"Tavandaki avize."},
       {id:"el", em:"✋", lb:"Elin", x:28, y:76, drag:true, look:"Açmak, kapatmak için."},
       {id:"supurge", em:"🧹", lb:"Süpürge", x:72, y:76, drag:true, look:"Uzun saplı süpürge."}
     ],
@@ -745,11 +748,11 @@ window.LEVELS_EK = [
     win: "Bağcıklar çıktı, gazeteler suyu çekti, kaloriferin yanında sabaha kupkuru oldu. Hem de bozulmadan!",
     items: [
       {id:"ayakkabi", em:"👟", lb:s=> s.gazete ? "Ayakkabı (gazete dolu)" : s.bagcik ? "Ayakkabı (bağcıksız)" : "Islak ayakkabı", x:30, y:30, drag:true, target:true, look:"İçi su dolu, şıp şıp damlıyor."},
-      {id:"kalorifer", em:"♨️", lb:"Kaloriferin üstü", x:76, y:24, target:true, look:"Kızgın sıcak!"},
-      {id:"yan", em:"⬜", lb:"Kaloriferin yanı (1 adım)", x:78, y:50, target:true, look:"Ilık hava geliyor, yakmıyor."},
+      {id:"kalorifer", em:"cz-radyator", lb:"Kaloriferin üstü", x:76, y:24, target:true, look:"Kızgın sıcak!"},
+      {id:"yan", em:"cz-yanR", lb:"Kaloriferin yanı (1 adım)", x:78, y:50, target:true, look:"Ilık hava geliyor, yakmıyor."},
       {id:"el", em:"✋", lb:"Elin", x:16, y:66, drag:true, look:"Bağcık çıkarmak için."},
       {id:"gazete", em:"📰", lb:"Eski gazeteler", x:46, y:70, drag:true, look:"Buruşturunca suyu çeker."},
-      {id:"fon", em:"💨", lb:"Fön makinesi", x:76, y:80, drag:true, look:"Sıcak hava üfler."}
+      {id:"fon", em:"cz-fon", lb:"Fön makinesi", x:76, y:80, drag:true, look:"Sıcak hava üfler."}
     ],
     decoys:[{em:"🧂",lb:"Tuz",look:"Bir paket tuz.",no:"Ayakkabının içine tuz mu?! Kurursa beyaz leke olur 😅"},{em:"🧦",lb:"Kuru çorap",look:"Temiz çorap.",no:"Kuru çorabı ıslak ayakkabıya soktun, o da ıslandı 😩"}],
     combine(d,t,s){
@@ -775,13 +778,13 @@ window.LEVELS_EK = [
     win: "Hamur karda dondu, küp küp kestin, sıcak çorbayla sofraya geldi. Herkes kaşığını hazırladı!",
     items: [
       {id:"hamur", em:"🫕", lb:"Sıcak hamur (tencerede)", x:18, y:28, drag:true, show:s=>!s.tepside, look:"Cıvık cıvık, buhar çıkıyor."},
-      {id:"tepsi", em:"🟫", lb:s=> s.kesik ? "Tepsi (küp küp hamur)" : s.donmus ? "Tepsi (hamur dondu)" : s.tepside ? "Tepsi (sıcak hamur)" : "Boş tepsi", x:s=> s.disarda && !s.kesik ? 50 : 50, y:s=> s.disarda && !s.kesik ? 46 : 28, drag:true, target:true, look:"Geniş bakır tepsi."},
+      {id:"tepsi", em:s=> s.kesik ? "cz-tepsiK" : s.tepside ? "cz-tepsiH" : "cz-tepsi", lb:s=> s.kesik ? "Tepsi (küp küp hamur)" : s.donmus ? "Tepsi (hamur dondu)" : s.tepside ? "Tepsi (sıcak hamur)" : "Boş tepsi", x:s=> s.disarda && !s.kesik ? 50 : 50, y:s=> s.disarda && !s.kesik ? 46 : 28, drag:true, target:true, look:"Geniş bakır tepsi."},
       {id:"balkon", em:"❄️", lb:"Balkon (kar)", x:82, y:24, target:true, look:"Yarım metre kar var!"},
       {id:"bicak", em:"🔪", lb:"Bıçak", x:20, y:70, drag:true, look:"Keskin bıçak."},
-      {id:"sofra", em:"🥘", lb:"Sofra (sıcak çorba)", x:50, y:70, target:true, look:"Tavuklu, acılı arabaşı çorbası kaynıyor."},
-      {id:"dolap", em:"🧊", lb:"Buzdolabı (tıklım tıklım)", x:82, y:80, target:true, look:"Tepsi sığmaz!"}
+      {id:"sofra", em:"cz-masaY", lb:"Sofra (sıcak çorba)", x:50, y:70, target:true, look:"Tavuklu, acılı arabaşı çorbası kaynıyor."},
+      {id:"dolap", em:"cz-dolapB", lb:"Buzdolabı (tıklım tıklım)", x:82, y:80, target:true, look:"Tepsi sığmaz!"}
     ],
-    decoys:[{em:"🌬️",lb:"Vantilatör",look:"Yazdan kalma.",no:"Kışın vantilatör? Hamur iki saatte ılık oldu sadece 😅"},{em:"🧂",lb:"Tuz",look:"Kaya tuzu.",no:"Hamura tuz serpmekle donmaz, tuzlu olur!"}],
+    decoys:[{em:"cz-vantilator",lb:"Vantilatör",look:"Yazdan kalma.",no:"Kışın vantilatör? Hamur iki saatte ılık oldu sadece 😅"},{em:"🧂",lb:"Tuz",look:"Kaya tuzu.",no:"Hamura tuz serpmekle donmaz, tuzlu olur!"}],
     combine(d,t,s){
       const k=d+">"+t;
       if(k==="hamur>tepsi"){ s.tepside=true; return {type:"progress", msg:"Hamuru tepsiye döküp düzgünce yaydın 🟫", flash:"tepsi"}; }
@@ -804,12 +807,12 @@ window.LEVELS_EK = [
     items: [
       {id:"baglama", em:"🪕", lb:s=> s.akort ? "Bağlama (akortlu)" : s.gergin ? "Bağlama (akortsuz)" : s.takili ? "Bağlama (tel gevşek)" : "Bağlama (tel kopuk)", x:30, y:30, drag:true, target:true, look:"Babadan kalma bağlama."},
       {id:"burgu", em:"🔩", lb:"Burgu", x:12, y:56, target:true, look:"Teli gerer ya da gevşetir."},
-      {id:"tel", em:"〰️", lb:"Yedek tel", x:72, y:24, drag:true, show:s=>!s.takili, look:"Çantadaki yedek çelik tel."},
+      {id:"tel", em:"cz-tel", lb:"Yedek tel", x:72, y:24, drag:true, show:s=>!s.takili, look:"Çantadaki yedek çelik tel."},
       {id:"el", em:"✋", lb:"Elin", x:40, y:66, drag:true, look:"Burguyu çevirmek için."},
       {id:"akort", em:"📟", lb:"Akort aleti", x:72, y:62, drag:true, look:"Doğru sese gelince yeşil yanar."},
       {id:"sahne", em:"🎤", lb:"Sahne", x:84, y:86, target:true, look:"Seyirciler bekliyor!"}
     ],
-    decoys:[{em:"🩹",lb:"Bant",look:"Selobant.",no:"Kopuk teli bantla birleştirdin... ilk vuruşta tak diye koptu 😅"},{em:"🧶",lb:"Yün ip",look:"Örgü ipi.",no:"Yün ipten ses çıkmaz ki! 😂"}],
+    decoys:[{em:"cz-bant",lb:"Bant",look:"Selobant.",no:"Kopuk teli bantla birleştirdin... ilk vuruşta tak diye koptu 😅"},{em:"🧶",lb:"Yün ip",look:"Örgü ipi.",no:"Yün ipten ses çıkmaz ki! 😂"}],
     combine(d,t,s){
       const k=d+">"+t;
       if(k==="tel>baglama"){ s.takili=true; return {type:"progress", msg:"Yeni teli taktın ama gevşek sallanıyor.", flash:"baglama"}; }
@@ -862,14 +865,14 @@ window.LEVELS_EK = [
     hint: "Leğenin dibine alüminyum folyo ser, karbonat ve sıcak su koy, gümüşü içine yatır. Kararma kendiliğinden folyoya geçer!",
     win: "Folyo, karbonat, sıcak su... ve tepsi pırıl pırıl! Kararma folyoya geçti. Kına gecesinin yıldızı tepsiydi!",
     items: [
-      {id:"tepsi", em:"🪙", lb:"Kararmış gümüş tepsi", x:20, y:28, drag:true, look:"Kapkara lekeler."},
-      {id:"legen", em:"🫕", lb:s=> "Leğen"+(s.folyo?" +folyo":"")+(s.karbonat?" +karbonat":"")+(s.su?" +sıcak su":""), x:56, y:30, target:true, look:"Plastik leğen."},
-      {id:"folyo", em:"🧻", lb:"Alüminyum folyo", x:16, y:64, drag:true, show:s=>!s.folyo, look:"Parlak folyo."},
+      {id:"tepsi", em:"cz-tepsiG", lb:"Kararmış gümüş tepsi", x:20, y:28, drag:true, look:"Kapkara lekeler."},
+      {id:"legen", em:s=> s.su ? "cz-legenS" : "cz-legenB", lb:s=> "Leğen"+(s.folyo?" +folyo":"")+(s.karbonat?" +karbonat":"")+(s.su?" +sıcak su":""), x:56, y:30, target:true, look:"Plastik leğen."},
+      {id:"folyo", em:"cz-folyo", lb:"Alüminyum folyo", x:16, y:64, drag:true, show:s=>!s.folyo, look:"Parlak folyo."},
       {id:"karbonat", em:"🧂", lb:"Karbonat", x:44, y:68, drag:true, show:s=>!s.karbonat, look:"Bir paket karbonat."},
-      {id:"su", em:"♨️", lb:"Sıcak su", x:72, y:64, drag:true, show:s=>!s.su, look:"Su ısıtıcısından."},
+      {id:"su", em:"cz-kaynar", lb:"Sıcak su", x:72, y:64, drag:true, show:s=>!s.su, look:"Su ısıtıcısından."},
       {id:"tel", em:"🧽", lb:"Bulaşık teli", x:86, y:86, drag:true, look:"Sert tel."}
     ],
-    decoys:[{em:"🧴",lb:"Çamaşır suyu",look:"Klorlu.",no:"Çamaşır suyu gümüşü daha da karartır, kokusu da dayanılmaz! 🤢"},{em:"🦷",lb:"Diş fırçası",look:"Eski diş fırçası.",no:"Fırçayla ovaladın, yarım saatte bir köşesi açıldı. Sabaha biter mi bu?"}],
+    decoys:[{em:"🧴",lb:"Çamaşır suyu",look:"Klorlu.",no:"Çamaşır suyu gümüşü daha da karartır, kokusu da dayanılmaz! 🤢"},{em:"🪥",lb:"Diş fırçası",look:"Eski diş fırçası.",no:"Fırçayla ovaladın, yarım saatte bir köşesi açıldı. Sabaha biter mi bu?"}],
     combine(d,t,s){
       const k=d+">"+t;
       if(k==="folyo>legen"){ s.folyo=true; return {type:"progress", msg:"Leğenin dibine folyoyu serdin, parlak yüzü yukarı ✨", flash:"legen"}; }
@@ -892,14 +895,14 @@ window.LEVELS_EK = [
     hint: "Çalışan makinenin kapağı kilitlidir, zorlarsan kırılır. Önce programı iptal et, suyun boşalmasını bekle, kilit açılınca kapağı aç.",
     win: "İptal ettin, su boşaldı, kilit açıldı, çorabı kaptın! Beyazlar bembeyaz kaldı, annen hiç bilmeyecek.",
     items: [
-      {id:"makine", em:"🫧", lb:s=> s.kapak ? "Makine (kapak açık)" : s.bos ? "Makine (kilit açıldı)" : s.iptal ? "Makine (su boşalıyor)" : "Makine (çalışıyor, kilitli)", x:50, y:30, target:true, look:s=> s.kapak ? "Beyazların arasında kırmızı çorap!" : "Kapakta kilit işareti yanıyor 🔒"},
+      {id:"makine", em:"cz-makine", lb:s=> s.kapak ? "Makine (kapak açık)" : s.bos ? "Makine (kilit açıldı)" : s.iptal ? "Makine (su boşalıyor)" : "Makine (çalışıyor, kilitli)", x:50, y:30, target:true, look:s=> s.kapak ? "Beyazların arasında kırmızı çorap!" : "Kapakta kilit işareti yanıyor 🔒"},
       {id:"dugme", em:"⏹️", lb:"Program düğmesi", x:84, y:26, target:true, look:"'Bekle / İptal' için 3 saniye bas."},
       {id:"corap", em:"🧦", lb:"Kırmızı çorap", x:50, y:56, drag:true, show:s=>s.kapak, look:"Suçlu bu!"},
       {id:"el", em:"✋", lb:"Elin", x:16, y:62, drag:true, look:"Düğmeye basmak, kapağı açmak için."},
       {id:"bekle", em:"⏳", lb:"2 dakika bekle", x:50, y:84, drag:true, look:"Makinenin yanına sürükle, beklersin."},
       {id:"sepet", em:"🧺", lb:"Renkliler sepeti", x:84, y:66, target:true, look:"Kırmızı çorabın yeri burası!"}
     ],
-    decoys:[{em:"🔧",lb:"Tornavida",look:"Düz tornavida.",no:"Kapağı tornavidayla zorlarsan kilit kırılır, su yere boşalır! 😱"},{em:"🧴",lb:"Çamaşır suyu",look:"Klorlu.",no:"Şimdi çamaşır suyu eklersen kırmızı çorap da beyazlar da mahvolur!"}],
+    decoys:[{em:"🪛",lb:"Tornavida",look:"Düz tornavida.",no:"Kapağı tornavidayla zorlarsan kilit kırılır, su yere boşalır! 😱"},{em:"🧴",lb:"Çamaşır suyu",look:"Klorlu.",no:"Şimdi çamaşır suyu eklersen kırmızı çorap da beyazlar da mahvolur!"}],
     combine(d,t,s){
       const k=d+">"+t;
       if(k==="el>dugme"){ if(s.iptal) return {type:"info", msg:"Program zaten iptal edildi."}; s.iptal=true; return {type:"progress", msg:"Düğmeye 3 saniye bastın, program iptal oldu. Pompa suyu boşaltıyor... 💦", flash:"makine"}; }
@@ -924,14 +927,14 @@ window.LEVELS_EK = [
     hint: "Olgun meyveler 'olgunlaştırıcı' bir gaz verir. Domatesleri olgun muzlarla birlikte kâğıt torbaya koy, ağzını kapat, serin ve karanlık bir dolaba kaldır.",
     win: "Kâğıt torba + olgun muz + karanlık dolap! İki günde hepsi kıpkırmızı. Salça kazanı kaynıyor!",
     items: [
-      {id:"domates", em:"🟢", lb:"Yeşil domatesler", x:18, y:28, drag:true, show:s=>!s.dom, look:"Sert ve yemyeşil."},
+      {id:"domates", em:"cz-domates", lb:"Yeşil domatesler", x:18, y:28, drag:true, show:s=>!s.dom, look:"Sert ve yemyeşil."},
       {id:"muz", em:"🍌", lb:"Olgun muzlar", x:50, y:26, drag:true, show:s=>!s.muz, look:"Benekli, çok olgun Anamur muzu."},
-      {id:"torba", em:"🛍️", lb:s=> "Kâğıt torba"+(s.dom?" +domates":"")+(s.muz?" +muz":""), x:50, y:56, drag:true, target:true, look:"Kahverengi kese kâğıdı."},
+      {id:"torba", em:"cz-kese", lb:s=> "Kâğıt torba"+(s.dom?" +domates":"")+(s.muz?" +muz":""), x:50, y:56, drag:true, target:true, look:"Kahverengi kese kâğıdı."},
       {id:"dolap", em:"🚪", lb:"Kiler dolabı (serin, karanlık)", x:84, y:28, target:true, look:"Serin ve karanlık."},
-      {id:"buzdolabi", em:"🧊", lb:"Buzdolabı", x:16, y:82, target:true, look:"Soğuk!"},
+      {id:"buzdolabi", em:"cz-dolapB", lb:"Buzdolabı", x:16, y:82, target:true, look:"Soğuk!"},
       {id:"gunes", em:"☀️", lb:"Güneşli pencere önü", x:84, y:82, target:true, look:"Cayır cayır güneş."}
     ],
-    decoys:[{em:"🛍️",lb:"Naylon poşet",look:"İnce naylon poşet.",no:"Naylon poşette domatesler terledi, küflenmeye başladı! 🤢"},{em:"🧂",lb:"Tuz",look:"Bir paket tuz.",no:"Tuz domatesi kızartmaz 😅"}],
+    decoys:[{em:"cz-poset",lb:"Naylon poşet",look:"İnce naylon poşet.",no:"Naylon poşette domatesler terledi, küflenmeye başladı! 🤢"},{em:"🧂",lb:"Tuz",look:"Bir paket tuz.",no:"Tuz domatesi kızartmaz 😅"}],
     combine(d,t,s){
       const k=d+">"+t;
       if(k==="domates>torba"){ s.dom=true; return {type:"progress", msg:"Domatesleri kâğıt torbaya koydun 🍅", flash:"torba"}; }
@@ -957,8 +960,8 @@ window.LEVELS_EK = [
     items: [
       {id:"bizim", em:"🚗", lb:s=> "Sizin araba"+(s.kirmizi?" (kırmızı takılı)":""), x:20, y:28, target:true, look:"Kaput açık. Akünün + ve − kutbu görünüyor."},
       {id:"komsu", em:"🚙", lb:s=> "Komşunun arabası"+(s.siyah?" (siyah takılı)":""), x:80, y:28, target:true, look:"Kaput açık, akü dolu."},
-      {id:"kirmizi", em:"🟥", lb:"Kırmızı kablo (+)", x:18, y:62, drag:true, show:s=>!s.kirmizi, look:"Artı kutupları birleştirir."},
-      {id:"siyah", em:"⬛", lb:"Siyah kablo (−)", x:50, y:66, drag:true, show:s=>!s.siyah, look:"Eksi kutup ve motor gövdesi için."},
+      {id:"kirmizi", em:"cz-kirmiziK", lb:"Kırmızı kablo (+)", x:18, y:62, drag:true, show:s=>!s.kirmizi, look:"Artı kutupları birleştirir."},
+      {id:"siyah", em:"cz-siyahK", lb:"Siyah kablo (−)", x:50, y:66, drag:true, show:s=>!s.siyah, look:"Eksi kutup ve motor gövdesi için."},
       {id:"amca", em:"👨‍🦳", lb:s=> s.calisti ? "Ahmet Amca (motor çalışıyor)" : "Ahmet Amca", x:82, y:62, target:true, look:"\"Söyle, çalıştırayım!\""},
       {id:"soz", em:"💬", lb:"\"Amca, çalıştır!\"", x:48, y:88, drag:true, look:"Komşuya işaret ver."},
       {id:"anahtar", em:"🔑", lb:"Sizin kontak anahtarı", x:16, y:86, drag:true, look:"Babanın anahtarı."}
@@ -991,7 +994,7 @@ window.LEVELS_EK = [
       {id:"kA", em:"👝", lb:"A kesesi", x:14, y:50, drag:true, show:s=>s.acilan!=="kA", look:"3 altın var."},
       {id:"kB", em:"👝", lb:"B kesesi", x:40, y:50, drag:true, show:s=>s.acilan!=="kB", look:"3 altın var."},
       {id:"kC", em:"👝", lb:"C kesesi", x:66, y:50, drag:true, show:s=>s.acilan!=="kC", look:"3 altın var."},
-      {id:"masa", em:"🪵", lb:s=> s.acilan ? ad(s.acilan)+" açıldı" : "Masa (keseyi aç)", x:88, y:62, target:true, look:"Keseyi buraya bırakırsan açıp altınları dökersin."},
+      {id:"masa", em:"cz-masa", lb:s=> s.acilan ? ad(s.acilan)+" açıldı" : "Masa (keseyi aç)", x:88, y:62, target:true, look:"Keseyi buraya bırakırsan açıp altınları dökersin."},
       {id:"a1", em:"🪙", lb:"1. altın", x:16, y:78, drag:true, show:s=>!!s.acilan, look:"Parlak bir altın."},
       {id:"a2", em:"🪙", lb:"2. altın", x:42, y:82, drag:true, show:s=>!!s.acilan, look:"Parlak bir altın."},
       {id:"a3", em:"🪙", lb:"3. altın", x:68, y:78, drag:true, show:s=>!!s.acilan, look:"Parlak bir altın."},
@@ -1029,7 +1032,7 @@ window.LEVELS_EK = [
     hint: "Önce pencereyi aç, duman çıksın. Sobanın şiberi (hava kapağı) kapalı kalmış, onu aç. Yaş odun duman yapar, KURU odun at.",
     win: "Pencereyi açtın, şiberi açtın, kuru odunu attın. Soba çekmeye başladı, çıtır çıtır yanıyor!",
     items: [
-      {id:"soba", em:"🔥", lb:"Kömür sobası", x:50, y:28, target:true, look:"İçi tütüyor, alev yok."},
+      {id:"soba", em:"cz-soba", lb:"Kömür sobası", x:50, y:28, target:true, look:"İçi tütüyor, alev yok."},
       {id:"siber", em:"🎚️", lb:s=> s.siber ? "Şiber (açık)" : "Şiber (kapalı)", x:50, y:52, target:true, look:"Sobanın borusundaki hava kapağı."},
       {id:"pencere", em:"🪟", lb:s=> s.pencere ? "Pencere (açık)" : "Pencere (kapalı)", x:84, y:26, target:true, look:"Duman buraya yığılıyor."},
       {id:"el", em:"✋", lb:"Elin", x:16, y:30, drag:true, look:"Açmak, çevirmek için."},
@@ -1062,11 +1065,11 @@ window.LEVELS_EK = [
       {id:"kitap", em:"📘", lb:s=> s.bastirildi ? "Kitap (sözlüğün altında)" : s.havlu ? "Kitap (araları havlulu)" : "Islak kitap", x:50, y:24, target:true, look:"Sayfalar yapış yapış."},
       {id:"havlu", em:"🧻", lb:"Kâğıt havlu", x:16, y:56, drag:true, look:"Emici kâğıt havlu rulosu."},
       {id:"sozluk", em:"📕", lb:"Kalın sözlük", x:50, y:64, drag:true, look:"2 kiloluk sözlük."},
-      {id:"fon", em:"💨", lb:"Fön makinesi", x:84, y:56, drag:true, look:"Sıcak hava."},
-      {id:"kalorifer", em:"♨️", lb:"Kalorifer", x:84, y:26, target:true, look:"Sıcacık."},
+      {id:"fon", em:"cz-fon", lb:"Fön makinesi", x:84, y:56, drag:true, look:"Sıcak hava."},
+      {id:"kalorifer", em:"cz-radyator", lb:"Kalorifer", x:84, y:26, target:true, look:"Sıcacık."},
       {id:"gece", em:"🌙", lb:"Bir gece bekle", x:28, y:86, drag:true, look:"Kitabın yanına sürükle, sabah olsun."}
     ],
-    decoys:[{em:"🧲",lb:"Ütü",look:"Sıcak ütü.",no:"Ütü sayfaları kavurdu, kenarlar sarardı! 😱"},{em:"🍚",lb:"Pirinç",look:"Bir torba pirinç.",no:"Kitabı pirincin içine gömdün, sayfalar pirinç tanesi doldu 😂"}],
+    decoys:[{em:"cz-utu",lb:"Ütü",look:"Sıcak ütü.",no:"Ütü sayfaları kavurdu, kenarlar sarardı! 😱"},{em:"🍚",lb:"Pirinç",look:"Bir torba pirinç.",no:"Kitabı pirincin içine gömdün, sayfalar pirinç tanesi doldu 😂"}],
     combine(d,t,s){
       const k=d+">"+t;
       if(k==="havlu>kitap"){ if(s.havlu) return {type:"info", msg:"Havlular zaten yerinde."}; s.havlu=true; return {type:"progress", msg:"Her birkaç sayfanın arasına kâğıt havlu koydun 🧻", flash:"kitap"}; }
@@ -1118,8 +1121,8 @@ window.LEVELS_EK = [
     hint: "Naylon poşeti şişenin içine sok, ağzını dışarıda tut. Mantarı poşetin üstüne getir, sonra poşeti içeriden şişir. Poşet mantarı sarar, çek!",
     win: "Poşet içeride şişti, mantarı sardı, yavaşça çektin... PLOP! Mantar dışarıda. Ninen \"Sihirbaz mısın?\" dedi.",
     items: [
-      {id:"sise", em:"🍶", lb:s=> s.sisti ? "Şişe (poşet şişti, mantarı sardı)" : s.poset ? "Şişe (içinde poşet)" : "Şişe (mantar içeride)", x:50, y:30, target:true, look:"Mantar ağzın hemen altında yüzüyor."},
-      {id:"poset", em:"🛍️", lb:"İnce naylon poşet", x:18, y:62, drag:true, show:s=>!s.poset, look:"Uzun, ince bir poşet."},
+      {id:"sise", em:"cz-siseM", lb:s=> s.sisti ? "Şişe (poşet şişti, mantarı sardı)" : s.poset ? "Şişe (içinde poşet)" : "Şişe (mantar içeride)", x:50, y:30, target:true, look:"Mantar ağzın hemen altında yüzüyor."},
+      {id:"poset", em:"cz-poset", lb:"İnce naylon poşet", x:18, y:62, drag:true, show:s=>!s.poset, look:"Uzun, ince bir poşet."},
       {id:"ufle", em:"😮‍💨", lb:"Üfle", x:50, y:66, drag:true, look:"Poşetin ağzından üflersin."},
       {id:"el", em:"✋", lb:"Elin (çek)", x:82, y:62, drag:true, look:"Yavaşça çekmek için."},
       {id:"nine", em:"👵", lb:"Ninen", x:84, y:26, target:true, look:"\"Nar ekşisiz salata olur mu?\""}
@@ -1178,12 +1181,12 @@ window.LEVELS_EK = [
     items: [
       {id:"tavuk", em:"🐔", lb:"Tavuklar (dağınık)", x:22, y:26, target:true, show:s=>!s.girdi, look:"Gıt gıt gıdak... eşeleniyorlar."},
       {id:"kumes", em:"🛖", lb:s=> s.girdi ? "Kümes (tavuklar içeride)" : "Kümes", x:72, y:30, target:true, look:s=> s.lamba ? "İçeride ışık yanıyor." : "İçi kapkaranlık."},
-      {id:"lamba", em:"💡", lb:s=> s.lamba ? "Kümes lambası (yanıyor)" : "Kümes lambası (sönük)", x:46, y:46, target:true, look:"Kümesin içine bakan ampul."},
+      {id:"lamba", em:s=> s.lamba ? "cz-avize1" : "cz-avize0", lb:s=> s.lamba ? "Kümes lambası (yanıyor)" : "Kümes lambası (sönük)", x:46, y:46, target:true, look:"Kümesin içine bakan ampul."},
       {id:"el", em:"✋", lb:"Elin", x:16, y:62, drag:true, look:"Düğmeye basmak, kapı kapatmak için."},
       {id:"yem", em:"🌾", lb:"Bir avuç yem", x:50, y:68, drag:true, show:s=>!s.yem, look:"Mısır ve buğday."},
       {id:"bekle", em:"⏳", lb:"5 dakika bekle", x:24, y:88, drag:true, look:"Sürükle, beklersin."}
     ],
-    decoys:[{em:"🪵",lb:"Sopa",look:"Uzun sopa.",no:"Sopayla kovaladın, tavuklar dört bir yana kaçtı! 🐔💨"},{em:"📯",lb:"Düdük",look:"Düdük.",no:"Düdükten korkan tavuklar ağaca kondu! 😩"}],
+    decoys:[{em:"cz-sopa",lb:"Sopa",look:"Uzun sopa.",no:"Sopayla kovaladın, tavuklar dört bir yana kaçtı! 🐔💨"},{em:"📯",lb:"Düdük",look:"Düdük.",no:"Düdükten korkan tavuklar ağaca kondu! 😩"}],
     combine(d,t,s){
       const k=d+">"+t;
       if(k==="el>lamba"){ s.lamba=true; return {type:"progress", msg:"Kümesin lambasını yaktın 💡", flash:"kumes"}; }
@@ -1211,10 +1214,10 @@ window.LEVELS_EK = [
     hint: "Sıcak su döken buzu daha da kalınlaştırır! Önce karı kürekle, sonra sobadan kül ya da tuz serp. Dedeye de koluna girerek eşlik et.",
     win: "Karı kürekledin, sobanın külünü serptin, dedenin koluna girdin. Güvenle camiye vardı, sana dua etti!",
     items: [
-      {id:"merdiven", em:"🪜", lb:s=> s.kul ? "Merdiven (kül serpili)" : s.temiz ? "Merdiven (buz parlıyor)" : "Merdiven (kar + buz)", x:50, y:30, target:true, look:"Altında cam gibi buz."},
-      {id:"kurek", em:"⛏️", lb:"Kar küreği", x:16, y:60, drag:true, look:"Sağlam kürek."},
-      {id:"kul", em:"🪨", lb:"Soba külü", x:44, y:64, drag:true, look:"Sobanın dibinden bir kova kül."},
-      {id:"sicak", em:"♨️", lb:"Kaynar su", x:76, y:62, drag:true, look:"Çaydanlıkta kaynamış su."},
+      {id:"merdiven", em:s=> s.temiz ? "cz-basamak" : "cz-basamakK", lb:s=> s.kul ? "Merdiven (kül serpili)" : s.temiz ? "Merdiven (buz parlıyor)" : "Merdiven (kar + buz)", x:50, y:30, target:true, look:"Altında cam gibi buz."},
+      {id:"kurek", em:"cz-kurek", lb:"Kar küreği", x:16, y:60, drag:true, look:"Sağlam kürek."},
+      {id:"kul", em:"cz-kul", lb:"Soba külü", x:44, y:64, drag:true, look:"Sobanın dibinden bir kova kül."},
+      {id:"sicak", em:"cz-kaynar", lb:"Kaynar su", x:76, y:62, drag:true, look:"Çaydanlıkta kaynamış su."},
       {id:"dede", em:"👴", lb:"Deden", x:84, y:28, target:true, look:"\"Hadi evladım, ezana az kaldı.\""},
       {id:"kol", em:"🤝", lb:"Koluna gir", x:26, y:86, drag:true, look:"Dedeye destek ol."}
     ],
@@ -1268,13 +1271,13 @@ window.LEVELS_EK = [
     hint: "Elektrik süpürgesi sadece emmez: hortumu arka taraftaki ÜFLEME deliğine takarsan hava verir! Sonra fişe tak ve havuza tut.",
     win: "Süpürgenin hortumunu üfleme deliğine taktın, 3 dakikada havuz kocaman şişti. Bahçede şamata başladı!",
     items: [
-      {id:"havuz", em:"🛟", lb:"Sönük havuz", x:50, y:26, target:true, look:"Yerde serili bir plastik yığını."},
-      {id:"supurge", em:"🧹", lb:s=> (s.ufleme?"Süpürge (üfleme modunda)":"Süpürge (emme modunda)")+(s.fis?" ⚡":""), x:20, y:56, drag:true, target:true, look:s=> s.ufleme ? "Hortum arka delikte, hava veriyor." : "Hortum ön delikte: emiyor. Arkada bir delik daha var..."},
-      {id:"hortum", em:"➰", lb:"Süpürge hortumu", x:56, y:60, drag:true, show:s=>!s.ufleme, look:"Çıkarılıp başka deliğe takılabilir."},
-      {id:"priz", em:"🔌", lb:"Bahçe prizi", x:84, y:58, target:true, look:"Uzatma kablosu takılı."},
+      {id:"havuz", em:"cz-havuz", lb:"Sönük havuz", x:50, y:26, target:true, look:"Yerde serili bir plastik yığını."},
+      {id:"supurge", em:"cz-esupurge", lb:s=> (s.ufleme?"Süpürge (üfleme modunda)":"Süpürge (emme modunda)")+(s.fis?" ⚡":""), x:20, y:56, drag:true, target:true, look:s=> s.ufleme ? "Hortum arka delikte, hava veriyor." : "Hortum ön delikte: emiyor. Arkada bir delik daha var..."},
+      {id:"hortum", em:"cz-hortumG", lb:"Süpürge hortumu", x:56, y:60, drag:true, show:s=>!s.ufleme, look:"Çıkarılıp başka deliğe takılabilir."},
+      {id:"priz", em:"cz-priz", lb:"Bahçe prizi", x:84, y:58, target:true, look:"Uzatma kablosu takılı."},
       {id:"agiz", em:"😮‍💨", lb:"Ağzınla üfle", x:84, y:28, drag:true, look:"Ciğerlerin hazır mı?"}
     ],
-    decoys:[{em:"🚲",lb:"El pompası",look:"Ucu havuzun ventiline uymuyor.",no:"Pompanın ucu havuzun ventiline uymadı, hava kaçtı!"},{em:"🌀",lb:"Vantilatör",look:"Masa vantilatörü.",no:"Vantilatörün rüzgârı havuzun içine girmiyor ki 😅"}],
+    decoys:[{em:"cz-pompa",lb:"El pompası",look:"Ucu havuzun ventiline uymuyor.",no:"Pompanın ucu havuzun ventiline uymadı, hava kaçtı!"},{em:"cz-vantilator",lb:"Vantilatör",look:"Masa vantilatörü.",no:"Vantilatörün rüzgârı havuzun içine girmiyor ki 😅"}],
     combine(d,t,s){
       const k=d+">"+t;
       if(k==="hortum>supurge"){ s.ufleme=true; return {type:"progress", msg:"Hortumu çıkarıp arkadaki üfleme deliğine taktın 💨", flash:"supurge"}; }
@@ -1297,9 +1300,9 @@ window.LEVELS_EK = [
     hint: "Önce şişenin ağzındaki kurumuş ketçabı kürdanla aç. Sonra şişeyi ters çevir ve boynundaki '57' yazısına parmağınla hafifçe vur!",
     win: "Kurumuş ağzı açtın, ters çevirip boynuna tık tık vurdun. Ketçap süzüldü! Patatesler sıcak sıcak yendi.",
     items: [
-      {id:"sise", em:"🫙", lb:s=> s.akti ? "Ketçap akıyor!" : s.acik ? "Şişe (ağzı açık)" : "Şişe (ağzı kurumuş)", x:30, y:28, drag:true, target:true, look:"Boynunda küçük bir '57' yazısı var. Ağzında kuru ketçap tıkacı."},
+      {id:"sise", em:"cz-ketcap", lb:s=> s.akti ? "Ketçap akıyor!" : s.acik ? "Şişe (ağzı açık)" : "Şişe (ağzı kurumuş)", x:30, y:28, drag:true, target:true, look:"Boynunda küçük bir '57' yazısı var. Ağzında kuru ketçap tıkacı."},
       {id:"patates", em:"🍟", lb:"Patates kızartması", x:76, y:28, target:true, look:"Soğumadan yemek lazım!"},
-      {id:"kurdan", em:"🦯", lb:"Kürdan", x:16, y:64, drag:true, look:"Tahta kürdan."},
+      {id:"kurdan", em:"cz-kurdan", lb:"Kürdan", x:16, y:64, drag:true, look:"Tahta kürdan."},
       {id:"parmak", em:"☝️", lb:"Parmağın", x:46, y:66, drag:true, look:"Şişenin boynuna tık tık vurmak için."},
       {id:"bicak", em:"🔪", lb:"Bıçak", x:78, y:64, drag:true, look:"Tereyağı bıçağı."}
     ],
@@ -1330,9 +1333,9 @@ window.LEVELS_EK = [
       {id:"cekmece", em:"🗄️", lb:s=> s.bulundu ? "Çekmece (açık)" : "Mutfak çekmecesi (karanlıkta)", x:22, y:26, target:true, look:"Karanlıkta zor seçiliyor."},
       {id:"telefon", em:"📱", lb:"Telefon (%3)", x:62, y:24, drag:true, look:"Fener uygulaması var."},
       {id:"mum", em:"🕯️", lb:s=> s.yandi ? "Mum (yanıyor)" : "Mum", x:22, y:56, drag:true, show:s=>s.bulundu, look:"Uzun beyaz mum."},
-      {id:"kibrit", em:"🗃️", lb:"Kibrit", x:50, y:60, drag:true, show:s=>s.bulundu, look:"Kuru kibritler."},
+      {id:"kibrit", em:"cz-kibrit", lb:"Kibrit", x:50, y:60, drag:true, show:s=>s.bulundu, look:"Kuru kibritler."},
       {id:"tabak", em:"🍽️", lb:"Çay tabağı", x:80, y:56, target:true, look:"Mumu sabitlemek için."},
-      {id:"perde", em:"🪟", lb:"Perde", x:84, y:26, target:true, look:"Tül perde."}
+      {id:"perde", em:"cz-perde", lb:"Perde", x:84, y:26, target:true, look:"Tül perde."}
     ],
     decoys:[{em:"🎮",lb:"Oyun konsolu",look:"Kablosuz kol.",no:"Elektrik yok, konsol çalışmıyor 😅"},{em:"📺",lb:"Tablet",look:"Şarjı bitmiş.",no:"Tabletin şarjı sıfır, ekran simsiyah."}],
     combine(d,t,s){
@@ -1358,7 +1361,7 @@ window.LEVELS_EK = [
     win: "Battaniye, mama, dik çanta... Pamuk mırlayarak içeri kaydı. Veterinere zamanında yetiştiniz!",
     items: [
       {id:"kedi", em:"🐈", lb:"Pamuk", x:22, y:28, drag:true, target:true, look:"Kuyruğu kabarmış, şüpheyle bakıyor."},
-      {id:"canta", em:"🧳", lb:s=> "Taşıma çantası"+(s.dik?" (dik)":"")+(s.battaniye?" +battaniye":"")+(s.mama?" +mama":""), x:70, y:30, target:true, look:"Önden kapaklı plastik çanta."},
+      {id:"canta", em:"cz-tasima", lb:s=> "Taşıma çantası"+(s.dik?" (dik)":"")+(s.battaniye?" +battaniye":"")+(s.mama?" +mama":""), x:70, y:30, target:true, look:"Önden kapaklı plastik çanta."},
       {id:"battaniye", em:"🧣", lb:"Pamuk'un battaniyesi", x:16, y:66, drag:true, show:s=>!s.battaniye, look:"Onun kokusunu taşıyor."},
       {id:"mama", em:"🐟", lb:"Ödül maması", x:50, y:66, drag:true, show:s=>!s.mama, look:"En sevdiği ton balıklı mama."},
       {id:"el", em:"✋", lb:"Elin", x:82, y:66, drag:true, look:"Çantayı çevirmek için."}
@@ -1388,14 +1391,14 @@ window.LEVELS_EK = [
     hint: "İncirleri tepsiye diz, damdaki güneşe çıkar, üstünü tülbentle ört. Akşam olunca nem (çiğ) düşmeden tepsiyi içeri al!",
     win: "Tepsi, güneş, tülbent ve akşam içeri! Bir haftada bal gibi kuru incirler oldu. Aydın'a yakışır!",
     items: [
-      {id:"incir", em:"🟣", lb:"Taze incirler", x:16, y:28, drag:true, show:s=>!s.dizildi, look:"Ballı, yumuşacık."},
-      {id:"tepsi", em:"🟫", lb:s=> "Hasır tepsi"+(s.dizildi?" (incirli)":"")+(s.ortulu?" (tülbentli)":"")+(s.damda?" ☀️":""), x:46, y:30, drag:true, target:true, look:"Havadar hasır tepsi."},
+      {id:"incir", em:"cz-incir", lb:"Taze incirler", x:16, y:28, drag:true, show:s=>!s.dizildi, look:"Ballı, yumuşacık."},
+      {id:"tepsi", em:s=> s.ortulu ? "cz-hasirO" : s.dizildi ? "cz-hasirI" : "cz-hasir", lb:s=> "Hasır tepsi"+(s.dizildi?" (incirli)":"")+(s.ortulu?" (tülbentli)":"")+(s.damda?" ☀️":""), x:46, y:30, drag:true, target:true, look:"Havadar hasır tepsi."},
       {id:"dam", em:"🏠", lb:"Güneşli dam", x:84, y:20, target:true, look:"Bütün gün güneş alıyor."},
-      {id:"tulbent", em:"🧕", lb:"Tülbent", x:16, y:64, drag:true, show:s=>!s.ortulu, look:"İnce, delikli bez. Hava geçirir, sinek geçirmez."},
+      {id:"tulbent", em:"cz-tulbent", lb:"Tülbent", x:16, y:64, drag:true, show:s=>!s.ortulu, look:"İnce, delikli bez. Hava geçirir, sinek geçirmez."},
       {id:"ay", em:"🌙", lb:"Akşam oluyor! Çiğ düşecek", x:50, y:62, target:true, show:s=>s.damda && s.ortulu, look:"Güneş batıyor, hava nemleniyor."},
       {id:"ev", em:"🚪", lb:"Ev (içerisi)", x:84, y:80, target:true, look:"Kuru ve serin."}
     ],
-    decoys:[{em:"🛍️",lb:"Naylon örtü",look:"Hava geçirmez naylon.",no:"Naylonun altında incirler terledi, küflendi! 🤢"},{em:"🧴",lb:"Sinek ilacı",look:"Sprey.",no:"Yiyeceğin incire ilaç sıkılmaz! 😱"}],
+    decoys:[{em:"cz-poset",lb:"Naylon örtü",look:"Hava geçirmez naylon.",no:"Naylonun altında incirler terledi, küflendi! 🤢"},{em:"🧴",lb:"Sinek ilacı",look:"Sprey.",no:"Yiyeceğin incire ilaç sıkılmaz! 😱"}],
     combine(d,t,s){
       const k=d+">"+t;
       if(k==="incir>tepsi"){ s.dizildi=true; return {type:"progress", msg:"İncirleri tepsiye tek tek, aralıklı dizdin 🟣", flash:"tepsi"}; }
@@ -1424,8 +1427,8 @@ window.LEVELS_EK = [
     win: "Ocağı kapattın, tencereyi soğuk suya oturttun, üstüne ekmek koydun. Kimse bir şey anlamadı, pilav tane tane!",
     items: [
       {id:"tencere", em:"🍲", lb:s=> s.sogudu ? "Pilav (soğuk suda)" : "Pilav (dibi yanıyor!)", x:50, y:28, drag:true, target:true, look:"Üstü güzel, dibi kömür."},
-      {id:"ocak", em:"🔥", lb:s=> s.kapali ? "Ocak (kapalı)" : "Ocak (yanıyor)", x:16, y:28, target:true, look:"Altında hâlâ ateş."},
-      {id:"legen", em:"🫕", lb:"Soğuk su leğeni", x:84, y:28, target:true, look:"Lavabodaki soğuk su."},
+      {id:"ocak", em:s=> s.kapali ? "cz-ocak" : "cz-ocakY", lb:s=> s.kapali ? "Ocak (kapalı)" : "Ocak (yanıyor)", x:16, y:28, target:true, look:"Altında hâlâ ateş."},
+      {id:"legen", em:"cz-legen", lb:"Soğuk su leğeni", x:84, y:28, target:true, look:"Lavabodaki soğuk su."},
       {id:"el", em:"✋", lb:"Elin", x:16, y:66, drag:true, look:"Ocağı kapatmak için."},
       {id:"ekmek", em:"🍞", lb:"Bir dilim ekmek", x:48, y:66, drag:true, look:"Bayatlamış bir dilim."},
       {id:"kepce", em:"🥄", lb:"Kepçe", x:82, y:66, drag:true, look:"Pilav kepçesi."}
@@ -1453,7 +1456,7 @@ window.LEVELS_EK = [
     win: "Temiz cımbız, büyüteç, doğru yönden tek çekiş! Kıymık çıktı, yara bandını yapıştırdın. Kardeşin: \"Hiç acımadı!\"",
     items: [
       {id:"parmak", em:"☝️", lb:s=> s.cikti ? "Parmak (kıymık çıktı)" : s.gordu ? "Parmak (kıymık çaprazlama)" : "Kardeşinin parmağı", x:50, y:28, target:true, look:"Küçük, kahverengi bir çizgi."},
-      {id:"cimbiz", em:"🥢", lb:s=> s.temiz ? "Cımbız (temiz)" : "Cımbız", x:16, y:58, drag:true, target:true, look:"İnce uçlu cımbız."},
+      {id:"cimbiz", em:"cz-cimbiz", lb:s=> s.temiz ? "Cımbız (temiz)" : "Cımbız", x:16, y:58, drag:true, target:true, look:"İnce uçlu cımbız."},
       {id:"kolonya", em:"🍋", lb:"Kolonya", x:42, y:62, drag:true, look:"Limon kolonyası."},
       {id:"buyutec", em:"🔍", lb:"Büyüteç", x:70, y:58, drag:true, look:"Dedenin büyüteci."},
       {id:"bant", em:"🩹", lb:"Yara bandı", x:84, y:28, drag:true, look:"Çocuklar için desenli."},
@@ -1488,8 +1491,8 @@ window.LEVELS_EK = [
     win: "Yağlı kâğıt, orta raf, 170 derece... Kurabiyeler altın sarısı! Bayram sofrasının yıldızı oldu.",
     items: [
       {id:"tepsi", em:"🍪", lb:s=> s.kagit ? "Kurabiye tepsisi (yağlı kâğıtlı)" : "Kurabiye tepsisi", x:20, y:26, drag:true, target:true, look:"Çiğ kurabiyeler dizili."},
-      {id:"alt", em:"⬇️", lb:"Fırının alt rafı", x:62, y:62, target:true, look:"Rezistansa çok yakın."},
-      {id:"orta", em:"↔️", lb:"Fırının orta rafı", x:62, y:38, target:true, look:"Isı her yerden eşit gelir."},
+      {id:"alt", em:"cz-rafA", lb:"Fırının alt rafı", x:62, y:62, target:true, look:"Rezistansa çok yakın."},
+      {id:"orta", em:"cz-rafO", lb:"Fırının orta rafı", x:62, y:38, target:true, look:"Isı her yerden eşit gelir."},
       {id:"derece", em:"🌡️", lb:s=> s.derece ? "Fırın: 170°" : "Fırın: 220° (çok sıcak)", x:84, y:16, target:true, look:"Düğmeyle ayarlanır."},
       {id:"kagit", em:"📜", lb:"Yağlı kâğıt", x:16, y:62, drag:true, show:s=>!s.kagit, look:"Pişirme kâğıdı."},
       {id:"el", em:"✋", lb:"Elin", x:30, y:86, drag:true, look:"Düğmeyi çevirmek için."}
@@ -1517,9 +1520,9 @@ window.LEVELS_EK = [
     items: [
       {id:"kapi", em:"🚪", lb:s=> s.kontrol ? "Kapı (soğuk, güvenli)" : "Daire kapısı", x:50, y:24, target:true, look:"Koridora açılıyor."},
       {id:"asansor", em:"🛗", lb:"Asansör", x:84, y:26, target:true, look:"Kapısı açık bekliyor."},
-      {id:"merdiven", em:"🪜", lb:"Yangın merdiveni", x:16, y:26, target:true, look:"Aşağıya iniyor."},
+      {id:"merdiven", em:"cz-basamak", lb:"Yangın merdiveni", x:16, y:26, target:true, look:"Aşağıya iniyor."},
       {id:"el", em:"🤚", lb:"Elinin tersi", x:20, y:62, drag:true, look:"Kapının sıcaklığını kontrol etmek için."},
-      {id:"havlu", em:"🧻", lb:"Islak havlu", x:50, y:66, drag:true, show:s=>!s.havlu, look:"Musluktan ıslattın."},
+      {id:"havlu", em:"cz-havlu", lb:"Islak havlu", x:50, y:66, drag:true, show:s=>!s.havlu, look:"Musluktan ıslattın."},
       {id:"sen", em:"🧍", lb:s=> s.havlu ? "Sen (ağzın kapalı)" : "Sen", x:80, y:62, drag:true, target:true, look:"Sakin ol, düşün!"}
     ],
     decoys:[{em:"🎒",lb:"Eşyaların",look:"Tablet, oyun konsolu...",no:"Eşya toplamak için vakit kaybetme! Önce can güvenliği. 🚫"},{em:"💧",lb:"Su kovası",look:"Kova dolusu su.",no:"Yangını kendin söndürmeye çalışma, kaç ve itfaiyeyi bekle!"}],
@@ -1546,7 +1549,7 @@ window.LEVELS_EK = [
     hint: "Takvime büyüteçle bak. Aynadaki saat TERS görünür, gerçek saati görmek için koltuğu çek. Fotoğrafın ARKASINI çevir. Sonra şifre kâğıdını sandığa götür.",
     win: "7-4-3! Sandık gıcırdayarak açıldı. İçinde dedenin çocukluk oyuncakları ve bir not: \"Aklın var, helal olsun!\" 🏆",
     items: [
-      {id:"sandik", em:"🧰", lb:"Kilitli sandık (_ _ _)", x:50, y:22, target:true, look:"Pirinç kilitli, 3 haneli."},
+      {id:"sandik", em:"cz-sandik", lb:"Kilitli sandık (_ _ _)", x:50, y:22, target:true, look:"Pirinç kilitli, 3 haneli."},
       {id:"takvim", em:"📅", lb:"Duvar takvimi", x:14, y:22, target:true, look:"Bir gün kırmızı kalemle daire içine alınmış ama yazı çok küçük."},
       {id:"ayna", em:"🪞", lb:"Ayna", x:86, y:22, target:true, look:"Aynada arkadaki duvar saati görünüyor."},
       {id:"koltuk", em:"🛋️", lb:s=> s.cekildi ? "Koltuk (çekildi)" : "Koltuk", x:84, y:46, target:true, look:"Arkasında duvarda bir şey var gibi."},

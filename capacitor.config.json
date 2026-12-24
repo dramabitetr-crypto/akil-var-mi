@@ -1,6 +1,13 @@
 {
   "appId": "tv.dukkan.akilvarmi",
-  "appName": "Akıl Var Mı?",
+  "appName": "Got Brains?",
   "webDir": "www",
-  "backgroundColor": "#17163A"
+  "backgroundColor": "#7B45FF",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
+    }
+  }
 }
