@@ -345,7 +345,7 @@
 
   // ---------- düğmeler ----------
   $("#ayarBtn").innerHTML = I.ayar; $("#evBtn").innerHTML = I.geri; $("#geriBtn").innerHTML = I.geri; $("#basBtn").innerHTML = I.bastan;
-  $("#ad1").textContent = T("ad1"); $("#ad2").textContent = T("ad2"); $("#galt").textContent = T("alt"); document.title = T("ad");
+  for (const a of ["ad1", "ad2"]) { $("#" + a).textContent = T(a); $("#" + a).dataset.y = T(a); } $("#galt").textContent = T("alt"); document.title = T("ad");
   tus("#oyna", () => bolumAc(siradaki())); tus("#haritaBtn", harita); tus("#hediyeBtn", hediye); tus("#digerBtn", digerleri); tus("#ayarBtn", ayarlar); tus("#evBtn", giris); tus("#geriBtn", () => { if (!bitti) harita(); });
   tus("#basBtn", () => { if (!bitti) yukle(li); }); tus("#ipucuBtn", ipucu); tus("#gosterBtn", yaptir); tus("#sorBtn", sor); tus("#gecBtn", () => { if (!bitti) gecis(); });
   $("#perde").addEventListener("click", (e) => { if (e.target.id === "perde" && $("#pKap")) $("#pKap").click(); });
