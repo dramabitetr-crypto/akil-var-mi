@@ -1,0 +1,21 @@
+cihaz sdk_gphone64_x86_64 14 Physical size: 1080x2340
+webview Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)
+Starting: Intent { cmp=tv.dukkan.akilvarmi/.MainActivity } Status: ok LaunchState: COLD Activity: tv.dukkan.akilvarmi/.MainActivity TotalTime: 3555 WaitTime: 3560 Complete 
+web alanı [0,136,1080,2274]
+ekran [0,0,2.75,"en","Chrome/113.0.5672.136","Baloo 2:unloaded,Baloo 2:loaded,Baloo 2:loaded,Baloo 2:loaded,Akil Emoji:loaded"]
+reklam boyu  ödüllü hazır false
+durum ["giris",0]
+ilk hamle ["kettle","priz"]
+ödüllü hazır false
+tam ekran kapandı 0
+devam sayısı 2
+eklentiler ["App","InAppReview","SystemBars","CapacitorCookies","WebView","Share","CapacitorHttp","AdMob"]
+paylaşma penceresi topResumedActivity=ActivityRecord{f84197f u0 tv.dukkan.akilvarmi/.MainActivity t8}
+değerlendirme cevap yok
+diğer uygulamalar ["https://play.google.com/store/apps/details?id=tv.dukkan.dolmusduragi","https://play.google.com/store/apps/details?id=tv.dukkan.borckaza","https://play.google.com/store/apps/details?id=tv.dukkan.koiescape","https://play.google.com/store/apps/details?id=tv.dukkan.spicebazaar","https://play.google.com/store/apps/details?id=tv.dukkan.wordmosaic","https://play.google.com/store/apps/developer?id=D%C3%BCkkan+TV"]
+bağlantı açılınca topResumedActivity=ActivityRecord{6fd159f u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+geri tuşu oyun
+çökme 0 0
+konsol []
+bellek TOTAL   116035    50152    17180    25451   236032    58181    42730    11872
+süre 187806
