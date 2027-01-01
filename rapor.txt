@@ -1,0 +1,23 @@
+cihaz sdk_gphone64_x86_64 13 Physical size: 1080x2340
+webview Current WebView package (name, version): (com.google.android.webview, 109.0.5414.123)
+Starting: Intent { cmp=tv.dukkan.akilvarmi/.MainActivity } Status: ok LaunchState: COLD Activity: tv.dukkan.akilvarmi/.MainActivity TotalTime: 3264 WaitTime: 3271 Complete 
+web alanı [0,136,1080,2274]
+ekran [393,778,2.75,"en","Chrome/109.0.5414.123","Baloo 2:unloaded,Baloo 2:loaded,Baloo 2:loaded,Baloo 2:loaded,Akil Emoji:loaded"]
+reklam boyu  ödüllü hazır false
+durum ["oyun",0]
+ilk hamle ["kettle","priz"]
+ödüllü hazır true
+ödüllü kapandı 10
+ipucu 💡 Syrup = water + sugar, then boil it. The jars look the same; tap to take a closer look, one of them is salt!
+tam ekran kapandı 10
+devam sayısı 2
+eklentiler ["App","InAppReview","SystemBars","CapacitorCookies","WebView","Share","CapacitorHttp","AdMob"]
+paylaşma penceresi topResumedActivity=ActivityRecord{49c94a8 u0 android/com.android.internal.app.ChooserActivity} t9}
+değerlendirme hata: Request review failed
+diğer uygulamalar ["https://play.google.com/store/apps/details?id=tv.dukkan.dolmusduragi","https://play.google.com/store/apps/details?id=tv.dukkan.borckaza","https://play.google.com/store/apps/details?id=tv.dukkan.koiescape","https://play.google.com/store/apps/details?id=tv.dukkan.spicebazaar","https://play.google.com/store/apps/details?id=tv.dukkan.wordmosaic","https://play.google.com/store/apps/developer?id=D%C3%BCkkan+TV"]
+bağlantı açılınca topResumedActivity=ActivityRecord{a1f255e u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity} t10}
+geri tuşu harita
+çökme 0 0
+konsol []
+bellek TOTAL    98026    55604     8548    15952   215784    64896    39849    21230
+süre 337626
